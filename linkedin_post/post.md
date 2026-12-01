@@ -32,4 +32,4 @@ Learning sticks when it's personal. What would your flashcards be made of?
 #EnglishLearning #RAG #GenerativeAI #PWA #React #dotnet #SideProject #Vocabulary
 
 ---
-Image order: 01 push notification · 02 front · 03 story + arrows · 04 movie · 05 photo · 06 music · 07 settings · (optional) 08 History
+Image order: 01 push notification · 02 front · 03 story + arrows · 04 movie · 05 photo · 06 music · 03b story without arrows (alternative) · 07 settings. History is open on every back-side card.
