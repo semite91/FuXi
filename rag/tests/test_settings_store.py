@@ -28,7 +28,13 @@ from settings_store import (
 ACCESS_TOKEN = "secret_store-test-token"
 OTHER_ACCESS_TOKEN = "secret_other-store-test-token"
 UNREACHABLE_PORT = 1
-CREATE_SETTINGS_TABLE = 'CREATE TABLE "Settings" ("Id" uuid PRIMARY KEY, "Code" text NOT NULL UNIQUE, "Value" text NOT NULL)'
+OWNER_ID = "6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5f01"
+CREATE_USERS_TABLE = 'CREATE TABLE "Users" ("Id" uuid PRIMARY KEY, "CreatedDate" timestamptz NOT NULL DEFAULT now())'
+INSERT_OWNER = f"INSERT INTO \"Users\" (\"Id\") VALUES ('{OWNER_ID}')"
+CREATE_SETTINGS_TABLE = (
+    f"CREATE TABLE \"Settings\" (\"Id\" uuid PRIMARY KEY, \"UserId\" uuid NOT NULL DEFAULT '{OWNER_ID}', "
+    '"Code" text NOT NULL UNIQUE, "Value" text NOT NULL)'
+)
 INSERT_SETTING = 'INSERT INTO "Settings" ("Id", "Code", "Value") VALUES (gen_random_uuid(), %s, %s)'
 UPDATE_SETTING = 'UPDATE "Settings" SET "Value" = %s WHERE "Code" = %s'
 NOTION_ACCESS_TOKEN_CODE = "NotionAccessToken"
@@ -85,6 +91,8 @@ def settings(monkeypatch: pytest.MonkeyPatch) -> Iterator[Settings]:
 def table(settings: Settings) -> psycopg.Connection:
     """A writable connection to an empty Settings table in the test schema."""
     connection = _connect(settings.require_database())
+    connection.execute(CREATE_USERS_TABLE)
+    connection.execute(INSERT_OWNER)
     connection.execute(CREATE_SETTINGS_TABLE)
     yield connection
     connection.close()

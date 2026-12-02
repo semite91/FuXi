@@ -19,11 +19,11 @@ const location = () => screen.getByTestId(LOCATION_TEST_ID).textContent;
 const heading = (name: string) => screen.findByRole('heading', { level: 1, name });
 const openMenu = () => fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
 
-test('B1 "/" opens the Words page at /words', async () => {
+test('B1 "/" opens the Active Words page at /active (Phase 11, H2)', async () => {
   renderApp('/');
 
-  expect(await heading('Words')).toBeInTheDocument();
-  expect(location()).toBe('/words');
+  expect(await heading('Ephemeral')).toBeInTheDocument();
+  expect(location()).toBe('/active');
 });
 
 test('B2 /flashcard shows the carousel', async () => {
@@ -48,11 +48,11 @@ test.each([
   expect(await heading(title)).toBeInTheDocument();
 });
 
-test('B7 an unknown path opens the Words page at /words', async () => {
+test('B7 an unknown path opens the Active Words page at /active', async () => {
   renderApp('/nothing-here');
 
-  expect(await heading('Words')).toBeInTheDocument();
-  expect(location()).toBe('/words');
+  expect(await heading('Ephemeral')).toBeInTheDocument();
+  expect(location()).toBe('/active');
 });
 
 test('B8 every page shows the logo and the menu button', () => {
@@ -62,12 +62,12 @@ test('B8 every page shows the logo and the menu button', () => {
   expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
 });
 
-test('B9 the menu lists its five items in order', () => {
+test('B9 the menu lists its five items in order, then Log out', () => {
   renderApp('/words');
   openMenu();
 
   const items = within(screen.getByRole('menu')).getAllByRole('menuitem').map((item) => item.textContent);
-  expect(items).toEqual(['Active Words', 'Words', 'Schedule', 'Configs', 'Settings']);
+  expect(items).toEqual(['Active Words', 'Words', 'Schedule', 'Configs', 'Settings', 'Log out']);
 });
 
 test('B10 aria-expanded follows the menu', () => {

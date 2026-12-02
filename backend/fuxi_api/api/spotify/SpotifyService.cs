@@ -1,3 +1,4 @@
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
 using FuXi.Api.Database.Entities;
 using FuXi.Api.OAuth;
@@ -9,6 +10,7 @@ namespace FuXi.Api.Spotify;
 public sealed class SpotifyService(
     FuXiDbContext database,
     IConfiguration configuration,
+    CurrentUser currentUser,
     OAuthStateStore stateStore,
     SpotifyOAuthClient oauthClient,
     ILogger<SpotifyService> logger)
@@ -53,7 +55,7 @@ public sealed class SpotifyService(
             ["scope"] = string.Join(SCOPE_SEPARATOR, SCOPES),
             // Without it Spotify skips its consent page for a signed-in browser, so "Connect again" could not switch accounts.
             ["show_dialog"] = "true",
-            ["state"] = stateStore.Create(SpotifySettings.SOURCE_NAME),
+            ["state"] = stateStore.Create(SpotifySettings.SOURCE_NAME, currentUser.Id),
         });
     }
 
@@ -64,10 +66,12 @@ public sealed class SpotifyService(
         var options = SpotifySettings.ReadClient(configuration);
 
         // The state is checked first, so it is used up even when the Learner cancelled on Spotify.
-        if (!stateStore.TryUse(SpotifySettings.SOURCE_NAME, state) || options is null || !string.IsNullOrEmpty(error) || string.IsNullOrEmpty(code))
+        if (!stateStore.TryUse(SpotifySettings.SOURCE_NAME, state, out var userId) || userId is null || options is null || !string.IsNullOrEmpty(error) || string.IsNullOrEmpty(code))
         {
             return failedAddress;
         }
+
+        currentUser.Id = userId;
 
         return resultAddress.For(await TryConnectAsync(options, code, cancellationToken));
     }

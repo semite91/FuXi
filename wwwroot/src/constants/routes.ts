@@ -2,6 +2,8 @@
 
 export const ROUTES = {
   root: '/',
+  login: '/login',
+  loginComplete: '/login/complete',
   words: '/words',
   flashcard: '/flashcard',
   active: '/active',

@@ -1,5 +1,9 @@
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
+using FuXi.Api.Database.Entities;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -78,11 +82,30 @@ public sealed class TestDatabase : IDisposable
         return context;
     }
 
-    public FuXiDbContext CreateContext()
+    /// <summary>Drops the database and applies the migrations up to the one whose id ends with the suffix.</summary>
+    public FuXiDbContext RecreateMigratedTo(string migrationSuffix)
+    {
+        RecreateEmpty();
+        var context = CreateContext();
+        var target = context.GetService<IMigrationsAssembly>().Migrations.Keys
+            .Single(id => id.EndsWith(migrationSuffix, StringComparison.Ordinal));
+        context.GetService<IMigrator>().Migrate(target);
+
+        return context;
+    }
+
+    /// <summary>A context for the migrated owner User, who owns the rows of a migrated database. Pass null for no User.</summary>
+    public FuXiDbContext CreateContext(Guid? userId = default(Guid?)) =>
+        CreateContext(userId ?? OwnerUser.ID, hasUser: true);
+
+    /// <summary>A context with no current User: it sees no row of a User and cannot add one.</summary>
+    public FuXiDbContext CreateContextWithoutUser() => CreateContext(Guid.Empty, hasUser: false);
+
+    private FuXiDbContext CreateContext(Guid userId, bool hasUser)
     {
         var options = new DbContextOptionsBuilder<FuXiDbContext>().UseNpgsql(ConnectionString).Options;
 
-        return new FuXiDbContext(options);
+        return new FuXiDbContext(options, new CurrentUser { Id = hasUser ? userId : null });
     }
 
     /// <summary>

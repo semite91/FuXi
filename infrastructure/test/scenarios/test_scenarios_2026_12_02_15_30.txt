@@ -1,0 +1,174 @@
+FuXi - Phase 11 - User management (Google login, User table, per-user data, UserWords, user header in the menu)
+Test scenarios, shredded to atomic processes.
+Created: 2026-12-02 15:30 UTC
+Status: CONFIRMED BY THE LEARNER (2026-12-02)
+
+Every scenario has one purpose. "Given / When / Then" is used.
+Source: GitHub issue #40 (the 8 tasks).
+
+Decisions taken by the Learner (2026-12-02):
+- Q1 The API signs a session token after the Google login; the frontend keeps it and sends it as a Bearer header.
+- Q2 The existing data is not deleted: one User row with the Learner's info is added and owns every existing row.
+- Q3 PushSubscriptions, WordHistory and the notification job are included in Phase 11.
+- Q4 Any Google account may log in; the first login creates its User row.
+
+Proposed by Claude, to confirm with these scenarios:
+- Endpoints: GET /api/GoogleLoginStart (redirect to Google), GET /api/GoogleLoginCallback, GET /api/GetCurrentUser.
+  The .env keys: GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are shared with Google Drive; new keys are
+  GOOGLE_LOGIN_REDIRECT_URI (the API's callback) and FUXI_JWT_SECRET (at least 32 characters). The scopes are
+  openid, email and profile. The Google Cloud client gets the new redirect URI added.
+- The session token is a JWT (HS256) valid 30 days, with the User id as subject and the Google picture address as the
+  "picture" claim. There is no refresh; when it expires, the Learner logs in again. "Until the session ends" means
+  until the token expires or the Learner logs out.
+- The login opens in a pop-up window (task 2). The API callback sends the pop-up to <FUXI_APP_URL>/login/complete with
+  the token in the URL fragment (so it is never sent to a server or logged); that page posts the token to the opener
+  window (checked by origin), then closes itself.
+- Every /api endpoint needs the token (401 ProblemDetails otherwise) except: GoogleLoginStart, GoogleLoginCallback,
+  GetVapidPublicKey, and the Notion, Google Drive and Spotify callbacks. Those callbacks are plain browser redirects
+  without a Bearer header, so the user id is stored with the OAuth state when the connect call starts.
+- The existing frontend routes are all protected; /login is the only public route. A logout button is added to the user
+  header (it clears the token) - needed so another account can log in.
+- The owner's info (name, email) is given by the Learner before the migration is written; it will be in the repository
+  history, so it must be one the Learner accepts to publish.
+- IDs: the API field "id" of a word is the UserWord id, so the frontend does not change its shape. RotatedWords and
+  WordHistory point to UserWords (column UserWordId instead of WordId).
+- Words stays a shared catalog (Name, Translation). A word two users both study is one Words row and two UserWords rows.
+  (Name, Translation) is unique in Words.
+- New user defaults: the 6 default Config rows are copied for a new User at its first login (they are no longer seeded
+  rows, because a seed cannot have a user). Config and Settings uniqueness becomes (UserId, Code).
+- Notification timer: one trigger stays; its period is the smallest Notification Period of all users (read at start and
+  at UpdateNotificationPeriod). Each run loops over every user that has a push subscription and applies that user's
+  Rotation, Config, Schedule and subscriptions. A user with a longer period is therefore checked more often than asked
+  for; this is a known limit, taken to keep one trigger.
+- The user image and name are not new columns (the User table keeps name, email, createddate as the issue says). The name
+  and email come from the User row; the picture comes from the token claim.
+
+Marks:
+[FE]  frontend scenario, verified by a Vitest test.
+[BE]  backend scenario, verified by an xUnit test (against the PostgreSQL test database where it writes rows).
+[RV]  verified by reading the code, running a command, a preview or a browser check.
+[LV]  live check against the real Google, run only after the Learner's go-ahead.
+
+==================================================
+A. USER TABLE AND MIGRATION
+==================================================
+A1. [BE] Given the model, when the Users table is read, then it has Id, Name, Email (unique) and CreatedDate, all required.
+A2. [BE] Given a database at the previous migration with rows in every table, when the new migration runs, then no row is deleted in Words, RotatedWords, WordHistory, Schedule, Settings, Config or PushSubscriptions.
+A3. [BE] Given the same database, when the migration has run, then exactly one User row exists with the owner's name and email.
+A4. [BE] Given the same database, when the migration has run, then every RotatedWords, Schedule, Settings, Config and PushSubscriptions row has the owner's UserId.
+A5. [BE] Given Words with Content, IsKnown, IsReinforcement, ShownCount and KnownCount, when the migration has run, then each old word has one UserWords row for the owner with the same five values and the Words row keeps only Id, Name and Translation.
+A6. [BE] Given RotatedWords and WordHistory rows, when the migration has run, then their UserWordId points to the UserWords row of the same old word.
+A7. [BE] Given the migrated database, when a second User is added, then it can have its own Config rows with the same Code as the owner's.
+A8. [BE] Given a Config, Settings, RotatedWords, Schedule, PushSubscriptions or UserWords row, when its UserId is null or names no User, then the save fails.
+A9. [BE] Given a User, when it is deleted, then its UserWords, RotatedWords, WordHistory, Schedule, Settings, Config and PushSubscriptions rows are deleted with it, and the shared Words stay.
+A10. [BE] Given UserWords, when a second row has the same UserId and WordId, then the save fails.
+A11. [BE] Given the migration, when it is rolled back to the previous one, then the old column layout is back and the data is kept.
+A12. [BE] Given the model and the migrations, when they are compared, then there is no pending model change.
+
+==================================================
+B. GOOGLE LOGIN START (GET /api/GoogleLoginStart)
+==================================================
+B1. [BE] Given the Google keys and GOOGLE_LOGIN_REDIRECT_URI, when /api/GoogleLoginStart is called, then it answers 302 to https://accounts.google.com/o/oauth2/v2/auth with client_id, redirect_uri, response_type=code, scope=openid email profile and state.
+B2. [BE] Given two calls, when the redirect addresses are read, then each has its own random state value.
+B3. [BE] Given a state made by GoogleLoginStart, when its callback comes within 10 minutes, then it is accepted; after 10 minutes it is refused.
+B4. [BE] Given a state made by Notion, Google Drive or Spotify, when it comes back to GoogleLoginCallback, then it is refused, and the other way round.
+B5. [BE] Given GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_LOGIN_REDIRECT_URI or FUXI_JWT_SECRET is empty or the secret is shorter than 32 characters, when the API starts, then one error naming only those keys is logged and the API still starts; GoogleLoginStart then redirects to <FUXI_APP_URL>/login?error=failed.
+
+==================================================
+C. GOOGLE LOGIN CALLBACK (GET /api/GoogleLoginCallback)
+==================================================
+C1. [BE] Given a valid state and a code, when the callback runs against a fake Google, then the code is exchanged and the ID token of the answer is read for sub, email, name and picture.
+C2. [BE] Given an email nobody has, when the callback runs, then a User row is created with that name, email and the current UTC time as CreatedDate.
+C3. [BE] Given a new User, when it is created, then the 6 default Config rows are copied for it (same Name, Code, Value, InputType as the defaults).
+C4. [BE] Given an email that already has a User, when the callback runs, then no second User is created and the Config rows are not touched.
+C5. [BE] Given a login, when the callback has run, then the pop-up is redirected (302) to <FUXI_APP_URL>/login/complete#token=<JWT>.
+C6. [BE] Given that JWT, when it is read, then the subject is the User id, the picture claim is Google's picture address and it expires in 30 days (fake clock).
+C7. [BE] Given Google answers an error or the user cancels (error=access_denied), when the callback runs, then it redirects to <FUXI_APP_URL>/login?error=denied and no User is created.
+C8. [BE] Given an unknown, reused or expired state, when the callback runs, then it redirects to <FUXI_APP_URL>/login?error=failed and no User is created.
+C9. [BE] Given Google answers without an email or with email_verified false, when the callback runs, then it redirects to <FUXI_APP_URL>/login?error=failed and no User is created.
+C10. [BE] Given Google's token request fails or times out, when the callback runs, then it redirects to <FUXI_APP_URL>/login?error=failed and the secret is not written to any log.
+C11. [BE] Given the owner's Google account logs in, when the callback runs, then it finds the migrated owner row by email and the existing data is shown (no second User).
+
+==================================================
+D. PROTECTED ENDPOINTS AND DATA FILTERING
+==================================================
+D1. [BE] Given no Authorization header, when any protected /api endpoint is called, then it answers 401 ProblemDetails.
+D2. [BE] Given a token with a wrong signature, an expired token or a token for a User that no longer exists, when a protected endpoint is called, then it answers 401.
+D3. [BE] Given GetVapidPublicKey, GoogleLoginStart, GoogleLoginCallback and the Notion, Google Drive and Spotify callbacks, when they are called without a token, then they are not refused with 401.
+D4. [BE] Given Notion, Google Drive and Spotify connect calls with a token, when the matching callback comes, then its tokens are saved in the Settings rows of that same User.
+D5. [BE] Given two users each with words, when GetCardWords, GetWordsByActive, GetWordsByFilter and GetWordHistory are called as user A, then only A's words and history are returned.
+D6. [BE] Given user B's word id, when user A calls UpdateWordContent, ClearWordContent, UpdateWordKnownStatus or UpdateIsReinforcement with it, then it answers 404 and B's row is unchanged.
+D7. [BE] Given two users each with Config rows, when GetConfigs and UpdateConfig are called as A, then only A's rows are read and changed.
+D8. [BE] Given two users each with Schedule rows, when GetSchedule, UpdateSchedule and DeleteSchedule are called as A, then only A's rows are read, changed or deleted; B's schedule id answers 404.
+D9. [BE] Given two users each with Settings rows, when the Notion, Google Drive, Spotify and Letterboxd endpoints are called as A, then each reads and writes only A's Settings rows.
+D10. [BE] Given user A adds a rotated word, when A's Rotation is read, then B's Rotation is not changed and the Rotation Count of A's own Config applies.
+D11. [BE] Given SavePushSubscription as A, when it is saved, then the row has A's UserId; the same endpoint saved by B moves to B.
+D12. [BE] Given the existing endpoint tests, when they run, then each one logs in as a test user and still passes.
+
+==================================================
+E. WORDS AND USERWORDS
+==================================================
+E1. [BE] Given the model, when the Words table is read, then it has only Id, Name and Translation, and (Name, Translation) is unique.
+E2. [BE] Given the model, when the UserWords table is read, then it has Id, UserId, WordId, Content, IsKnown, IsReinforcement, ShownCount and KnownCount with the old defaults, and (UserId, WordId) is unique.
+E3. [BE] Given a word two users both study, when each user's list is read, then each shows its own IsKnown, Content and counters.
+E4. [BE] Given the API word responses (CardWord, FilteredWord, NotificationWord, WordHistoryItem), when they are compared with the old ones, then every field name and value type is unchanged and "id" is the UserWord id.
+
+==================================================
+F. NOTIFICATIONS PER USER
+==================================================
+F1. [BE] Given two users with due words and one push subscription each, when the timed task runs, then each subscription receives only its own user's words.
+F2. [BE] Given user A is outside A's Notification Window and B is inside, when the task runs, then only B is sent anything.
+F3. [BE] Given user A has no Schedule and B has one, when the task runs, then A uses A's default time Config and B uses B's windows.
+F4. [BE] Given a user with no push subscription, when the task runs, then that user's Rotation is left untouched.
+F5. [BE] Given one user's push fails, when the task runs, then the other user's push is still sent.
+F6. [BE] Given users with Notification Periods 15 and 30 minutes, when the timer starts or UpdateNotificationPeriod is called, then the trigger repeats every 15 minutes.
+F7. [BE] Given a push subscription is reported gone, when the task runs, then only that user's row is deleted.
+
+==================================================
+G. LOGIN PAGE (/login)
+==================================================
+G1. [FE] Given no token, when /login is opened, then the page shows the FuXi logo, the generic page background used by the other pages and a "Continue with Google" button.
+G2. [FE] Given the login page, when the button is clicked, then a pop-up window opens at <API>/api/GoogleLoginStart and the current page does not navigate.
+G3. [FE] Given the pop-up is blocked by the browser, when the button is clicked, then a message tells the Learner to allow pop-ups.
+G4. [FE] Given the pop-up posts a token from the app's own origin, when the message arrives, then the token is saved and the app goes to the active words page.
+G5. [FE] Given a message from another origin, when it arrives, then it is ignored.
+G6. [FE] Given /login?error=denied or error=failed, when the page opens, then the matching message is shown and the button stays usable.
+G7. [FE] Given /login/complete with #token=..., when it opens, then it posts the token to window.opener with the app's origin as the target and closes itself; without an opener it saves the token and goes to the active page.
+G8. [RV] Given the login page, when it is opened at phone width and desktop width, then the logo, text and button are centered and readable, the button has a visible keyboard focus and an accessible name.
+
+==================================================
+H. SESSION AND ROUTING
+==================================================
+H1. [FE] Given no token, when any route other than /login and /login/complete is opened, then the app redirects to /login.
+H2. [FE] Given a valid token, when / or /login is opened, then the active words page (/active) opens.
+H3. [FE] Given an expired token (exp in the past), when the app starts, then the token is removed and /login opens.
+H4. [FE] Given any API call answers 401, when the response arrives, then the token is removed and /login opens.
+H5. [FE] Given a token, when an API call is made, then it carries Authorization: Bearer <token>.
+H6. [FE] Given the Learner clicks Logout, when it is confirmed, then the token and the cached user are removed and /login opens.
+H7. [FE] Given the service worker and the notification click, when a notification is clicked while logged out, then /login opens and, after login, the flashcard of the clicked words opens.
+H8. [BE] Given GetCurrentUser with a valid token, when it is called, then it returns the User's name and email and the token's picture address.
+
+==================================================
+I. USER HEADER IN THE MENU WINDOWS
+==================================================
+I1. [FE] Given a logged-in user, when a menu window (navigation menu) is open, then its top shows the Google image and the name.
+I2. [FE] Given the header, when it is rendered, then the image and the name are aligned vertically (image on top, name under it, both centered).
+I3. [FE] Given the picture address is missing or the image fails to load, when the header renders, then a round placeholder with the first letter of the name shows.
+I4. [FE] Given a long name, when the header renders, then it is cut with an ellipsis and does not widen the menu.
+I5. [FE] Given the image, when it is rendered, then it has alt text with the user's name and is round with a fixed size.
+I6. [RV] Given every window that has the menu (each page header menu), when it is opened, then the header is the same component and appears at the top.
+
+==================================================
+J. SECURITY AND CONFIG
+==================================================
+J1. [RV] Given the code, when searched, then no secret, JWT or Google token is written to a log, an error message or the response body.
+J2. [BE] Given CORS, when the Authorization header is sent from a listed origin, then it is allowed (AllowAnyHeader already covers it) and an unlisted origin is still refused.
+J3. [RV] Given .env.example and the publish roadmap, when read, then GOOGLE_LOGIN_REDIRECT_URI and FUXI_JWT_SECRET are listed with an explanation, and the CSP connect-src still holds.
+J4. [BE] Given the JWT validation, when a token signed with another secret or with alg=none is sent, then it is refused with 401.
+
+==================================================
+K. LIVE CHECK
+==================================================
+K1. [LV] Given the real Google client with the new redirect URI added, when the Learner logs in, then the owner's existing words appear on the active page.
+K2. [LV] Given a second real Google account, when it logs in, then it sees an empty words list and the 6 default Config rows, and does not see the owner's data.
+K3. [LV] Given the live login, when the Learner closes and reopens the app, then the session is still valid until the token expires or Logout.

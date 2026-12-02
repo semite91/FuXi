@@ -162,6 +162,7 @@ public sealed class NotificationServiceTests : IDisposable
     public async Task WindowCheckIsFilteredInSql()
     {
         // D7: the executed SQL carries both date conditions, so no Schedule row is filtered in memory.
+        api.Arrange(context => TestData.AddPushSubscription(context, FCM_ENDPOINT));
         AddOpenWindow();
 
         await api.SendDueWordsAsync();
@@ -239,7 +240,7 @@ public sealed class NotificationServiceTests : IDisposable
 
         var words = await api.GetNotificationWordsAsync(Now);
 
-        words.Select(word => word.Name).Should().Equal(expected.Select(word => word.Name));
+        words.Select(word => word.Name).Should().Equal(expected.Select(word => word.NameOf()));
     }
 
     [Fact]
@@ -249,6 +250,8 @@ public sealed class NotificationServiceTests : IDisposable
         ArrangeAppleAndRiver();
 
         await api.SendDueWordsAsync();
+        // The User is handled again only after its own Notification Period.
+        api.Clock.Advance(TimeSpan.FromMinutes(TestData.SEEDED_NOTIFICATION_PERIOD));
         await api.SendDueWordsAsync();
 
         var payloads = api.PushSender.Sent.Select(sent => sent.Payload).ToList();
@@ -279,7 +282,7 @@ public sealed class NotificationServiceTests : IDisposable
 
         var payload = api.PushSender.Sent.Single().Payload;
         Encoding.UTF8.GetByteCount(payload).Should().BeLessThanOrEqualTo(NotificationPayload.MAX_PAYLOAD_BYTES);
-        var namesById = words.ToDictionary(word => word.Id, word => word.Name);
+        var namesById = words.ToDictionary(word => word.Id, word => word.NameOf());
         var sentIds = WordIdsOf(payload);
         sentIds.Length.Should().BeInRange(1, LONG_WORD_COUNT - 1);
         sentIds.Select(id => namesById[id]).Should().Equal(TitleOf(payload).Split(TITLE_SEPARATOR));
@@ -524,7 +527,7 @@ public sealed class NotificationServiceTests : IDisposable
             return TestData.AddPushSubscription(context, FCM_ENDPOINT);
         });
 
-    private IReadOnlyList<Word> ArrangeAppleAndRiver()
+    private IReadOnlyList<UserWord> ArrangeAppleAndRiver()
     {
         var words = api.Arrange(context =>
         {
@@ -541,7 +544,7 @@ public sealed class NotificationServiceTests : IDisposable
         return words;
     }
 
-    private IReadOnlyList<Word> ArrangeLongDueWords()
+    private IReadOnlyList<UserWord> ArrangeLongDueWords()
     {
         var words = api.Arrange(context =>
         {
@@ -554,7 +557,7 @@ public sealed class NotificationServiceTests : IDisposable
         return words;
     }
 
-    private static Word AddShownWord(FuXiDbContext context, string name, DateTimeOffset lastShownDate)
+    private static UserWord AddShownWord(FuXiDbContext context, string name, DateTimeOffset lastShownDate)
     {
         var word = TestData.AddWord(context, name, shownCount: 1);
         TestData.AddRotatedWord(context, word, lastShownDate: lastShownDate);
@@ -562,7 +565,7 @@ public sealed class NotificationServiceTests : IDisposable
         return word;
     }
 
-    private static Word AddNeverShownWord(FuXiDbContext context, string name)
+    private static UserWord AddNeverShownWord(FuXiDbContext context, string name)
     {
         var word = TestData.AddWord(context, name);
         TestData.AddRotatedWord(context, word);
@@ -581,18 +584,18 @@ public sealed class NotificationServiceTests : IDisposable
     private object ReadRotationState() =>
         api.Read(context => new
         {
-            Rotated = context.RotatedWords.AsNoTracking().OrderBy(rotated => rotated.WordId)
-                .Select(rotated => new { rotated.WordId, rotated.Counter, rotated.LastShownDate }).ToList(),
-            ShownCounts = context.Words.AsNoTracking().OrderBy(word => word.Id).Select(word => new { word.Id, word.ShownCount }).ToList(),
+            Rotated = context.RotatedWords.AsNoTracking().OrderBy(rotated => rotated.UserWordId)
+                .Select(rotated => new { rotated.UserWordId, rotated.Counter, rotated.LastShownDate }).ToList(),
+            ShownCounts = context.UserWords.AsNoTracking().OrderBy(word => word.Id).Select(word => new { word.Id, word.ShownCount }).ToList(),
         });
 
     private static string TooLongName(char letter) => new(letter, NotificationPayload.MAX_PAYLOAD_BYTES);
 
     private IReadOnlyList<LogEntry> WarningLogs() =>
-        api.Logs.Of(typeof(NotificationService).FullName!).Where(entry => entry.Level == LogLevel.Warning).ToList();
+        api.Logs.Of(typeof(UserNotificationService).FullName!).Where(entry => entry.Level == LogLevel.Warning).ToList();
 
     private IReadOnlyList<LogEntry> ErrorLogs() =>
-        api.Logs.Of(typeof(NotificationService).FullName!).Where(entry => entry.Level >= LogLevel.Error).ToList();
+        api.Logs.Of(typeof(UserNotificationService).FullName!).Where(entry => entry.Level >= LogLevel.Error).ToList();
 
     private static string TitleOf(string payload) => ReadField(payload, TITLE_FIELD);
 

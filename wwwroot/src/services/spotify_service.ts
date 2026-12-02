@@ -1,7 +1,7 @@
 // Spotify sign-in and playlist: the API holds the secret and the refresh token; the browser reads the state,
 // goes to the sign-in and saves the playlist link.
 import { API_URL_KEY, createApiClient } from './api_client';
-import { openInNewTab } from './page_location';
+import { startSignIn } from './sign_in_service';
 
 const GET_SPOTIFY_CONNECTION = '/api/GetSpotifyConnection';
 const SPOTIFY_CONNECT = '/api/SpotifyConnect';
@@ -23,7 +23,7 @@ const client = createApiClient(API_URL_KEY);
 export const getSpotifyConnection = (): Promise<SpotifyConnection> => client.get(GET_SPOTIFY_CONNECTION);
 
 /** Opens the Spotify sign-in in a new tab; the API sends the browser back to /settings?spotify=connected|failed. */
-export const connectSpotify = (): void => openInNewTab(client.url(SPOTIFY_CONNECT));
+export const connectSpotify = (): void => startSignIn(SPOTIFY_CONNECT);
 
 /** Saves the playlist the RAG engine reads. The API only checks the link's form. */
 export const updateSpotifyPlaylist = async (playlistLink: string): Promise<string> =>

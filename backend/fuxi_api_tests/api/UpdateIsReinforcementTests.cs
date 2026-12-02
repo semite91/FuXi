@@ -69,7 +69,7 @@ public sealed class UpdateIsReinforcementTests : IDisposable
 
         await UpdateAsync(word.Id, isReinforcement: true).ShouldHaveStatusAsync(HttpStatusCode.NoContent);
 
-        databaseApi.Read(context => context.WordHistories.Count(history => history.WordId == word.Id)).Should().Be(HISTORY_COUNT);
+        databaseApi.Read(context => context.WordHistories.Count(history => history.UserWordId == word.Id)).Should().Be(HISTORY_COUNT);
     }
 
     [Fact]
@@ -117,7 +117,7 @@ public sealed class UpdateIsReinforcementTests : IDisposable
         nowApi.Dispose();
     }
 
-    private Word ArrangeWord(bool wasReinforcement, bool isRotated, string name = TestData.WORD_NAME) =>
+    private UserWord ArrangeWord(bool wasReinforcement, bool isRotated, string name = TestData.WORD_NAME) =>
         databaseApi.Arrange(context =>
         {
             var word = TestData.AddWord(context, name, isReinforcement: wasReinforcement);
@@ -132,9 +132,9 @@ public sealed class UpdateIsReinforcementTests : IDisposable
     private Task<HttpResponseMessage> UpdateAsync(Guid wordId, bool isReinforcement) =>
         databaseApi.Client.PostApiAsync(ApiRoutes.UPDATE_IS_REINFORCEMENT, new { wordId, isReinforcement });
 
-    private Word ReadWord(Word word) =>
-        databaseApi.Read(context => context.Words.AsNoTracking().Single(stored => stored.Id == word.Id));
+    private UserWord ReadWord(UserWord word) =>
+        databaseApi.Read(context => context.UserWords.AsNoTracking().Single(stored => stored.Id == word.Id));
 
     private List<Guid> ReadRotatedWordIds() =>
-        databaseApi.Read(context => context.RotatedWords.AsNoTracking().Select(entry => entry.WordId).ToList());
+        databaseApi.Read(context => context.RotatedWords.AsNoTracking().Select(entry => entry.UserWordId).ToList());
 }

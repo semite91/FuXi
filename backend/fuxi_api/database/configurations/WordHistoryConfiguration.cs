@@ -13,9 +13,9 @@ public sealed class WordHistoryConfiguration : IEntityTypeConfiguration<WordHist
     {
         builder.ToTable(TABLE_NAME);
         builder.Property(history => history.Id).HasDefaultValueSql(ColumnDefaults.UUID_DEFAULT_SQL);
-        builder.HasOne<Word>()
+        builder.HasOne<UserWord>()
             .WithMany()
-            .HasForeignKey(history => history.WordId)
+            .HasForeignKey(history => history.UserWordId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
     }

@@ -26,6 +26,10 @@ public sealed record NowApiSettings
 
     public string? GoogleRedirectUri { get; init; }
 
+    public string? GoogleLoginRedirectUri { get; init; }
+
+    public string? JwtSecret { get; init; } = ApiHost.TEST_JWT_SECRET;
+
     public string? SpotifyClientId { get; init; }
 
     public string? SpotifyClientSecret { get; init; }

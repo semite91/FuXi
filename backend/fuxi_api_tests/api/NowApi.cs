@@ -1,3 +1,4 @@
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
 using FuXi.Api.GoogleDrive;
 using FuXi.Api.Notion;
@@ -42,6 +43,8 @@ public sealed class NowApi(NowApiSettings? settings = null) : IDisposable
         SpotifySettings.CLIENT_ID_KEY,
         SpotifySettings.CLIENT_SECRET_KEY,
         SpotifySettings.REDIRECT_URI_KEY,
+        AuthSettings.LOGIN_REDIRECT_URI_KEY,
+        AuthSettings.JWT_SECRET_KEY,
     ];
 
     private readonly NowApiSettings settings = settings ?? new NowApiSettings();
@@ -52,7 +55,11 @@ public sealed class NowApi(NowApiSettings? settings = null) : IDisposable
 
     public ApiHost Host => host ??= Start();
 
-    public HttpClient Client => client ??= Host.CreateApiClient();
+    /// <summary>A client with a valid session token; the host has no database, so no User is looked up.</summary>
+    public HttpClient Client => client ??= Host.CreateApiClient(ApiHost.NO_DATABASE_USER_ID);
+
+    /// <summary>A client that sends no session token. The caller disposes it.</summary>
+    public HttpClient AnonymousClient() => Host.CreateApiClient();
 
     public IServiceProvider Services => Host.Services;
 
@@ -60,7 +67,7 @@ public sealed class NowApi(NowApiSettings? settings = null) : IDisposable
     public ApiHost Start()
     {
         PrepareEnvironment();
-        var created = new ApiHost(settings.ReplacesServices);
+        var created = new ApiHost(settings.ReplacesServices, skipsUserLookup: true);
         try
         {
             // Reading the services runs Program up to the built application.
@@ -121,5 +128,7 @@ public sealed class NowApi(NowApiSettings? settings = null) : IDisposable
         [SpotifySettings.CLIENT_ID_KEY] = settings.SpotifyClientId,
         [SpotifySettings.CLIENT_SECRET_KEY] = settings.SpotifyClientSecret,
         [SpotifySettings.REDIRECT_URI_KEY] = settings.SpotifyRedirectUri,
+        [AuthSettings.LOGIN_REDIRECT_URI_KEY] = settings.GoogleLoginRedirectUri,
+        [AuthSettings.JWT_SECRET_KEY] = settings.JwtSecret,
     };
 }

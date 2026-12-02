@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import IconButton from '../icon_button/icon_button';
-import NavigationMenu, { type MenuItem } from '../navigation_menu/navigation_menu';
+import NavigationMenu, { type MenuItem, type MenuUser } from '../navigation_menu/navigation_menu';
 import './app_header.less';
 
 const ESCAPE_KEY = 'Escape';
@@ -15,10 +15,14 @@ interface AppHeaderProps {
   /** Where the logo leads: the dashboard. */
   homePath: string;
   onNavigate: (path: string) => void;
+  /** The logged-in user, shown at the top of the menu. */
+  user?: MenuUser | null;
+  logoutLabel?: string;
+  onLogout?: () => void;
 }
 
 /** The logo, which opens the dashboard, and the menu button. The menu closes on a choice, on Escape and on a click outside it. */
-const AppHeader = ({ logoSource, logoText, menuLabel, items, homePath, onNavigate }: AppHeaderProps) => {
+const AppHeader = ({ logoSource, logoText, menuLabel, items, homePath, onNavigate, user, logoutLabel, onLogout }: AppHeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuAreaRef = useRef<HTMLDivElement>(null);
 
@@ -65,7 +69,22 @@ const AppHeader = ({ logoSource, logoText, menuLabel, items, homePath, onNavigat
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
         />
-        {isMenuOpen && <NavigationMenu items={items} onSelect={select} />}
+        {isMenuOpen && (
+          <NavigationMenu
+            items={items}
+            onSelect={select}
+            user={user}
+            logoutLabel={logoutLabel}
+            onLogout={
+              onLogout === undefined
+                ? undefined
+                : () => {
+                    setIsMenuOpen(false);
+                    onLogout();
+                  }
+            }
+          />
+        )}
       </div>
     </header>
   );

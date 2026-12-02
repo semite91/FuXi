@@ -1,4 +1,6 @@
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
+using FuXi.Api.Database.Entities;
 using FuXi.Api.Push;
 using FuXi.Api.Tests.Database;
 using FuXi.Api.Words;
@@ -18,7 +20,7 @@ public sealed class DatabaseApi(bool startsNotificationTimer = false) : IDisposa
     private const string MISSING_ORIGINS_REASON =
         $"{TestDatabase.ENV_FILE_NAME} must give {CorsSettings.ORIGINS_KEY} a value; the API does not start without it.";
 
-    private readonly ApiHost host = new(startsNotificationTimer: startsNotificationTimer);
+    private readonly ApiHost host = CreateHost(startsNotificationTimer);
     private TestDatabase? database;
     private HttpClient? client;
 
@@ -39,7 +41,25 @@ public sealed class DatabaseApi(bool startsNotificationTimer = false) : IDisposa
     /// <summary>Configuration values that win over .env.test. Set them before the first call.</summary>
     public Dictionary<string, string?> Settings => host.Settings;
 
-    public HttpClient Client => client ??= CreateClient();
+    /// <summary>A client logged in as the migrated owner User, who owns the rows of a migrated database.</summary>
+    public HttpClient Client => client ??= CreateClient(OwnerUser.ID);
+
+    /// <summary>A client logged in as another User. The caller disposes it.</summary>
+    public HttpClient ClientOf(Guid userId) => CreateClient(userId);
+
+    /// <summary>A client that sends no session token. The caller disposes it.</summary>
+    public HttpClient AnonymousClient() => CreateClient(null);
+
+    /// <summary>A client that sends this session token. The caller disposes it.</summary>
+    public HttpClient ClientWithToken(string token)
+    {
+        var tokenClient = CreateClient(null);
+        tokenClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+
+        return tokenClient;
+    }
+
+    public string TokenFor(Guid userId, string? picture = null) => host.TokenFor(userId, picture);
 
     /// <summary>The API's own Quartz.NET timer. Only started when this host was created with startsNotificationTimer.</summary>
     public QuartzNotificationTimer NotificationTimer => StartedServices().GetRequiredService<QuartzNotificationTimer>();
@@ -61,6 +81,40 @@ public sealed class DatabaseApi(bool startsNotificationTimer = false) : IDisposa
         return arrange(context);
     }
 
+    /// <summary>Changes the stored state as another User: the rows it adds belong to that User.</summary>
+    public T ArrangeAs<T>(Guid userId, Func<FuXiDbContext, T> arrange)
+    {
+        using var context = Database.CreateContext(userId);
+
+        return arrange(context);
+    }
+
+    /// <summary>Changes the stored state as another User.</summary>
+    public void ArrangeAs(Guid userId, Action<FuXiDbContext> arrange) => ArrangeAs(userId, context =>
+    {
+        arrange(context);
+
+        return 0;
+    });
+
+    /// <summary>Adds another User with the 6 default settings, the way the first login does. Returns its id.</summary>
+    public Guid AddUser(string email = "other@fuxi.test")
+    {
+        var user = new User { Name = "Other", Email = email, CreatedDate = TestData.Now };
+        Arrange(context =>
+        {
+            context.Users.Add(user);
+            context.SaveChanges();
+        });
+        ArrangeAs(user.Id, context =>
+        {
+            context.Configs.AddRange(ConfigDefaults.Create());
+            context.SaveChanges();
+        });
+
+        return user.Id;
+    }
+
     /// <summary>Reads the stored state through a new context, so nothing comes from a change tracker.</summary>
     public T Read<T>(Func<FuXiDbContext, T> read) => Arrange(read);
 
@@ -68,6 +122,7 @@ public sealed class DatabaseApi(bool startsNotificationTimer = false) : IDisposa
     public async Task<IReadOnlyList<NotificationWord>> GetNotificationWordsAsync(DateTimeOffset date)
     {
         using var scope = StartedServices().CreateScope();
+        scope.ServiceProvider.GetRequiredService<CurrentUser>().Id = OwnerUser.ID;
         var wordService = scope.ServiceProvider.GetRequiredService<WordService>();
 
         return await wordService.GetNotificationWordsAsync(date, TestContext.Current.CancellationToken);
@@ -90,6 +145,15 @@ public sealed class DatabaseApi(bool startsNotificationTimer = false) : IDisposa
         client?.Dispose();
         host.Dispose();
         database?.Dispose();
+    }
+
+    // The session secret is set here, so a test can still set it empty.
+    private static ApiHost CreateHost(bool startsNotificationTimer)
+    {
+        var created = new ApiHost(startsNotificationTimer: startsNotificationTimer);
+        created.Settings[AuthSettings.JWT_SECRET_KEY] = ApiHost.TEST_JWT_SECRET;
+
+        return created;
     }
 
     private static TestDatabase Recreate()
@@ -116,11 +180,11 @@ public sealed class DatabaseApi(bool startsNotificationTimer = false) : IDisposa
         Assert.False(string.IsNullOrWhiteSpace(configuration[CorsSettings.ORIGINS_KEY]), MISSING_ORIGINS_REASON);
     }
 
-    private HttpClient CreateClient()
+    private HttpClient CreateClient(Guid? userId)
     {
         StartedServices();
 
-        return host.CreateApiClient();
+        return host.CreateApiClient(userId);
     }
 
     private IServiceProvider StartedServices()

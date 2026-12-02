@@ -1,4 +1,5 @@
 // The only place that calls fetch. Each service builds its client from one base URL key.
+import { clearToken, readToken } from './session_store';
 
 export const API_URL_KEY = 'VITE_FUXI_API_URL';
 export const RAG_URL_KEY = 'VITE_FUXI_RAG_URL';
@@ -12,6 +13,9 @@ const METHOD_GET = 'GET';
 const METHOD_POST = 'POST';
 const METHOD_DELETE = 'DELETE';
 const NO_CONTENT_STATUS = 204;
+const UNAUTHORIZED_STATUS = 401;
+const AUTHORIZATION_HEADER = 'Authorization';
+const BEARER_SCHEME = 'Bearer';
 const TRAILING_SLASHES = /\/+$/;
 
 export type QueryValue = string | readonly string[] | undefined;
@@ -88,13 +92,27 @@ const readErrorMessage = async (response: Response): Promise<string> => {
   return FAILED_MESSAGE;
 };
 
-const send = async <T>(url: string, init: RequestInit): Promise<T> => {
+// Only the .NET API knows the session token; the RAG engine gets none.
+const withSession = (baseUrlKey: string, init: RequestInit): RequestInit => {
+  const token = baseUrlKey === API_URL_KEY ? readToken() : null;
+
+  return token === null
+    ? init
+    : { ...init, headers: { ...(init.headers as Record<string, string> | undefined), [AUTHORIZATION_HEADER]: `${BEARER_SCHEME} ${token}` } };
+};
+
+const send = async <T>(baseUrlKey: string, url: string, init: RequestInit): Promise<T> => {
   let response: Response;
 
   try {
-    response = await fetch(url, init);
+    response = await fetch(url, withSession(baseUrlKey, init));
   } catch {
     throw new ApiError(null, UNREACHABLE_MESSAGE);
+  }
+
+  // The token is refused (expired, or its user is gone), so the session ends and the app opens the login page.
+  if (response.status === UNAUTHORIZED_STATUS && baseUrlKey === API_URL_KEY) {
+    clearToken();
   }
 
   if (!response.ok) {
@@ -116,9 +134,9 @@ const send = async <T>(url: string, init: RequestInit): Promise<T> => {
 
 /** The base URL is read on each call, so a missing key rejects the call that needs it. */
 export const createApiClient = (baseUrlKey: string): ApiClient => ({
-  get: async (path, query) => send(buildUrl(requireBaseUrl(baseUrlKey), path, query), { method: METHOD_GET }),
+  get: async (path, query) => send(baseUrlKey, buildUrl(requireBaseUrl(baseUrlKey), path, query), { method: METHOD_GET }),
   post: async (path, body) =>
-    send(buildUrl(requireBaseUrl(baseUrlKey), path), {
+    send(baseUrlKey, buildUrl(requireBaseUrl(baseUrlKey), path), {
       method: METHOD_POST,
       headers: { 'Content-Type': JSON_CONTENT_TYPE },
       body: JSON.stringify(body ?? {}),
@@ -129,13 +147,13 @@ export const createApiClient = (baseUrlKey: string): ApiClient => ({
     const form = new FormData();
     form.append(partName, file);
 
-    return send(buildUrl(requireBaseUrl(baseUrlKey), path), {
+    return send(baseUrlKey, buildUrl(requireBaseUrl(baseUrlKey), path), {
       method: METHOD_POST,
       headers: { [APP_HEADER]: APP_HEADER_VALUE },
       body: form,
     });
   },
-  remove: async (path, query) => send(buildUrl(requireBaseUrl(baseUrlKey), path, query), { method: METHOD_DELETE }),
+  remove: async (path, query) => send(baseUrlKey, buildUrl(requireBaseUrl(baseUrlKey), path, query), { method: METHOD_DELETE }),
   url: (path) => buildUrl(requireBaseUrl(baseUrlKey), path),
 });
 

@@ -63,7 +63,7 @@ public sealed class UpdateWordContentTests : IDisposable
 
         ReadWord(word).Content.Should().Be(INJECTION_CONTENT);
         ReadWord(other).Should().BeEquivalentTo(other);
-        databaseApi.Read(context => context.Words.Count()).Should().Be(TWO_WORDS);
+        databaseApi.Read(context => context.UserWords.Count()).Should().Be(TWO_WORDS);
         databaseApi.Read(context => context.Configs.Count()).Should().Be(TestData.SEEDED_CONFIG_COUNT);
     }
 
@@ -124,6 +124,6 @@ public sealed class UpdateWordContentTests : IDisposable
     private Task<HttpResponseMessage> UpdateAsync(Guid id, string content) =>
         databaseApi.Client.PostApiAsync(ApiRoutes.UPDATE_WORD_CONTENT, new { id, content });
 
-    private Word ReadWord(Word word) =>
-        databaseApi.Read(context => context.Words.AsNoTracking().Single(stored => stored.Id == word.Id));
+    private UserWord ReadWord(UserWord word) =>
+        databaseApi.Read(context => context.UserWords.AsNoTracking().Single(stored => stored.Id == word.Id));
 }

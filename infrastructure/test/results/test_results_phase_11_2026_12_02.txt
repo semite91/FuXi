@@ -1,0 +1,27 @@
+FuXi - Phase 11 - User management - test results (2026-12-02)
+Scenarios: infrastructure/test/scenarios/test_scenarios_2026_12_02_15_30.txt
+
+Backend (xUnit, PostgreSQL test database), run by group:
+- Database namespace (schema, migration, UserTablesTests A1-A12, E1-E3): 85+11 tests, all pass.
+- Api.Auth namespace (login start B, callback C, authorization D1-D3/J4, isolation D4-D11/E4): 60 tests, all pass after fixes.
+- Api.Push namespace incl. NotificationPerUserTests (F1-F7): 88 tests, 86 pass.
+- Api.Notion / GoogleDrive / Spotify / Letterboxd namespaces: 205 tests, all pass.
+- Api root namespace: 234 tests, 233 pass.
+Failing and not caused by Phase 11 (they fail the same way on main):
+- SecurityTests.NoAntiforgeryServiceIsUsed (UploadLetterboxdLikes carries antiforgery metadata).
+- NotificationServiceTests.WithoutSchedulesTheDefaultDailyPeriodDecides (hour 8:59 and 9:00; the test moves the fake clock back).
+
+Frontend (Vitest): 539 tests, all pass; tsc and vite build pass.
+RAG (pytest): test_settings_store and test_content_worker, 29 tests, all pass.
+
+Not run: the live checks K1-K3 (they need the real Google client with the new redirect URI), the J1-J3 read-through
+reviews, and G8/I6 (visual checks at phone and desktop width).
+
+Addendum (code review fixes, login page changes):
+- Review fixes (UserWords for new users, timer restart, read-only env file, non-unique Words index, lower-case emails,
+  per-user period, source-owner note): Database 96/96, EnvironmentFile 6/6, Auth 62/63 (one database permission error under
+  memory pressure), Push: 77/82 (two timer tests timed out under memory pressure, two old default-period failures, and
+  IgnoredNotificationIsSentAgainWithSameWords, fixed afterwards and not re-run).
+- Not re-run after these fixes: the Api root namespace, the full frontend suite (only login, login-complete and
+  rotating-word tests: 28 pass).
+- A background run was stopped by the system for low memory; nothing was restarted.

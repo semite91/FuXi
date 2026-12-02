@@ -1,3 +1,4 @@
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
 using FuXi.Api.Database.Entities;
 using FuXi.Api.OAuth;
@@ -9,6 +10,7 @@ namespace FuXi.Api.GoogleDrive;
 public sealed class GoogleDriveService(
     FuXiDbContext database,
     IConfiguration configuration,
+    CurrentUser currentUser,
     OAuthStateStore stateStore,
     GoogleOAuthClient oauthClient,
     ILogger<GoogleDriveService> logger)
@@ -48,7 +50,7 @@ public sealed class GoogleDriveService(
             ["scope"] = DRIVE_READ_ONLY_SCOPE,
             ["access_type"] = "offline",
             ["prompt"] = "consent",
-            ["state"] = stateStore.Create(GoogleDriveSettings.SOURCE_NAME),
+            ["state"] = stateStore.Create(GoogleDriveSettings.SOURCE_NAME, currentUser.Id),
         });
     }
 
@@ -59,10 +61,12 @@ public sealed class GoogleDriveService(
         var options = GoogleDriveSettings.ReadClient(configuration);
 
         // The state is checked first, so it is used up even when the Learner cancelled on Google.
-        if (!stateStore.TryUse(GoogleDriveSettings.SOURCE_NAME, state) || options is null || !string.IsNullOrEmpty(error) || string.IsNullOrEmpty(code))
+        if (!stateStore.TryUse(GoogleDriveSettings.SOURCE_NAME, state, out var userId) || userId is null || options is null || !string.IsNullOrEmpty(error) || string.IsNullOrEmpty(code))
         {
             return failedAddress;
         }
+
+        currentUser.Id = userId;
 
         return resultAddress.For(await TryConnectAsync(options, code, cancellationToken));
     }

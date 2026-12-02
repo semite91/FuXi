@@ -1,7 +1,7 @@
 // Google Drive sign-in and folder: the API holds the secret and the refresh token; the browser reads the state,
 // goes to the sign-in and saves the folder link.
 import { API_URL_KEY, createApiClient } from './api_client';
-import { openInNewTab } from './page_location';
+import { startSignIn } from './sign_in_service';
 
 const GET_GOOGLE_DRIVE_CONNECTION = '/api/GetGoogleDriveConnection';
 const GOOGLE_DRIVE_CONNECT = '/api/GoogleDriveConnect';
@@ -23,7 +23,7 @@ const client = createApiClient(API_URL_KEY);
 export const getGoogleDriveConnection = (): Promise<GoogleDriveConnection> => client.get(GET_GOOGLE_DRIVE_CONNECTION);
 
 /** Opens the Google sign-in in a new tab; the API sends the browser back to /settings?drive=connected|failed. */
-export const connectGoogleDrive = (): void => openInNewTab(client.url(GOOGLE_DRIVE_CONNECT));
+export const connectGoogleDrive = (): void => startSignIn(GOOGLE_DRIVE_CONNECT);
 
 /** Saves the folder the RAG engine reads. The API only checks the link's form. */
 export const updateGoogleDriveFolder = async (folderLink: string): Promise<string> =>

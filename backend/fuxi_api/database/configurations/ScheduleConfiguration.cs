@@ -15,6 +15,7 @@ public sealed class ScheduleConfiguration : IEntityTypeConfiguration<Schedule>
     {
         builder.ToTable(TABLE_NAME, table =>
             table.HasCheckConstraint(END_DATE_AFTER_START_DATE_CHECK, END_DATE_AFTER_START_DATE_SQL));
+        builder.HasOne<User>().WithMany().HasForeignKey(schedule => schedule.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Property(schedule => schedule.Id).HasDefaultValueSql(ColumnDefaults.UUID_DEFAULT_SQL);
     }
 }

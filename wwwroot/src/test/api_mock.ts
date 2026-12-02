@@ -66,8 +66,13 @@ export const mockApi = (routes: Record<string, Route> = {}): ApiMock => {
       form: init?.body instanceof FormData ? init.body : undefined,
       headers: (init?.headers ?? {}) as Record<string, string>,
     };
-    calls.push(call);
 
+    // The menu reads the logged-in user on every page; unless a test sets that answer, the read is neither recorded nor counted.
+    if (method === 'GET' && url.pathname === '/api/GetCurrentUser' && !table.has('GET /api/GetCurrentUser')) {
+      return new Response(JSON.stringify({ name: 'Test User', email: 'test@fuxi.test', picture: null }), { status: OK_STATUS });
+    }
+
+    calls.push(call);
     const route = table.get(`${method} ${url.pathname}`);
 
     if (route === undefined) {

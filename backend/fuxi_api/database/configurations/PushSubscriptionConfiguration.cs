@@ -12,6 +12,7 @@ public sealed class PushSubscriptionConfiguration : IEntityTypeConfiguration<Pus
     public void Configure(EntityTypeBuilder<PushSubscription> builder)
     {
         builder.ToTable(TABLE_NAME);
+        builder.HasOne<User>().WithMany().HasForeignKey(subscription => subscription.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
         builder.Property(subscription => subscription.Id).HasDefaultValueSql(ColumnDefaults.UUID_DEFAULT_SQL);
     }
 }

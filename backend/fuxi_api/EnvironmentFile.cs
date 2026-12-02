@@ -29,21 +29,51 @@ public static class EnvironmentFile
         Env.Load(path);
     }
 
+    /// <summary>Adds KEY=value to the env file in use, so the value survives a restart. False when there is no env file.</summary>
+    public static bool TryAppend(string key, string value)
+    {
+        var path = Environment.GetEnvironmentVariable(PATH_VARIABLE);
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            path = FindDefaultFile();
+        }
+
+        if (path is null || !File.Exists(path))
+        {
+            return false;
+        }
+
+        try
+        {
+            File.AppendAllText(path, $"{Environment.NewLine}{key}={value}{Environment.NewLine}");
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // A read-only or locked file: the caller keeps the value in memory.
+            return false;
+        }
+
+        return true;
+    }
+
     /// <summary>True when FUXI_ENV_FILE is set or a .env file exists in or above the current directory.</summary>
     public static bool IsAvailable() =>
         !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(PATH_VARIABLE)) || HasDefaultFileAbove();
 
+    private static bool HasDefaultFileAbove() => FindDefaultFile() is not null;
+
     // Same search as Env.TraversePath(): the current directory, then each parent.
-    private static bool HasDefaultFileAbove()
+    private static string? FindDefaultFile()
     {
         for (var directory = new DirectoryInfo(Directory.GetCurrentDirectory()); directory is not null; directory = directory.Parent)
         {
-            if (File.Exists(Path.Combine(directory.FullName, DEFAULT_FILE_NAME)))
+            var path = Path.Combine(directory.FullName, DEFAULT_FILE_NAME);
+            if (File.Exists(path))
             {
-                return true;
+                return path;
             }
         }
 
-        return false;
+        return null;
     }
 }

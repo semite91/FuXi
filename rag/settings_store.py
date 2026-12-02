@@ -13,8 +13,10 @@ GOOGLE_DRIVE_FOLDER_ID_CODE = "GoogleDriveFolderId"
 SPOTIFY_REFRESH_TOKEN_CODE = "SpotifyRefreshToken"
 SPOTIFY_PLAYLIST_ID_CODE = "SpotifyPlaylistId"
 LETTERBOXD_LIKED_FILMS_CSV_CODE = "LetterboxdLikedFilmsCsv"
-UPDATE_SETTING = 'UPDATE "Settings" SET "Value" = %s WHERE "Code" = %s'
-SELECT_SETTINGS = 'SELECT "Code", "Value" FROM "Settings" WHERE "Code" = ANY(%s)'
+# Settings rows belong to Users. The engine builds one index, so it serves one User: the first one, the owner.
+OWNER_USER_ID_SQL = '(SELECT "Id" FROM "Users" ORDER BY "CreatedDate", "Id" LIMIT 1)'
+UPDATE_SETTING = f'UPDATE "Settings" SET "Value" = %s WHERE "Code" = %s AND "UserId" = {OWNER_USER_ID_SQL}'
+SELECT_SETTINGS = f'SELECT "Code", "Value" FROM "Settings" WHERE "Code" = ANY(%s) AND "UserId" = {OWNER_USER_ID_SQL}'
 CONNECT_TIMEOUT_SECONDS = 10
 READ_FAILED_MESSAGE = "the Settings table could not be read"
 WRITE_FAILED_MESSAGE = "the Settings table could not be written"

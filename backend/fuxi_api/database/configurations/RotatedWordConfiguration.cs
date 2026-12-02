@@ -15,10 +15,11 @@ public sealed class RotatedWordConfiguration : IEntityTypeConfiguration<RotatedW
         builder.ToTable(TABLE_NAME);
         builder.Property(rotatedWord => rotatedWord.Id).HasDefaultValueSql(ColumnDefaults.UUID_DEFAULT_SQL);
         builder.Property(rotatedWord => rotatedWord.Counter).HasDefaultValue(DEFAULT_COUNTER);
-        builder.HasIndex(rotatedWord => rotatedWord.WordId).IsUnique();
-        builder.HasOne<Word>()
+        builder.HasOne<User>().WithMany().HasForeignKey(rotatedWord => rotatedWord.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(rotatedWord => rotatedWord.UserWordId).IsUnique();
+        builder.HasOne<UserWord>()
             .WithMany()
-            .HasForeignKey(rotatedWord => rotatedWord.WordId)
+            .HasForeignKey(rotatedWord => rotatedWord.UserWordId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
     }

@@ -13,6 +13,7 @@ public sealed class SettingConfiguration : IEntityTypeConfiguration<Setting>
     {
         builder.ToTable(TABLE_NAME);
         builder.Property(setting => setting.Id).HasDefaultValueSql(ColumnDefaults.UUID_DEFAULT_SQL);
-        builder.HasIndex(setting => setting.Code).IsUnique();
+        builder.HasIndex(setting => new { setting.UserId, setting.Code }).IsUnique();
+        builder.HasOne<User>().WithMany().HasForeignKey(setting => setting.UserId).IsRequired().OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -25,6 +25,7 @@ import { useGoogleDriveConnection } from '../hooks/use_google_drive_connection';
 import { useLetterboxdLikes, type UploadError } from '../hooks/use_letterboxd_likes';
 import type { LinkSaveError } from '../hooks/use_link_choice';
 import { useNotificationPermission } from '../hooks/use_notification_permission';
+import { useCurrentUser } from '../hooks/use_current_user';
 import { useNotionConnection } from '../hooks/use_notion_connection';
 import { useSpotifyConnection } from '../hooks/use_spotify_connection';
 import { folderAddress } from '../services/google_drive_service';
@@ -85,6 +86,7 @@ const connectionStateText = (connection: { isConnected: boolean } | null, name: 
 };
 
 const SettingsPage = () => {
+  const user = useCurrentUser();
   const embeddings = useEmbeddingsUpdate();
   const notification = useNotificationPermission();
   const notion = useNotionConnection();
@@ -120,6 +122,7 @@ const SettingsPage = () => {
         onEnable={() => void notification.enable()}
       />
       {notification.hasFailed && <StatusMessage kind="error" text={PERMISSION_TEXTS.failed} />}
+      {user !== null && !user.usesOwnSources && <StatusMessage kind="note" text={REQUESTS_TEXTS.sharedSources} />}
       <DisclosureToggle
         label={REQUESTS_TEXTS.title}
         isOpen={isRequestsOpen}

@@ -174,7 +174,7 @@ public sealed class PushSendingNowTests
         using var provider = CreateApiServices();
 
         provider.GetRequiredService<IPushMessageSender>().Should().BeOfType<WebPushMessageSender>();
-        typeof(NotificationService).GetConstructors().Single().GetParameters()
+        typeof(UserNotificationService).GetConstructors().Single().GetParameters()
             .Should().Contain(parameter => parameter.ParameterType == typeof(IPushMessageSender));
 
         using var api = new NowApi();

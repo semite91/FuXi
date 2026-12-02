@@ -117,6 +117,7 @@ export const SETTINGS_TEXTS = {
 } as const;
 
 export const REQUESTS_TEXTS = {
+  sharedSources: "Word content is built from the first account's sources only, so the sources you connect here are not used yet.",
   title: 'Requests',
 } as const;
 
@@ -194,4 +195,21 @@ export const CREDITS_TEXTS = {
   title: 'Credits',
   tmdbLogo: 'TMDB',
   tmdbNotice: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+} as const;
+
+export const LOGIN_TEXTS = {
+  title: 'Welcome to FuXi',
+  welcomeWords: ['Welcome', 'Hoş geldin', '欢迎', 'Bienvenue', 'Bienvenido', 'Willkommen'],
+  tagline: 'Learn English words with timed reminders',
+  whisper: 'No ads. No pressure. Just words.',
+  continueWithGoogle: 'Continue with Google',
+  popupBlocked: 'The login window was blocked. Allow pop-ups for this site and try again.',
+  denied: 'The login was cancelled.',
+  failed: 'The login failed. Please try again.',
+  completing: 'Finishing the login',
+  footer: '2026 Sami HABİP · Tüm hakları saklıdır',
+} as const;
+
+export const USER_TEXTS = {
+  logout: 'Log out',
 } as const;
