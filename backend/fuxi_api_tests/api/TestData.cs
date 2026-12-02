@@ -12,7 +12,7 @@ public static class TestData
     public const string ROTATION_PERIOD_CODE = ConfigCodes.ROTATION_PERIOD;
     public const string REINFORCEMENT_PERIOD_CODE = ConfigCodes.REINFORCEMENT_PERIOD;
     public const string NOTIFICATION_PERIOD_CODE = ConfigCodes.NOTIFICATION_PERIOD;
-    public const int SEEDED_CONFIG_COUNT = 4;
+    public const int SEEDED_CONFIG_COUNT = 6;
     public const int SEEDED_ROTATION_COUNT = 20;
     public const int SEEDED_ROTATION_PERIOD = 15;
     public const int SEEDED_REINFORCEMENT_PERIOD = 10800;

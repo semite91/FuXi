@@ -54,7 +54,6 @@
   justify-content: center;
   gap: @space-small;
   border-radius: @border-radius-pill;
-  color: var(--color-on-accent);
   font-size: var(--font-size-large);
   font-weight: @font-weight-bold;
   transition: transform @transition-fast, box-shadow @transition-fast, background-color @transition-fast;
@@ -69,19 +68,17 @@
   }
 
   &--no {
-    background: var(--color-no);
+    .parchment-button(var(--color-no-hover));
 
     &:hover {
-      background: var(--color-no-hover);
       box-shadow: @box-shadow-no;
     }
   }
 
   &--yes {
-    background: var(--color-yes);
+    .parchment-button(var(--color-yes));
 
     &:hover {
-      background: var(--color-yes-hover);
       box-shadow: @box-shadow-yes;
     }
   }

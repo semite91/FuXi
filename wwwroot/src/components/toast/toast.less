@@ -2,17 +2,25 @@
 
 .toast-region {
   position: fixed;
-  top: @space-large;
-  right: @space-large;
+  bottom: @space-large;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 60;
   display: flex;
   flex-direction: column;
+  // Only the toasts catch the pointer, so the page under the gaps stays usable.
+  pointer-events: none;
   gap: @space-small;
   max-width: calc(100vw - (@space-large * 2));
   width: 22rem;
 }
 
 .toast {
+  pointer-events: auto;
+  // The Learner drags a toast; touch must not scroll the page meanwhile.
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
   display: flex;
   align-items: center;
   gap: @space-small;
@@ -25,6 +33,10 @@
   box-shadow: 0 8px 24px var(--color-shadow-menu);
   font-size: var(--font-size-text);
   line-height: 1.4;
+}
+
+.toast--dragging {
+  cursor: grabbing;
 }
 
 .toast--progress {

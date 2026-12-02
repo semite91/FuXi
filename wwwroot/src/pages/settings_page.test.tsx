@@ -664,7 +664,6 @@ const notionAnswer = (isConnected: boolean, workspaceName: string | null) => ({
 });
 
 test.each([
-  ['E4', false, null, 'Not connected'],
   ['E5', true, 'Study Notes', 'Connected: Study Notes'],
   ['E6', true, null, 'Connected'],
 ])('6b %s isConnected %s with workspace %s reads "%s"', async (_, isConnected, workspaceName, text) => {
@@ -681,9 +680,7 @@ const clickConnect = () => {
 };
 
 test.each([
-  ['E7', 'Not connected', notionAnswer(false, null)],
   ['E8 (reconnect)', 'Connected: Study Notes', notionAnswer(true, 'Study Notes')],
-  ['E10 when GetNotionConnection fails', 'Not connected', { 'GET /api/GetNotionConnection': networkFailure }],
 ])('6b %s the row reads "%s" and the Notion button opens the API sign-in start in a new tab', async (_, text, route) => {
   openRequests(route);
   expect(await within(rowOf('Notion')).findByText(text)).toBeInTheDocument();
@@ -693,11 +690,24 @@ test.each([
   expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(NOTION_CONNECT_URL);
 });
 
+test.each([
+  ['E4', notionAnswer(false, null)],
+  ['E10 when GetNotionConnection fails', { 'GET /api/GetNotionConnection': networkFailure }],
+])('6b %s the row shows no state and the Notion button opens the API sign-in start in a new tab', async (_, route) => {
+  const api = openRequests(route);
+  await waitFor(() => expect(api.callsTo('GetNotionConnection')).toHaveLength(1));
+
+  expect(within(rowOf('Notion')).queryByRole('status')).not.toBeInTheDocument();
+  clickConnect();
+
+  expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(NOTION_CONNECT_URL);
+});
+
 test('6b E4-E6 while GetNotionConnection is pending the row shows no state, so a connected Notion never reads "Not connected"', async () => {
   const pending = deferred();
   openRequests({ 'GET /api/GetNotionConnection': () => pending.promise });
 
-  expect(within(rowOf('Notion')).queryByText('Not connected')).not.toBeInTheDocument();
+  expect(within(rowOf('Notion')).queryByRole('status')).not.toBeInTheDocument();
   await act(async () => pending.resolve({ body: { isConnected: true, workspaceName: 'Study Notes' } }));
 
   expect(screen.getByText('Connected: Study Notes')).toBeInTheDocument();
@@ -723,7 +733,7 @@ test('6b E12 ?notion=failed opens the Requests toggle with the alert "Notion cou
 
   expect(requestsToggle()).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('alert')).toHaveTextContent('Notion could not be connected.');
-  expect(await within(rowOf('Notion')).findByText('Not connected')).toBeInTheDocument();
+  expect(within(rowOf('Notion')).queryByRole('status')).not.toBeInTheDocument();
 });
 
 test('6b E11 ?notion=connected shows no alert', async () => {
@@ -844,12 +854,12 @@ test('6b F7 the Notion tip starts at the i button and grows to the right, so it 
   expect(screen.getByRole('tooltip')).toHaveClass('tooltip__text', 'tooltip__text--start');
 });
 
-test('P2 the "Update embeddings" tip keeps ending at its i button', () => {
+test('P2 the "Update embeddings" tip starts at its i button and grows to the right, so all of its text is visible', () => {
   openSettings();
 
   fireEvent.focus(button('About updating embeddings'));
 
-  expect(screen.getByRole('tooltip')).not.toHaveClass('tooltip__text--start');
+  expect(screen.getByRole('tooltip')).toHaveClass('tooltip__text', 'tooltip__text--start');
 });
 
 // Phase 6c sections E to G: the Google Drive row, the folder pop-up and its i tooltip.
@@ -898,10 +908,8 @@ test('6c E3 opening the Settings page calls GetGoogleDriveConnection once', asyn
 });
 
 test.each([
-  ['E4', driveAnswer(false), 'Not connected'],
   ['E5', driveAnswer(true, EMAIL), `Connected: ${EMAIL}`],
   ['E5 without an email', driveAnswer(true), 'Connected'],
-  ['E6 when GetGoogleDriveConnection fails', { 'GET /api/GetGoogleDriveConnection': networkFailure }, 'Not connected'],
 ])('6c %s the Google Drive row reads "%s"', async (_, route, text) => {
   openRequests(route);
 
@@ -909,8 +917,8 @@ test.each([
 });
 
 test('6c E4 not connected, the row has no "Choose folder" button and no folder line', async () => {
-  openRequests(driveAnswer(false));
-  await within(driveRow()).findByText('Not connected');
+  const api = openRequests(driveAnswer(false));
+  await waitFor(() => expect(api.callsTo('GetGoogleDriveConnection')).toHaveLength(1));
 
   expect(within(driveRow()).queryByRole('button', { name: 'Choose folder' })).not.toBeInTheDocument();
   expect(within(driveRow()).queryByText('No folder chosen')).not.toBeInTheDocument();
@@ -927,12 +935,14 @@ test('6c E6 while GetGoogleDriveConnection is pending the row shows no state', a
 });
 
 test.each([
-  ['E7', driveAnswer(false), 'Not connected'],
+  ['E7', driveAnswer(false), undefined],
   ['E7 (reconnect)', driveAnswer(true, EMAIL, FOLDER_ID), `Connected: ${EMAIL}`],
-  ['E6 after a failed read', { 'GET /api/GetGoogleDriveConnection': networkFailure }, 'Not connected'],
+  ['E6 after a failed read', { 'GET /api/GetGoogleDriveConnection': networkFailure }, undefined],
 ])('6c %s the row reads "%s" and the Google Drive button opens the API sign-in start in a new tab', async (_, route, text) => {
   openRequests(route);
-  await within(driveRow()).findByText(text);
+  if (text) {
+    await within(driveRow()).findByText(text);
+  }
   vi.mocked(openInNewTab).mockClear();
 
   fireEvent.click(button(CONNECT_DRIVE));
@@ -1193,14 +1203,22 @@ test('6d D3 opening the Settings page calls GetLetterboxdLikes once', async () =
 });
 
 test.each([
-  ['D4', letterboxdAnswer(false), 'No file uploaded'],
   ['D5', letterboxdAnswer(true, 12), 'Uploaded: 12 movies'],
   ['D5 one movie', letterboxdAnswer(true, 1), 'Uploaded: 1 movie'],
-  ['D6 when GetLetterboxdLikes fails', { 'GET /api/GetLetterboxdLikes': networkFailure }, 'No file uploaded'],
 ])('6d %s the Letterboxd row reads "%s"', async (_, route, text) => {
   openRequests(route);
 
   expect(await within(letterboxdRow()).findByText(text)).toBeInTheDocument();
+});
+
+test.each([
+  ['D4', letterboxdAnswer(false)],
+  ['D6 when GetLetterboxdLikes fails', { 'GET /api/GetLetterboxdLikes': networkFailure }],
+])('6d %s the Letterboxd row shows no state', async (_, route) => {
+  const api = openRequests(route);
+  await waitFor(() => expect(api.callsTo('GetLetterboxdLikes')).toHaveLength(1));
+
+  expect(within(letterboxdRow()).queryByRole('status')).not.toBeInTheDocument();
 });
 
 test('6d D6 while GetLetterboxdLikes is pending the row shows no state, and the button still works', async () => {
@@ -1290,7 +1308,7 @@ test('6d E6 a 400 keeps the pop-up open with the file alert, and the row does no
   chooseFile(likesFile());
 
   expect(await within(guide()).findByRole('alert')).toHaveTextContent(NOT_A_LIKES_FILE);
-  expect(within(letterboxdRow()).getByText('No file uploaded')).toBeInTheDocument();
+  expect(within(letterboxdRow()).queryByRole('status')).not.toBeInTheDocument();
 });
 
 test('6d E7 any other failure keeps the pop-up open with "The file could not be uploaded."', async () => {
@@ -1427,10 +1445,8 @@ test('6e H3 opening the Settings page calls GetSpotifyConnection once', async ()
 });
 
 test.each([
-  ['H4', spotifyAnswer(false), 'Not connected'],
   ['H5', spotifyAnswer(true, SPOTIFY_NAME), `Connected: ${SPOTIFY_NAME}`],
   ['H5 without a name', spotifyAnswer(true), 'Connected'],
-  ['H6 when GetSpotifyConnection fails', { 'GET /api/GetSpotifyConnection': networkFailure }, 'Not connected'],
 ])('6e %s the Spotify row reads "%s"', async (_, route, text) => {
   openRequests(route);
 
@@ -1438,8 +1454,8 @@ test.each([
 });
 
 test('6e H4 not connected, the row has no "Connect again" button and no playlist line', async () => {
-  openRequests(spotifyAnswer(false));
-  await within(spotifyRow()).findByText('Not connected');
+  const api = openRequests(spotifyAnswer(false));
+  await waitFor(() => expect(api.callsTo('GetSpotifyConnection')).toHaveLength(1));
 
   expect(within(spotifyRow()).queryByRole('button', { name: 'Connect again' })).not.toBeInTheDocument();
   expect(within(spotifyRow()).queryByText('No playlist chosen')).not.toBeInTheDocument();
@@ -1456,11 +1472,11 @@ test('6e H6 while GetSpotifyConnection is pending the row shows no state', async
 });
 
 test.each([
-  ['H7', spotifyAnswer(false), 'Not connected'],
-  ['H6 after a failed read', { 'GET /api/GetSpotifyConnection': networkFailure }, 'Not connected'],
-])('6e %s not connected (%s), the Spotify button opens the API sign-in start in a new tab', async (_, route, text) => {
-  openRequests(route);
-  await within(spotifyRow()).findByText(text);
+  ['H7', spotifyAnswer(false)],
+  ['H6 after a failed read', { 'GET /api/GetSpotifyConnection': networkFailure }],
+])('6e %s not connected (%s), the Spotify button opens the API sign-in start in a new tab', async (_, route) => {
+  const api = openRequests(route);
+  await waitFor(() => expect(api.callsTo('GetSpotifyConnection')).toHaveLength(1));
   vi.mocked(openInNewTab).mockClear();
 
   fireEvent.click(button(CONNECT_SPOTIFY));

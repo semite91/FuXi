@@ -357,17 +357,34 @@ const WITHOUT_CONTENT = [
   cardWord(WORD_TWO_ID, 'Serendipity', { content: '   ' }),
 ];
 
-test('I1 Words without content are asked for once; I3 spaces count as empty', async () => {
+test('I1 Words without content are asked for one request per Word; I3 spaces count as empty', async () => {
   const api = openActive(WITHOUT_CONTENT, { 'POST /GetWordContent': { body: [] } });
   await word('Ephemeral');
-  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(1));
+  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(2));
 
-  expect(api.callsTo('GetWordContent')[0].body).toEqual({
-    words: [
-      { name: 'Ephemeral', translation: 'Ephemeral translation' },
-      { name: 'Serendipity', translation: 'Serendipity translation' },
-    ],
-  });
+  expect(api.callsTo('GetWordContent').map((call) => call.body)).toEqual([
+    { words: [{ name: 'Ephemeral', translation: 'Ephemeral translation' }] },
+    { words: [{ name: 'Serendipity', translation: 'Serendipity translation' }] },
+  ]);
+});
+
+test('the back shows the engine steps and the browser round trip of a generated content', async () => {
+  const body = [
+    {
+      name: 'Ephemeral',
+      translation: 'Ephemeral translation',
+      content: 'A story about a mayfly.',
+      timings: [{ step: 'gemini: llm.txt', seconds: 1.5 }, { step: 'total', seconds: 2.25 }],
+    },
+  ];
+  openActive(WITHOUT_CONTENT, { 'POST /GetWordContent': { body } });
+  await word('Ephemeral');
+  answerYes();
+
+  expect(await screen.findByText('gemini: llm.txt')).toBeInTheDocument();
+  expect(screen.getByText('1.50 s')).toBeInTheDocument();
+  expect(screen.getByText('2.25 s')).toBeInTheDocument();
+  expect(screen.getByText('browser round trip')).toBeInTheDocument();
 });
 
 test('I2 cards that all have content do not call GetWordContent', async () => {

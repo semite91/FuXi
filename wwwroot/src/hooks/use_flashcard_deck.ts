@@ -2,7 +2,7 @@
 // the answers, the Reinforced Word flag, the Word History and the moves.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError, errorMessageOf } from '../services/api_client';
-import { getWordContent, type WordMeaning } from '../services/rag_service';
+import { getWordContent, type StepTiming, type WordMeaning } from '../services/rag_service';
 import {
   getCardWords,
   getWordHistory,
@@ -23,6 +23,8 @@ export interface Flashcard {
   isAnswered: boolean;
   content: string | null;
   contentStatus: ContentStatus;
+  /** The steps of the request that made this content; none for a content that was stored before. */
+  timings: StepTiming[];
 }
 
 export interface WordHistory {
@@ -37,12 +39,22 @@ const toFlashcard = (word: CardWord): Flashcard => ({
   isAnswered: false,
   content: isEmptyContent(word.content) ? null : word.content,
   contentStatus: isEmptyContent(word.content) ? 'loading' : 'ready',
+  timings: [],
 });
 
-/** GetWordContent is asked for this many Words at a time. */
-const CONTENT_GROUP_SIZE = 5;
-/** Groups in flight together, so the cards ahead of the Learner fill before they are reached. */
-const CONTENT_PARALLEL_GROUPS = 3;
+/** What a request made for one meaning: its content and the seconds of its steps. */
+interface GeneratedContent {
+  content: string;
+  timings: StepTiming[];
+}
+
+/** The step the frontend adds: the time of the whole request as the browser saw it, which holds the network and the queue. */
+export const ROUND_TRIP_STEP = 'browser round trip';
+
+/** GetWordContent is asked for this many Words at a time. The engine makes the Words of one request one after another, so one Word per request lets the requests run side by side. */
+const CONTENT_GROUP_SIZE = 1;
+/** Requests in flight together, so the cards ahead of the Learner fill before they are reached. */
+const CONTENT_PARALLEL_GROUPS = 2;
 
 const isWaiting = (card: Flashcard): boolean => card.contentStatus === 'loading';
 
@@ -71,18 +83,30 @@ const ENGINE_BUSY_STATUS = 503;
 /** The wait before a group is asked again while the engine is busy. */
 export const ENGINE_BUSY_RETRY_MILLISECONDS = 10_000;
 
+const MILLISECONDS = 1000;
+
 const wait = (milliseconds: number) => new Promise<void>((done) => setTimeout(done, milliseconds));
 
 /**
  * The generated contents by meaning key. While the engine is busy the group is asked again, until the deck closes.
  * Any other failure gives none, so its Words show that content is not available.
  */
-const askContent = async (group: readonly WordMeaning[], isCurrent: () => boolean): Promise<Map<string, string>> => {
+const askContent = async (
+  group: readonly WordMeaning[],
+  isCurrent: () => boolean,
+): Promise<Map<string, GeneratedContent>> => {
   while (isCurrent()) {
     try {
+      const started = performance.now();
       const generated = await getWordContent(group);
+      const roundTrip: StepTiming = { step: ROUND_TRIP_STEP, seconds: (performance.now() - started) / MILLISECONDS };
 
-      return new Map(generated.map((item) => [meaningKey(item), item.content]));
+      return new Map(
+        generated.map((item) => [
+          meaningKey(item),
+          { content: item.content, timings: [...(item.timings ?? []), roundTrip] },
+        ]),
+      );
     } catch (error) {
       if (!(error instanceof ApiError && error.status === ENGINE_BUSY_STATUS)) {
         return new Map();
@@ -99,7 +123,7 @@ const askContent = async (group: readonly WordMeaning[], isCurrent: () => boolea
 const mergeContent = (
   cards: Flashcard[],
   groupKeys: ReadonlySet<string>,
-  contentByMeaning: ReadonlyMap<string, string>,
+  contentByMeaning: ReadonlyMap<string, GeneratedContent>,
 ): Flashcard[] =>
   cards.map((card) => {
     const key = meaningKey(card.word);
@@ -108,26 +132,26 @@ const mergeContent = (
       return card;
     }
 
-    const content = contentByMeaning.get(key);
+    const generated = contentByMeaning.get(key);
 
-    return content === undefined || isEmptyContent(content)
+    return generated === undefined || isEmptyContent(generated.content)
       ? { ...card, contentStatus: 'unavailable' }
-      : { ...card, content, contentStatus: 'ready' };
+      : { ...card, content: generated.content, contentStatus: 'ready', timings: generated.timings };
   });
 
 /** The content stays on the card even when it cannot be stored. */
 const storeContent = (
   waiting: readonly Flashcard[],
   groupKeys: ReadonlySet<string>,
-  contentByMeaning: ReadonlyMap<string, string>,
+  contentByMeaning: ReadonlyMap<string, GeneratedContent>,
 ) =>
   waiting
     .filter((card) => groupKeys.has(meaningKey(card.word)))
     .forEach((card) => {
-      const content = contentByMeaning.get(meaningKey(card.word));
+      const generated = contentByMeaning.get(meaningKey(card.word));
 
-      if (content !== undefined && !isEmptyContent(content)) {
-        updateWordContent(card.word.id, content).catch(() => undefined);
+      if (generated !== undefined && !isEmptyContent(generated.content)) {
+        updateWordContent(card.word.id, generated.content).catch(() => undefined);
       }
     });
 

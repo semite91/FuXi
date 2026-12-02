@@ -10,7 +10,7 @@ public static class ExpectedSchema
     public const string SETTINGS_TABLE = "Settings";
 
     /// <summary>Migration id suffixes in the order they are applied.</summary>
-    public static readonly string[] MIGRATION_SUFFIXES = [INITIAL_MIGRATION_SUFFIX, ADD_SETTINGS_MIGRATION_SUFFIX];
+    public static readonly string[] MIGRATION_SUFFIXES = [INITIAL_MIGRATION_SUFFIX, ADD_SETTINGS_MIGRATION_SUFFIX, "_AddDefaultNotificationWindow"];
 
     public static readonly string[] TABLE_NAMES =
         ["Words", "RotatedWords", "Config", "WordHistory", "Schedule", "PushSubscription", SETTINGS_TABLE];

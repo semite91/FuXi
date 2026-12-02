@@ -9,7 +9,7 @@ export type ParsedWordContent =
 
 type ContentFields = Record<string, unknown>;
 
-const TEXT_METHODS: ReadonlySet<unknown> = new Set(['story', 'quote', 'film reference']);
+const TEXT_METHODS: ReadonlySet<unknown> = new Set(['story', 'quote', 'film reference', 'example']);
 const PHOTO_METHOD = 'photo';
 const MUSIC_METHOD = 'music';
 const FIELDS = {

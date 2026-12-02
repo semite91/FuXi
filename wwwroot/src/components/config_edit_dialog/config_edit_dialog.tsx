@@ -6,7 +6,7 @@ const NUMERIC_INPUT_MODE = 'numeric';
 
 interface ConfigEditDialogProps {
   title: string;
-  inputType: 'text' | 'number' | 'date';
+  inputType: 'text' | 'number' | 'date' | 'time';
   value: string;
   saveLabel: string;
   closeLabel: string;

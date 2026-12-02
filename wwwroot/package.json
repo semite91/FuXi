@@ -10,7 +10,12 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "full": "node scripts/run_services.mjs full",
+    "push_noti": "node scripts/run_services.mjs push_noti",
+    "push_noti:full": "node scripts/run_services.mjs push_noti_full",
+    "restart": "node scripts/run_services.mjs restart",
+    "restart:rag": "node scripts/run_services.mjs restart_rag"
   },
   "dependencies": {
     "@fontsource/baloo-2": "5.3.0",

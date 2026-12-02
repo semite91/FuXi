@@ -1,47 +1,96 @@
 @import (reference) '../../css/tokens.less';
 
+@seal-size: 46px;
+@seal-gap: 12px;
+// The state and detail lines start under the name, past the seal.
+@seal-indent: @seal-size + @seal-gap;
+
 .request-row {
-  padding: 0 @space-xsmall;
+  position: relative;
+  padding: 20px @space-xsmall @space-medium;
   display: flex;
   flex-direction: column;
   gap: @space-small;
+
+  // A hairline with a small diamond in the middle separates each source from the next.
+  & + &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 4%;
+    right: 4%;
+    border-top: @border-soft;
+  }
+
+  & + &::after {
+    content: '◆';
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 @space-small;
+    font-size: 10px;
+    line-height: 14px;
+    color: var(--color-accent);
+    background: var(--parch-sheet);
+  }
 }
 
 .request-row__row {
+  // The tip is placed against the row, so its text stays inside the sheet.
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: @space-small;
+
+  .tooltip {
+    position: static;
+  }
+
+  .tooltip__text--start {
+    max-width: calc(100% - @space-small);
+  }
 }
 
 .request-row__button {
   .control-reset();
   .focus-ring();
-  min-width: @size-control;
-  height: @size-control;
-  padding: 0 @space-small;
+  height: @seal-size;
+  padding: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: @space-xsmall;
-  border: @border-default;
-  border-radius: @border-radius-small;
-  background: var(--color-surface);
-  color: var(--color-text);
-  transition: background-color @transition-fast;
+  gap: @seal-gap;
 
-  &:hover {
-    background: var(--color-hover);
+  // The logo sits in a round terracotta seal, like a stamp on the paper.
+  svg {
+    flex: none;
+    width: @seal-size;
+    height: @seal-size;
+    box-sizing: border-box;
+    padding: 10px;
+    border: @border-width-strong solid var(--color-accent);
+    border-radius: @border-radius-round;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 250, 235, 0.95), rgba(236, 213, 189, 0.85));
+    box-shadow: 0 0 0 4px rgba(184, 98, 63, 0.12), inset 0 0 8px rgba(184, 98, 63, 0.25);
+    transition: background-color @transition-fast;
+  }
+
+  &:hover svg {
+    background: rgba(var(--parch-rgb), 0.9);
   }
 }
 
 .request-row__text {
-  font-size: var(--font-size-text);
-  font-weight: @font-weight-medium;
+  font-family: @font-family-display;
+  font-size: 1.2rem;
+  font-weight: @font-weight-bold;
 }
 
 // A line a source adds under its state, such as the chosen folder; its link is underlined so it reads as a link.
 .request-row__detail {
   margin: 0;
+  padding-left: @seal-indent;
   display: flex;
   flex-wrap: wrap;
   gap: @space-xsmall;
@@ -56,12 +105,19 @@
 
 // A button a source adds under its state, such as "Choose folder".
 .request-row__action {
-  .secondary-button();
-  align-self: flex-start;
+  .control-reset();
+  .focus-ring();
+  margin-left: auto;
+  color: var(--color-accent);
+  font-size: var(--font-size-text);
+  font-weight: @font-weight-bold;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .request-row__state {
   margin: 0;
+  padding-left: @seal-indent;
   font-size: var(--font-size-text);
   font-weight: @font-weight-medium;
   color: var(--color-text-muted);

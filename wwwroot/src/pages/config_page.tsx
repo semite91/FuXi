@@ -8,11 +8,16 @@ import type { InputType } from '../services/config_service';
 
 const NUMBER_TYPE: InputType = 'Number';
 const DATE_TYPE: InputType = 'Date';
+const TIME_TYPE: InputType = 'Time';
 
 /** Every InputType without its own input is edited as text. */
 const inputTypeOf = (inputType: InputType) => {
   if (inputType === NUMBER_TYPE) {
     return 'number';
+  }
+
+  if (inputType === TIME_TYPE) {
+    return 'time';
   }
 
   return inputType === DATE_TYPE ? 'date' : 'text';

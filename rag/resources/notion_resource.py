@@ -151,8 +151,12 @@ class NotionResource(Resource):
         workers: int = 1,
         token_counter: Callable[[str], int] | None = None,
         max_tokens: int | None = None,
+        max_new_pages: int | None = None,
     ) -> None:
         self._client_factory = client_factory
+        self._max_new_pages = max_new_pages
+        self._read_pages = 0
+        self._deferred_pages = 0
         self._sleep = sleep
         self._clock = clock
         self._stats = ReadStats()
@@ -189,6 +193,8 @@ class NotionResource(Resource):
         self._skipped_pages = 0
         self._reused_pages = 0
         self._near_empty_pages = 0
+        self._read_pages = 0
+        self._deferred_pages = 0
         self._phases = {phase: PhaseStats() for phase in PHASES}
         self._page_costs = []
         with timed_read(self._clock) as self._stats:
@@ -210,6 +216,7 @@ class NotionResource(Resource):
             f"{self._skipped_pages} database rows skipped without a call",
             f"{self._reused_pages} unchanged pages reused from the stored collection",
             f"{self._near_empty_pages} near-empty pages not embedded",
+            f"{self._deferred_pages} new or edited pages left for the next update (limit {self._max_new_pages})",
             f"phases: {'; '.join(phases)}",
             f"slowest pages: {'; '.join(slowest_texts)}",
         )
@@ -246,6 +253,8 @@ class NotionResource(Resource):
             with self._lock:
                 self._reused_pages += 1
             return unchanged
+        if not self._take_page_slot():
+            return self._kept_documents(page)
         cost = PageCost(_page_title(page))
         text = self._read_page_text(client, page, cost)
         with self._lock:
@@ -257,6 +266,19 @@ class NotionResource(Resource):
             return []
         metadata = self._build_metadata(client, page, page_cache)
         return [Document(chunk, dict(metadata)) for chunk in self._chunk(text)]
+
+    def _take_page_slot(self) -> bool:
+        """False when this read already read its limit of new or edited pages; the page waits for the next update."""
+        with self._lock:
+            if self._max_new_pages is not None and self._read_pages >= self._max_new_pages:
+                self._deferred_pages += 1
+                return False
+            self._read_pages += 1
+            return True
+
+    def _kept_documents(self, page: dict[str, Any]) -> list[Document]:
+        """What a page that was not read now keeps: its stored documents, none when it was never stored."""
+        return [Document(d.text, dict(d.metadata), d.stored_id) for d in self._stored.get(page["id"], [])]
 
     def _unchanged_documents(self, page: dict[str, Any]) -> list[Document] | None:
         """The stored documents of a page that was not edited since they were stored."""
@@ -420,6 +442,7 @@ def create_notion_resource(
         workers=NOTION_WORKERS,
         token_counter=token_counter,
         max_tokens=settings.max_seq_length - text_model_spec(settings.text_model).reserved_tokens,
+        max_new_pages=settings.max_notion_pages,
     )
 
 

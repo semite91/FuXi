@@ -28,21 +28,17 @@ def add(collection, similarities):
 
 
 class FakeLlm:
-    def __init__(self, failing_word=None, retry_method=None):
+    def __init__(self, failing_word=None):
         self.failing_word = failing_word
-        self.retry_method = retry_method
         self.generated = []
-        self.retried = []
 
-    def build_search_queries(self, word, meaning, method=None):
-        return [f"query for {word}"] if method is None else [f"{method} query for {word}"]
+    def build_search_queries(self, word, meaning):
+        return [f"query for {word}"]
 
-    def generate(self, word, meaning, text_results, image_results, retrieve_for_method=None):
+    def generate(self, word, meaning, text_results, image_results):
         if word == self.failing_word:
             raise RuntimeError("Gemini is down")
         self.generated.append((word, meaning, text_results, image_results))
-        if self.retry_method is not None:
-            self.retried.append(retrieve_for_method(self.retry_method))
         return f'{{"method":"story","title":"{word}"}}'
 
 
@@ -269,13 +265,12 @@ def test_results_far_below_the_threshold_are_still_dropped(chroma_path, embedder
     assert client.retrieve("q") == ([], [])
 
 
-def test_the_retry_searches_again_with_queries_written_for_its_method(chroma_path, embedders):
+def test_a_word_is_searched_once_whatever_its_retry_does(chroma_path, embedders):
     # F11
-    llm = FakeLlm(retry_method="quote")
+    llm = FakeLlm()
     client = make_client(chroma_path, embedders, llm=llm, settings=Settings(text_threshold=0.5))
     add(client.init().text, [0.8])
 
     client.generate([Word("alpha", "a")])
 
-    assert embedders.text.queries == ["query for alpha", "quote query for alpha"]
-    assert [item.document for item in llm.retried[0][0]] == ["doc 0.8"]
+    assert embedders.text.queries == ["query for alpha"]

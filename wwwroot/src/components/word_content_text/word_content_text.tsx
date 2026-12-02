@@ -8,7 +8,7 @@ interface WordContentTextProps {
   sourceReference: string | null;
 }
 
-/** A story, quote or film reference. All texts are React text nodes, so HTML in them is shown as text. */
+/** A story, quote, film reference or example sentence. All texts are React text nodes, so HTML in them is shown as text. */
 const WordContentText = ({ title, content, sourceReference }: WordContentTextProps) => (
   <div className="word-content-text">
     {title !== null && <h3 className="word-content-text__title">{title}</h3>}

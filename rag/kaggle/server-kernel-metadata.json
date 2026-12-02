@@ -1,0 +1,13 @@
+{
+  "id": "KAGGLE_USERNAME/fuxi-rag-server",
+  "title": "fuxi-rag-server",
+  "code_file": "serve_engine.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["KAGGLE_USERNAME/fuxi-rag-code", "KAGGLE_USERNAME/fuxi-rag-chroma"],
+  "kernel_sources": [],
+  "competition_sources": []
+}

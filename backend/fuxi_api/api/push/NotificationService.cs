@@ -1,4 +1,5 @@
 using System.Net;
+using FuXi.Api.Configs;
 using FuXi.Api.Database;
 using FuXi.Api.Database.Entities;
 using FuXi.Api.Words;
@@ -59,9 +60,34 @@ public sealed partial class NotificationService(
         }
     }
 
-    // A window holds now from its StartDate on, up to but not including its EndDate.
-    private Task<bool> IsInsideNotificationWindowAsync(DateTimeOffset now, CancellationToken cancellationToken) =>
-        database.Schedules.AsNoTracking().AnyAsync(schedule => schedule.StartDate <= now && schedule.EndDate > now, cancellationToken);
+    // A window holds now from its StartDate on, up to but not including its EndDate. With no Schedule at all, the default
+    // daily period applies, read in the time zone of the server.
+    private async Task<bool> IsInsideNotificationWindowAsync(DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        if (await database.Schedules.AsNoTracking().AnyAsync(schedule => schedule.StartDate <= now && schedule.EndDate > now, cancellationToken))
+        {
+            return true;
+        }
+
+        if (await database.Schedules.AsNoTracking().AnyAsync(cancellationToken))
+        {
+            return false;
+        }
+
+        var start = await ReadTimeAsync(ConfigCodes.NOTIFICATION_START_TIME, cancellationToken);
+        var end = await ReadTimeAsync(ConfigCodes.NOTIFICATION_END_TIME, cancellationToken);
+        var time = TimeOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, timeProvider.LocalTimeZone).DateTime);
+
+        return start <= time && time < end;
+    }
+
+    // An unreadable value reads as midnight, which makes the default period empty (nothing is sent).
+    private async Task<TimeOnly> ReadTimeAsync(string code, CancellationToken cancellationToken)
+    {
+        var value = await database.Configs.AsNoTracking().Where(config => config.Code == code).Select(config => config.Value).SingleOrDefaultAsync(cancellationToken);
+
+        return value is not null && ConfigValue.TryParseTime(value, out var time) ? time : TimeOnly.MinValue;
+    }
 
     // The pushes run in parallel (a single user has a handful of subscriptions, so they are not bounded) and never touch the
     // DbContext; the subscriptions the push services no longer know are deleted afterwards, in one statement.

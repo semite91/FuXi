@@ -25,6 +25,11 @@ SECONDS_PER_MINUTE = 60
 WORDS_BODY = {"words": [{"name": "serendipity", "translation": "şans"}, {"name": "gloomy", "translation": "kasvetli"}]}
 
 
+def without_timings(answer) -> list[dict]:
+    """The GetWordContent answer's words with the step timings dropped; the timings change on every run."""
+    return [{key: value for key, value in word.items() if key != "timings"} for word in answer.json()]
+
+
 class NotesResource(Resource):
     name = "notion"
     kind = ResourceKind.TEXT
@@ -162,7 +167,7 @@ def test_get_word_content_returns_only_words_with_content(tmp_path):
     answer = harness.client.post("/GetWordContent", json=WORDS_BODY)
 
     assert answer.status_code == 200
-    assert answer.json() == [
+    assert without_timings(answer) == [
         {"name": "serendipity", "translation": "şans", "content": '{"method":"story","title":"t","content":"c"}'}
     ]
 
@@ -424,7 +429,7 @@ def test_name_is_returned_exactly_as_sent(tmp_path):
 
     answer = harness.client.post("/GetWordContent", json={"words": [{"name": "gloomy ", "translation": "kasvetli"}]})
 
-    assert answer.json() == [
+    assert without_timings(answer) == [
         {"name": "gloomy ", "translation": "kasvetli", "content": '{"method":"story","title":"t","content":"c"}'}
     ]
     assert llm.words == ["gloomy"]
@@ -439,7 +444,7 @@ def test_duplicate_names_are_generated_and_returned_once(tmp_path):
 
     answer = harness.client.post("/GetWordContent", json={"words": [word, word]})
 
-    assert answer.json() == [{"name": "gloomy", "translation": "kasvetli", "content": "content"}]
+    assert without_timings(answer) == [{"name": "gloomy", "translation": "kasvetli", "content": "content"}]
     assert llm.words == ["gloomy"]
 
 
@@ -511,7 +516,7 @@ def test_same_name_with_different_translations_is_generated_and_answered_separat
 
     answer = harness.client.post("/GetWordContent", json=body)
 
-    assert answer.json() == [
+    assert without_timings(answer) == [
         {"name": "bank", "translation": "banka", "content": "money content"},
         {"name": "bank", "translation": "kıyı", "content": "river content"},
     ]
@@ -527,7 +532,7 @@ def test_translation_is_echoed_exactly_as_sent(tmp_path):
 
     answer = harness.client.post("/GetWordContent", json=body)
 
-    assert answer.json() == [{"name": "bank", "translation": " Banka ", "content": "money content"}]
+    assert without_timings(answer) == [{"name": "bank", "translation": " Banka ", "content": "money content"}]
     assert llm.pairs == [("bank", "Banka")]
 
 
@@ -574,7 +579,7 @@ def test_names_differing_only_by_spaces_are_generated_once_and_both_answered(tmp
 
     answer = harness.client.post("/GetWordContent", json=body)
 
-    assert answer.json() == [
+    assert without_timings(answer) == [
         {"name": "Ephemeral", "translation": "geçici", "content": "content"},
         {"name": "Ephemeral ", "translation": "geçici", "content": "content"},
     ]
@@ -590,7 +595,7 @@ def test_name_length_is_checked_after_trimming(tmp_path):
     answer = harness.client.post("/GetWordContent", json={"words": [{"name": f"  {name}  ", "translation": "x"}]})
 
     assert answer.status_code == 200
-    assert answer.json() == [{"name": f"  {name}  ", "translation": "x", "content": "content"}]
+    assert without_timings(answer) == [{"name": f"  {name}  ", "translation": "x", "content": "content"}]
 
 
 def test_default_resources_are_notion_google_drive_the_movies_and_spotify():
@@ -628,7 +633,7 @@ def test_drive_photo_data_url_is_answered_unchanged(tmp_path):
     answer = harness.client.post("/GetWordContent", json=WORDS_BODY)
 
     assert answer.status_code == 200
-    assert answer.json() == [{"name": "serendipity", "translation": "şans", "content": content}]
+    assert without_timings(answer) == [{"name": "serendipity", "translation": "şans", "content": content}]
 
 
 def test_missing_google_client_setting_is_reported_without_the_name_and_the_update_goes_on(tmp_path):
@@ -721,3 +726,46 @@ def test_init_builds_again_when_the_stored_vectors_come_from_another_text_model(
     new.wait_for_build()
     assert new.factory_calls == 1
     assert new.client.post("/Init_RAG").json() == {"status": "ready"}
+
+
+def test_get_word_content_returns_the_seconds_of_each_step_ending_with_the_total(tmp_path):
+    harness = Harness(tmp_path, llm=FakeLlm({"serendipity": "content"}))
+    harness.build_ready()
+
+    timings = harness.client.post("/GetWordContent", json=WORDS_BODY).json()[0]["timings"]
+
+    steps = [timing["step"] for timing in timings]
+    assert steps == ["retrieval: text", "retrieval: images", "total"]
+    assert all(timing["seconds"] >= 0 for timing in timings)
+    assert timings[-1]["seconds"] >= timings[0]["seconds"]
+
+
+def test_the_engine_reports_how_long_ago_a_request_ended_for_the_background_worker(tmp_path):
+    now = [100.0]
+    harness = Harness(tmp_path, llm=FakeLlm({"serendipity": "content"}), clock=lambda: now[0])
+    engine = harness.app.state.engine
+    assert engine.seconds_since_request() == float("inf")
+    harness.build_ready()
+
+    harness.client.post("/GetWordContent", json=WORDS_BODY)
+    now[0] = 130.0
+
+    assert engine.seconds_since_request() == 30.0
+    assert engine.is_ready()
+
+
+def test_warm_up_models_loads_both_embedders_in_the_background_and_survives_a_failure():
+    class Warmable:
+        def __init__(self, error=None):
+            self.error, self.loaded = error, threading.Event()
+
+        def warm_up(self):
+            self.loaded.set()
+            if self.error:
+                raise self.error
+
+    text, image = Warmable(RuntimeError("no network")), Warmable()
+
+    engine.warm_up_models(Embedders(text=text, image=image))
+
+    assert text.loaded.wait(5) and image.loaded.wait(5)  # the failed text load does not stop the image load

@@ -7,4 +7,6 @@ public static class ConfigCodes
     public const string ROTATION_PERIOD = "RotationPeriod";
     public const string REINFORCEMENT_PERIOD = "ReinforcementPeriod";
     public const string NOTIFICATION_PERIOD = "NotificationPeriod";
+    public const string NOTIFICATION_START_TIME = "NotificationStartTime";
+    public const string NOTIFICATION_END_TIME = "NotificationEndTime";
 }

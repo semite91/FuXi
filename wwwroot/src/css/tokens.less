@@ -75,6 +75,17 @@
   }
 }
 
+// A button printed on the parchment: a faint paper tint with an ink border and ink text, no solid fill.
+.parchment-button(@ink) {
+  border: @border-width-strong solid @ink;
+  background: rgba(var(--parch-rgb), 0.45);
+  color: @ink;
+
+  &:hover {
+    background: rgba(var(--parch-rgb), 0.9);
+  }
+}
+
 .text-input() {
   width: 100%;
   height: @size-input;

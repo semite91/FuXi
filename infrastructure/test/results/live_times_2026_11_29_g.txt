@@ -1,0 +1,54 @@
+Live GetWordContent run 2026-11-29 21:49, NVIDIA nemotron-3.5-bolt-e4b first, Gemini second, 10 words, 1 per request, 2 in flight (warm-up 36.9 s, not counted)
+mighty     http 200    3.5 s  story
+    retrieval: text                              0.28 s
+    retrieval: images                            0.23 s
+    nvidia: llm.txt                              2.98 s
+    total                                        3.49 s
+scarce     http 200    2.7 s  story
+    retrieval: text                              0.25 s
+    retrieval: images                            0.21 s
+    nvidia: llm.txt                              2.26 s
+    total                                        2.72 s
+humble     http 200    3.1 s  story
+    retrieval: text                              0.21 s
+    retrieval: images                            0.14 s
+    nvidia: llm.txt                              2.77 s
+    total                                        3.12 s
+reckless   http 200    3.6 s  quote
+    retrieval: text                              0.16 s
+    retrieval: images                            0.14 s
+    nvidia: llm.txt                              3.33 s
+    total                                        3.62 s
+swift      http 200    3.4 s  story
+    retrieval: text                              0.14 s
+    retrieval: images                            0.13 s
+    nvidia: llm.txt                              3.09 s
+    total                                        3.36 s
+bitter     http 200    3.5 s  quote
+    retrieval: text                              0.14 s
+    retrieval: images                            0.14 s
+    nvidia: llm.txt                              3.22 s
+    total                                        3.50 s
+brave      http 200    3.7 s  example
+    retrieval: text                              0.12 s
+    retrieval: images                            0.14 s
+    nvidia: llm.txt                              1.60 s
+    nvidia: llm_suggest.txt                      0.94 s
+    nvidia: llm_example.txt                      0.94 s
+    total                                        3.73 s
+clumsy     http 200    3.7 s  film reference
+    retrieval: text                              0.14 s
+    retrieval: images                            0.14 s
+    nvidia: llm.txt                              3.45 s
+    total                                        3.73 s
+eager      http 200    2.9 s  quote
+    retrieval: text                              0.16 s
+    retrieval: images                            0.14 s
+    nvidia: llm.txt                              2.65 s
+    total                                        2.94 s
+jealous    http 200    2.9 s  story
+    retrieval: text                              0.16 s
+    retrieval: images                            0.14 s
+    nvidia: llm.txt                              2.59 s
+    total                                        2.90 s
+total wall 17.3 s; content for 10/10; mean request 3.3 s

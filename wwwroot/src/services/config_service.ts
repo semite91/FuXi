@@ -6,7 +6,7 @@ const UPDATE_NOTIFICATION_PERIOD = '/api/UpdateNotificationPeriod';
 
 export const NOTIFICATION_PERIOD_CODE = 'NotificationPeriod';
 
-export type InputType = 'CheckboxList' | 'Radiobutton' | 'String' | 'Number' | 'Date';
+export type InputType = 'CheckboxList' | 'Radiobutton' | 'String' | 'Number' | 'Date' | 'Time';
 
 export interface ConfigItem {
   configId: string;

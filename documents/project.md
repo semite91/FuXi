@@ -46,7 +46,7 @@ This file is initializer instructor of my project.
   - RAG technologies will be defined at next parts.
   - Phase 5 is split: 5a builds the engine core with Notion; Google Drive (5b), letterboxd - TMDB (5c) and Spotify (5d) follow one by one.
   - The engine runs on the Learner's Windows laptop with Python 3.13 and CPU-only PyTorch. It is started from /rag with: uvicorn engine:app --port 8000
-  - RAG secrets and settings are RAG_ keys in the root .env, read with python-dotenv: RAG_GEMINI_API_KEY, RAG_TMDB_TOKEN, RAG_GEMINI_MODEL, RAG_TEXT_THRESHOLD, RAG_IMAGE_THRESHOLD, RAG_BATCH_SIZE, RAG_EMBEDDING_DEVICE, RAG_EMBEDDING_DTYPE, RAG_MAX_SEQ_LENGTH, RAG_TEXT_MODEL, RAG_REBUILD_COOLDOWN_MINUTES and RAG_LIVE_TESTS.
+  - RAG secrets and settings are RAG_ keys in the root .env, read with python-dotenv: RAG_GEMINI_API_KEY, RAG_TMDB_TOKEN, RAG_GEMINI_MODEL, RAG_TEXT_THRESHOLD, RAG_IMAGE_THRESHOLD, RAG_BATCH_SIZE, RAG_MAX_NOTION_PAGES, RAG_MAX_DRIVE_IMAGES, RAG_EMBEDDING_DEVICE, RAG_EMBEDDING_DTYPE, RAG_MAX_SEQ_LENGTH, RAG_TEXT_MODEL, RAG_REBUILD_COOLDOWN_MINUTES and RAG_LIVE_TESTS.
 
   -- Words --
   - Words will be added to database manually by the Learner. There is no add word page or api.
@@ -90,7 +90,7 @@ This file is initializer instructor of my project.
     If button text is Yes, isKnown value should be true, if it is no, value should be false.
     - When user opens Word History toggle clicking text and arrow icon at flashcard component's back side, if history is not exists, it should loaded by GetWordHistory api call.
     - When user clicks to reinforcement button next at the top right side of flashcard component's back side, next word should be shown and UpdateIsReinforcement api should be called with true parameter value.
-    - After getting card data, GetWordContent api is called with words whose Content value is empty, in groups of 5 words, one group after another; each group's content is shown and stored when it arrives. Its body is { "words": [{ "name", "translation" }] }; the Translation is the word's meaning. Last, GetWordContent data and card data should be merged by word. Every generated content will be passed to UpdateWordContent api with word id.
+    - After getting card data, GetWordContent api is called with words whose Content value is empty, one Word per request, 2 requests in flight at once (the engine makes the Words of one request one after another); each Word's content is shown and stored when it arrives. Its body is { "words": [{ "name", "translation" }] }; the Translation is the word's meaning. Last, GetWordContent data and card data should be merged by word. Every generated content will be passed to UpdateWordContent api with word id.
     - Back side of card shows a loading state until content arrives. Word Content is a JSON string and is shown by its method: text methods (story, quote, film reference) show title and content as plain text, with the source reference as a small caption; photo shows the image (an https or data:image/jpeg link); music shows song title, artist, the lyric excerpt (when there is one) and a link to the song. Only https image and song links, and data:image/jpeg images, are shown. An old plain-text Content is shown as a story. If it cannot be generated, the card says that content is not available.
     - When the app opens, the frontend calls the RAG engine's Init_RAG once. A failure is not shown.
     - The X button at the top right of the back side is the reinforcement button.
@@ -379,6 +379,7 @@ This file is initializer instructor of my project.
     - ChromaDB will be used for vector embedding database
     - ChromaDB will use HNSW indexing with cosine distance. Collections are fuxi_text and fuxi_image, stored in rag/chroma_data.
     - ChromaDB is used embedded (PersistentClient) with embeddings computed by FuXi and anonymized telemetry off. No ChromaDB server is run, because ChromaDB 1.5.9 has open CVEs in its HTTP server.
+    - One create or update reads at most RAG_MAX_NOTION_PAGES (125) new or edited Notion pages and embeds at most RAG_MAX_DRIVE_IMAGES (250) new Google Drive images; the rest wait for the next update, so a first fill takes several updates. An update keeps what is already stored: an unchanged Notion page is reused, and a page that was edited but is over the limit keeps its old documents. A stored Drive image (found by its folder path and file name) is reused, not downloaded or embedded again, so an image that was edited in Drive keeps its old vector until it is renamed or the collection is created again.
     - Documents are embedded in batches of RAG_BATCH_SIZE (8). The text model runs in float32 (RAG_EMBEDDING_DTYPE) on the GPU only when PyTorch can run a kernel on it, else on the CPU (RAG_EMBEDDING_DEVICE), and reads at most RAG_MAX_SEQ_LENGTH (512) tokens; Notion pages are cut into chunks of that many tokens (no overlap; a page with under 10 characters is not embedded). RAG_TEXT_MODEL chooses the text model (intfloat/multilingual-e5-small by default, 384 numbers; Qwen3-Embedding-0.6B gave 1024 and was about 10 times slower on the CPU); the collection records which model made its vectors, and a build or update with another model embeds every text again. A vector is looked up by the hash of its text in the live collection and in a progress collection (fuxi_progress) that a build writes as it goes: a rebuild, a repeated text and a build that stopped partway embed nothing twice; the progress collection is deleted after a successful swap. Texts are embedded longest first, so a batch pads little.
     - All steps will be logged manually to text file. It will be under /logs/embedding path with yyyy_MM_dd_HH_mm date formatted file name.
     - If data is image. Image's embeds will be stored second collection.
@@ -448,8 +449,7 @@ This file is initializer instructor of my project.
           It will use below methodologies to get better result
             top_k: 20
             similarity threshold: one per collection, RAG_TEXT_THRESHOLD (0.72 for multilingual-e5-small, whose similarities sit between about 0.7 and 0.9; 0.5 for Qwen3 and unknown models) and RAG_IMAGE_THRESHOLD (0.25). Similarity is 1 - cosine distance.
-          /prompts/retrieval.txt file's content is sent to Gemini with { "word", "meaning" }; Gemini writes 3 to 4 search queries (direct meaning, synonyms, situations, emotions). If its answer is invalid, "<word>: <meaning>" is used as the only query.
-          With a target method ("target_method" is added to the input) the queries look for material that suits that method.
+          The queries are made without Gemini: the word, its meaning, and "<word>: <meaning>". This saves a Gemini call (about 1 s and a share of the quota) per word.
           Every query will be embedded twice:
             Text collection: sentence-transformers library and Qwen3-Embedding-0.6B.
             Image collection: CLIP's text encoder.
@@ -469,7 +469,7 @@ This file is initializer instructor of my project.
     - It will consist of only generate function
     - Response methods will be story, picture, quote, music, movie reference.
     - Response method will be chosen randomly by the code: story, quote, film reference, photo (picture) or music. It is sent to Gemini as "available_methods": ["<chosen>"], so the prompt files are not changed.
-    - If the answer is insufficient_context, invalid or an error, one other random method is tried once. Then the word gets no content. The retry searches again with queries written for its own method, so it does not reuse the context that failed.
+    - If the answer is insufficient_context, invalid or an error, one other random method is tried once. Then, as a last fallback, one more Gemini call (prompts/llm_example.txt) asks for a plain example sentence of the word, stored as { method: "example", title, content, source_reference: null } and shown like a story; only when that fails too the word gets no content. A Gemini call that retried or took 8 s or more is logged with its requests and waits. The retry uses the same retrieved context and searches nothing again, so a word costs 2 Gemini calls (queries, content) and 3 when the first method fails. The search queries of a word and meaning are kept (256 at most), so asking again costs no call; a fallback query is not kept. Story, quote and film reference are not chosen when no text was retrieved; then only photo and music are tried.
     - Each prompt file is read once, on its first use. Words are generated one after another, because of the free-tier rate limits.
     - The answer is stored as a JSON string. Text methods: {"method","title","content","source_reference"}. photo: {"method","image_url"}. music: {"method","song_title","artist","song_url","lyrics_excerpt"}. Links must be https, except a Drive photo's data:image/jpeg URL.
     - Photo is the Learner's own Google Drive image when Gemini chooses one (5b); otherwise a web image found by Openverse for a short English phrase Gemini writes. Gemini does not search the web (amended 2026-11-27: the google_search tool was refused with 429 on the free tier).
@@ -494,7 +494,12 @@ This file is initializer instructor of my project.
     - APIs listed as below
       + GetWordContent
         POST /GetWordContent with { "words": [{ "name", "translation" }] } (1 to 50 words). Names are answered exactly as sent; the same trimmed name and translation is generated once.
-        It will get response of rag_client's generate function and answer [{ "name", "translation", "content" }]. A word without content is left out.
+        It will get response of rag_client's generate function and answer [{ "name", "translation", "content", "timings": [{ "step", "seconds" }] }]. A word without content is left out.
+        timings are the seconds of each step that made the content (Gemini calls, rate limit waits, the limiter wait, the text and image search, the Openverse and Spotify lookups); the last step, total, is the whole word. The card's back shows them with the browser's round trip.
+        Every Gemini call goes through one limiter of 12 requests a minute (the free tier allows 15), so no call is answered 429.
+        NVIDIA is the first provider when RAG_NVIDIA_API_KEY is set (model RAG_NVIDIA_MODEL, nvidia/nemotron-3.5-bolt-e4b when empty; its own limiter of 30 requests a minute). When NVIDIA is not set, is rate limited or fails, Gemini answers the same question, through the limiter above. Steps are named "nvidia: <prompt>" and "gemini: <prompt>".
+        The method is chosen from what retrieval found: story, quote or film reference for found text, photo for found Drive images; music and the web photo are used when nothing was found or the found ones failed.
+        A background worker makes the content of the Rotation's words that have none (not all words, to stay under Gemini's daily quota), while no request ran for 15 s and the limiter has requests to spare, and stores it in the Words table, so a card finds its content ready. It starts with the engine; it does nothing without the FUXI_DB_* values.
         Words are told apart by name and translation, so two Words with the same name and different translations get their own content.
         While a build runs, it answers 503.
       + Init_RAG

@@ -4,7 +4,7 @@ import { parseWordContent } from './word_content';
 
 const json = (value: unknown) => JSON.stringify(value);
 
-test.each(['story', 'quote', 'film reference'])('5a I5 the text method "%s" gives its title and content', (method) => {
+test.each(['story', 'quote', 'film reference', 'example'])('5a I5 the text method "%s" gives its title and content', (method) => {
   const stored = json({ method, title: 'A mayfly', content: 'It lives one day.', source_reference: null });
 
   expect(parseWordContent(stored)).toEqual({

@@ -28,6 +28,7 @@ export const FLASHCARD_TEXTS = {
   next: 'Next word',
   contentUnavailable: 'Content is not available.',
   loadingContent: 'Loading content',
+  stepTimings: 'Step times',
 } as const;
 
 export const HISTORY_TEXTS = {
@@ -121,7 +122,6 @@ export const REQUESTS_TEXTS = {
 
 /** The connection state every source of the Requests toggle shows: "Connected: <name>" when the name is known. */
 export const CONNECTION_TEXTS = {
-  notConnected: 'Not connected',
   connected: 'Connected',
   nameSeparator: ': ',
 } as const;
@@ -155,7 +155,6 @@ export const LETTERBOXD_TEXTS = {
   label: 'Letterboxd',
   about: 'About Letterboxd',
   tip: 'Upload your liked movies',
-  noFile: 'No file uploaded',
   uploaded: 'Uploaded',
   movieOne: 'movie',
   movieMany: 'movies',

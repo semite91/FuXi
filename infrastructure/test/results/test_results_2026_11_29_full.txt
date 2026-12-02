@@ -1,0 +1,18 @@
+Full test run 2026-11-29 (NVIDIA first, Gemini second)
+
+Python (rag, pytest tests -q): 682 passed, 5 failed, 1 skipped in 228.3 s (3:48)
+  Slowest: test_live real text vector 46.3 s; test_settings_store unreachable database x4 10.0 s each; test_live real clip vector 9.5 s;
+           test_notion_resource token read again 8.3 s; test_embedding_pipeline streaming 4.4 s.
+  Failures and what was done:
+    test_live::test_real_gemini_photo_with_a_drive_image_gives_valid_content_or_none  -> real bug in the test (scripted choice "photo" instead of the option ("photo",)); fixed, passes (4.7 s).
+    test_live::test_real_notion_returns_documents, ::test_real_clip_puts_a_dog_picture..., ::test_real_tmdb_returns_three_known_movies...  and
+    test_http_retry::test_shared_http_client_has_the_request_timeout -> OSError "Too many open files" while creating an SSL context late in the long run;
+      the 3 live tests pass alone (Notion 200.3 s, CLIP 36.9 s, TMDB 0.7 s), test_http_retry passes alone (48 passed in 1.7 s). Cause of the leaked files not found.
+
+Frontend (wwwroot, vitest run): 504 passed, 9 failed of 513 in 113.2 s
+  8 failures in word_content.test.tsx: tests still expected groups of 5 words, 3 in flight; the app asks 1 word per request, 2 in flight. Tests updated.
+  1 failure in main.test.tsx (5 s timeout under load); passes alone.
+  After the fix: word_content.test.tsx and main.test.tsx 36 passed.
+
+Database (Words.Content, read only): 1151 words, 1120 with empty Content (31 with content).
+  Rotation words: 19, none with empty Content.

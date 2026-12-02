@@ -1,0 +1,26 @@
+@import (reference) '../../css/tokens.less';
+
+.step-timings {
+  margin: @space-section 0 0;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.step-timings__title {
+  font-weight: @font-weight-bold;
+}
+
+.step-timings__row {
+  display: flex;
+  justify-content: space-between;
+  gap: @space-small;
+}
+
+.step-timings__step,
+.step-timings__seconds {
+  margin: 0;
+}
+
+.step-timings__seconds {
+  font-variant-numeric: tabular-nums;
+}

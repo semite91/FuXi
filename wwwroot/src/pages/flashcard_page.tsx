@@ -5,6 +5,7 @@ import FlashcardFront from '../components/flashcard_front/flashcard_front';
 import PageCard from '../components/page_card/page_card';
 import Skeleton from '../components/skeleton/skeleton';
 import StatusMessage from '../components/status_message/status_message';
+import StepTimings from '../components/step_timings/step_timings';
 import WordContentMusic from '../components/word_content_music/word_content_music';
 import WordContentPicture from '../components/word_content_picture/word_content_picture';
 import WordContentText from '../components/word_content_text/word_content_text';
@@ -103,7 +104,12 @@ const FlashcardDeck = ({ wordIds }: FlashcardDeckProps) => {
           <FlashcardBack
             translation={card.word.translation}
             name={card.word.name}
-            content={renderContent(card, () => deck.markContentUnavailable(card.word.id))}
+            content={
+              <>
+                {renderContent(card, () => deck.markContentUnavailable(card.word.id))}
+                <StepTimings title={FLASHCARD_TEXTS.stepTimings} timings={card.timings} />
+              </>
+            }
             reinforcementLabel={FLASHCARD_TEXTS.reinforcement}
             previousLabel={FLASHCARD_TEXTS.previous}
             nextLabel={FLASHCARD_TEXTS.next}

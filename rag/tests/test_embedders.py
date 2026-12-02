@@ -95,6 +95,19 @@ def test_models_load_lazily_on_the_cpu_and_only_once():
     assert (TEXT_MODEL_ID, CPU_DEVICE) == ("intfloat/multilingual-e5-small", "cpu")
 
 
+def test_warm_up_loads_each_model_once_before_the_first_query():
+    loader = RecordingLoader()
+    cache = cache_for(loader)
+    text, image = TextEmbedder(cache), ImageEmbedder(cache)
+
+    text.warm_up()
+    image.warm_up()
+    text.embed_query("a")
+    image.embed_text("b")
+
+    assert [model_id for model_id, _ in loader.loads] == [TEXT_MODEL_ID, IMAGE_MODEL_ID]
+
+
 def test_parallel_first_use_loads_once():
     # D3
     loader = RecordingLoader()
