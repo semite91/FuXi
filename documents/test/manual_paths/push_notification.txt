@@ -1,0 +1,94 @@
+FuXi - Push notification, manual test
+Source of the rules: documents/project.md, "PUSH NOTIFICATION" section. Automated tests cannot show a real notification
+from a real push service, so the developer checks the steps below by hand.
+
+==================================================
+0. SETUP
+==================================================
+- The .env file has VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and VAPID_SUBJECT (a mailto: or https: contact). If they are
+  empty, run the setup script, which runs the backend's generate-vapid-keys command (done once).
+- PostgreSQL is running and the FUXI_DB_* keys are set.
+- Start the services with: npm run push_noti:full (from /wwwroot). It builds the frontend and serves it with
+  "vite preview" on http://localhost:5173, because the service worker that receives pushes is in the build; the dev
+  server's worker is not the one to test with.
+- Use a Chromium browser (Chrome or Edge). Open DevTools, Application tab, for the Service Workers, Storage and
+  Notifications checks below.
+- The operating system's notification settings and Focus / Do Not Disturb mode must allow the browser's notifications.
+- Have at least two Words that are due. Due order: never shown first, then the oldest LastShownDate, then by Name.
+- Set the Notification Period (Configs page, code NotificationPeriod) to 1 minute, so a run does not take 15 minutes.
+  Saving it calls UpdateNotificationPeriod; the first run then comes one period after that.
+
+==================================================
+1. SERVICE WORKER
+==================================================
+1.1 Open the app. Application > Service Workers shows the worker "activated and is running".
+1.2 Reload the page. There is still one worker and no error in the console.
+
+==================================================
+2. PERMISSION AND SUBSCRIPTION
+==================================================
+2.1 Settings page, before the button is clicked: the browser has not asked for notification permission, and the page
+    shows the permission state.
+2.2 Click "Enable notifications". The browser asks for permission now.
+2.3 Allow. The page shows the state as allowed and the button is disabled.
+2.4 Network tab shows GetVapidPublicKey (200) and then SavePushSubscription (200).
+2.5 The PushSubscription table has one row (Endpoint, P256dh, Auth).
+2.6 Reload and click nothing: no second row appears. Run the subscription again from another profile or browser: a
+    second row appears. The same Endpoint is never added twice.
+2.7 Block the permission (the lock icon in the address bar), reload the Settings page: the state shows as blocked and
+    the button cannot enable it. Allow it again afterwards.
+
+==================================================
+3. THE NOTIFICATION
+==================================================
+3.1 Create a Notification Window that contains now (Schedule page: StartDate <= now < EndDate).
+3.2 Wait for the next run (about one Notification Period). A notification appears, even with the FuXi tab closed
+    (keep the browser open; a closed tab is enough).
+3.3 Its title is the Words' names joined with ", ", in the due order.
+3.4 Click it. FuXi opens at /flashcard and the carousel shows exactly those Words.
+3.5 With FuXi already open in a tab: click a new notification. That tab is focused and moved to /flashcard; no new
+    window opens.
+3.6 With the browser's FuXi tab closed: click a notification. A new window opens at /flashcard.
+3.7 Notifications use one tag: ignore the first notification, wait for the next run. The old one is replaced, not
+    stacked.
+3.8 Ignored notification: the same Words come again at the next run (the task does not change Words or
+    RotatedWords).
+
+==================================================
+4. WHEN NOTHING MUST BE SENT
+==================================================
+4.1 Outside every Notification Window (delete the window or move it away): the next run sends nothing.
+4.2 A window that ended exactly now (EndDate <= now) does not count; one that starts exactly now does.
+4.3 No due Word (all Words answered): the next run sends nothing.
+4.4 Overlapping window: add a window that overlaps another one on the Schedule page. The request is rejected.
+
+==================================================
+5. PERIOD AND STARTUP
+==================================================
+5.1 Change the Notification Period on the Configs page and save. The timer restarts: the next notification comes one
+    new period after the save, not after the old period.
+5.2 Restart the API (npm run restart). The first run comes one period after startup, not at once.
+5.3 Make the Notification Period unreadable (for example a wrong value in the Configs row) and start the API: the
+    error is logged and the API starts without the timed task. Restore the value afterwards.
+
+==================================================
+6. PAYLOAD SIZE
+==================================================
+6.1 Make many due Words with long names. One push carries at most 3993 bytes; the Words that do not fit come in a
+    later run, after the Learner answers the sent ones.
+6.2 A Word whose name alone is too long for one push is skipped and the API log shows a warning.
+
+==================================================
+7. DEAD SUBSCRIPTIONS AND FAILURES
+==================================================
+7.1 Unsubscribe in the browser (Application > Service Workers > Unregister, or reset the site's permission) and wait
+    for a run. The push service answers 410 Gone or 404 Not Found, and the PushSubscription row is deleted.
+7.2 Stop the internet connection for the API only (or use a wrong VAPID_PRIVATE_KEY): the failure is logged and the
+    row is kept. Restore it, and the next run sends again.
+7.3 Two subscriptions (two browsers): both get the notification; one failing does not stop the other.
+
+==================================================
+8. RECORD THE RESULT
+==================================================
+For every failed step write the step number, the browser and version, the operating system, what was seen and the API
+log lines. Remove the test subscriptions and set the Notification Period back to 15 when the test ends.

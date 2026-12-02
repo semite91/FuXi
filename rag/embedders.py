@@ -213,6 +213,10 @@ class TextEmbedder:
     def identity(self) -> str:
         return self._model_cache.text_identity
 
+    def warm_up(self) -> None:
+        """Loads the model now, so the first query does not wait for it."""
+        self._model_cache.get(self._model_cache.config.text_model)
+
     def embed_query(self, text: str) -> Vector:
         config = self._model_cache.config
         prompts = text_model_spec(config.text_model)
@@ -232,6 +236,10 @@ class ImageEmbedder:
 
     def __init__(self, model_cache: ModelCache = DEFAULT_MODEL_CACHE) -> None:
         self._model_cache = model_cache
+
+    def warm_up(self) -> None:
+        """Loads the model now, so the first query does not wait for it."""
+        self._model_cache.get(IMAGE_MODEL_ID)
 
     def embed_text(self, text: str) -> Vector:
         """CLIP text encoder, for searching the image collection."""

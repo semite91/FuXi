@@ -1,0 +1,131 @@
+FuXi - RAG flows: init, update embedding, response
+Source: the code in /rag, the embedding logs in /logs/embedding and the live runs in /infrastructure/test/results, up to
+2026-11-29. Four places differ from project.md; they are listed at the end.
+
+==================================================
+1. RAG INIT FLOW (POST /Init_RAG, called when the app opens)
+==================================================
+Steps
+  1. Warm-up: when the engine starts, a background thread loads the text and image models, so the first request does
+     not pay the model load.
+  2. If a build is running, answer 202 "building".
+  3. If the last build completed and the stored vectors come from the configured text model, open the collections
+     once and answer 200 "ready".
+  4. If the last build failed or found nothing, answer 200 "empty" and do not rebuild during the cooldown (10 minutes,
+     RAG_REBUILD_COOLDOWN_MINUTES). The cooldown ends early if the engine restarts or Update_Collections runs.
+  5. Otherwise start one background build in "create" mode and answer 202 "building". A second call during the build
+     starts nothing new.
+
+Rules
+  - The build writes into staging collections. The old ones are renamed aside, the new ones renamed into place, and
+    the old ones deleted last. A failure moves the old ones back.
+  - A build counts as complete only if at least one document was stored. A source that fails is logged and listed, and
+    the build goes on with the others.
+  - A source with no connection is skipped and still counts as complete: Notion without a token, Drive without a
+    folder, Letterboxd without a file, Spotify without a playlist.
+  - Notion, Drive, TMDB and Spotify calls retry on 429, 5xx, dropped connections and timeouts, after 1, 2, 4 and 8
+    seconds, at most 5 attempts, with a 60 s request timeout.
+  - Rejected tokens fail only that source, and the old collections stay.
+  - While a build runs, GetWordContent answers 503.
+
+Times
+  - Model load on the first request, before the warm-up: 36.9 s in the last live run, about 57 s in the report. It now
+    happens in the background.
+  - A full "create" on 2026-11-27 took about 21.5 minutes: Notion 1,771 documents (read 276 s, embed 1,030 s, store
+    142 s), plus Spotify 122 songs (about 30 s).
+  - When the engine is not built, Init_RAG answers in milliseconds, because the build runs in the background.
+
+==================================================
+2. UPDATE EMBEDDING FLOW (POST /Update_Collections)
+==================================================
+Steps
+  1. Wait for running GetWordContent requests to finish. New ones get 503 meanwhile.
+  2. Run the same pipeline in "update" mode.
+  3. Reuse vectors:
+     - A Notion page that has not changed is reused.
+     - A Drive image already stored (matched by folder path and file name) is not downloaded or embedded again.
+     - Any text already hashed in the live collection or in the interrupted-build collection is not embedded again.
+     - If the text model changed, every text is embedded again.
+  4. Swap the collections as in init. A success answers 200 with the number of documents and the failed sources. A
+     build with no documents answers 502 and keeps the old collections. If another build is running, it answers 503.
+
+Parameters and limits
+  Text model ............. intfloat/multilingual-e5-small (384 numbers per text)
+  Image model ............ CLIP ViT-B/32
+  Precision and device ... float32; GPU only if torch can run a kernel on it, else CPU
+  Max tokens per text .... 512
+  Batch size ............. 8
+  Embedding order ........ longest first, in windows of 16 batches
+  Notion chunking ........ pages over 2000 characters are split with 200 overlap; a page under 10 characters is not
+                           embedded
+  Notion reading ......... at most 125 new or edited pages per run, 4 workers, one call every 1/3 s
+  Drive .................. at most 250 new images per run; each is a 512 px JPEG, downloaded by 4 workers
+  TMDB ................... 4 lookup workers, top 10 billed actors per movie
+  Spotify ................ 50 songs per page, one document per song
+  Vector store ........... ChromaDB, cosine distance, collections fuxi_text and fuxi_image
+  The page limits mean a first fill can take several updates.
+
+Times
+  - The last two "update" runs (2026-11-29) took about 4.5 minutes and about 3.8 minutes. Nearly all of it was reading
+    and storing Notion (1,771 documents, 0 embedded): 56 to 165 s to read and 172 to 198 s to store.
+  - Spotify takes about 15 to 25 s, mostly storing.
+  - Letterboxd/TMDB takes under 1 s, because its 4 rows had no match.
+  - The two failed runs on 2026-11-27 ended in under 2 s. All four sources failed and the old collections were kept.
+
+==================================================
+3. RAG RESPONSE FLOW (POST /GetWordContent)
+==================================================
+Request limits
+  - 1 to 50 words per request.
+  - Name up to 200 characters, translation up to 1,000 (measured without the surrounding spaces).
+  - The same trimmed name and translation pair is generated once. Words are processed one after another, not in
+    parallel.
+
+Steps per word
+  1. Search queries are built with no LLM call: the word, its meaning, and "word: meaning".
+  2. Retrieval embeds each query with the text model and with CLIP's text encoder, then asks each collection for the
+     top 40.
+     - Text threshold: 0.72 for e5 (0.5 for other models). Image threshold: 0.25.
+     - A result under the threshold is also kept if it is within 0.02 of the query's best result. It is never kept
+       below the threshold minus 0.08.
+     - The queries' results are merged by stored item, the best similarity wins, and the list is cut to 40.
+  3. Method choice:
+     - If text was found, the three text methods (story, quote, film reference) are offered together and the model
+       picks the one that fits.
+     - If Drive images were found, photo is offered.
+     - Music and the web photo are used when nothing was found or the found ones failed.
+     - At most 2 attempts, each with a different option set and the same retrieved context.
+  4. The model call goes to NVIDIA first (nemotron-3.5-bolt-e4b, limited to 30 requests a minute). Gemini answers when
+     NVIDIA is not set or fails (limited to 12 requests a minute; gemini-3.8-flash). Any 429 or 5xx from Gemini is
+     retried with backoff.
+  5. After the call:
+     - A photo is a Drive image, sent as a data:image/jpeg URL, or a web image from Openverse.
+     - Music is a song found on Spotify. The lyrics are never quoted.
+     - Anything else must be valid JSON with status "success".
+  6. If both attempts fail, one more call asks for a plain example sentence (llm_example.txt). If that fails too, the
+     word gets no content and is left out of the answer.
+  7. The answer carries per-step timings and a "total".
+
+Other rules
+  - While a build or update runs, the request answers 503.
+  - A background worker pre-generates content for rotation words that have none. It runs only after 15 s without a
+    request, keeps 4 requests a minute free for the Learner, checks every 60 s when idle and every 2 s when busy, and
+    stores the result in the Words table.
+
+Times (live runs on 2026-11-29)
+  Last run ............. 10 words in 17.3 s, mean 3.3 s per request, content for 10/10
+  Earlier runs that day  10 words in 14.5 to 74 s, mean 2.8 to 27.8 s per request, content for 6/10 to 10/10
+  - Within a request: retrieval about 0.15 to 0.3 s for text and about 0.15 to 0.25 s for images, an NVIDIA call about
+    2.3 to 3.3 s, and about 3 to 3.7 s total.
+  - A word that fell back to the example sentence still took about 3.7 s total.
+  - Gemini calls of 8 to 9.5 s were logged in the error log at 12:08 and 12:09.
+  - The 57.4 s seen earlier was the model load, not retrieval.
+
+==================================================
+DIFFERENCES FROM project.md
+==================================================
+  1. Top-k is 40 in the code (rag_client.py), not 20.
+  2. The text methods are offered together and the model chooses one. The spec says the code picks one at random.
+  3. Several documents say a word costs 2 Gemini calls (queries, then content). Queries are now built locally, so it
+     is 1 call, or 2 to 3 on a fallback.
+  4. The default text threshold in settings.py is 0.5, but for e5 the model-specific value of 0.72 applies.

@@ -49,16 +49,16 @@ const backWith = async (content: string) => {
   await screen.findByRole('heading', { level: 2, name: 'Ephemeral translation' });
 };
 
-test('5a I1 two cards with empty Content are one group: POST /GetWordContent is called once with name and translation', async () => {
+test('5a I1 two cards with empty Content make two requests of one word: POST /GetWordContent with name and translation', async () => {
   const api = openActive(WITHOUT_CONTENT, { 'POST /GetWordContent': { body: [] } });
-  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(1));
+  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(2));
 
   expect(api.callsTo('GetWordContent')[0].method).toBe('POST');
   expect(api.callsTo('GetWordContent')[0].body).toEqual({
-    words: [
-      { name: 'Ephemeral', translation: 'Ephemeral translation' },
-      { name: 'Serendipity', translation: 'Serendipity translation' },
-    ],
+    words: [{ name: 'Ephemeral', translation: 'Ephemeral translation' }],
+  });
+  expect(api.callsTo('GetWordContent')[1].body).toEqual({
+    words: [{ name: 'Serendipity', translation: 'Serendipity translation' }],
   });
 });
 
@@ -230,31 +230,28 @@ const showBack = async (name: string) => {
   await screen.findByRole('heading', { level: 2, name: `${name} translation` });
 };
 
-test('5a I15 given 12 cards without content, 3 requests of 5, 5 and 2 words are sent together', async () => {
-  const groups = pendingGroups();
-  const api = openActive(manyCards(GROUP_CARD_COUNT), { 'POST /GetWordContent': groups.route });
+test('5a I15 given 12 cards without content, one request per word is sent and every card gets its content', async () => {
+  const api = openActive(manyCards(GROUP_CARD_COUNT), { 'POST /GetWordContent': storiesFor });
   const calls = () => api.callsTo('GetWordContent');
 
-  await waitFor(() => expect(calls()).toHaveLength(3));
-  expect(namesIn(calls()[0])).toEqual([1, 2, 3, 4, 5].map(nameOf));
-  expect(namesIn(calls()[1])).toEqual([6, 7, 8, 9, 10].map(nameOf));
-  expect(namesIn(calls()[2])).toEqual([11, 12].map(nameOf));
-  await act(async () => groups.answers.forEach((answer, position) => answer(storiesFor(calls()[position]))));
-
   await waitFor(() => expect(api.callsTo('UpdateWordContent')).toHaveLength(GROUP_CARD_COUNT));
-  expect(calls()).toHaveLength(3);
+  expect(calls()).toHaveLength(GROUP_CARD_COUNT);
+  expect(calls().every((call) => meaningsIn(call).length === 1)).toBe(true);
+  expect(calls().map((call) => namesIn(call)[0]).sort()).toEqual(
+    Array.from({ length: GROUP_CARD_COUNT }, (_, offset) => nameOf(offset + 1)).sort(),
+  );
 });
 
-test('5a I15 at most 3 groups wait at once; the fourth is sent when one answers', async () => {
+test('5a I15 at most 2 requests wait at once; the third is sent when one answers', async () => {
   const groups = pendingGroups();
   const api = openActive(manyCards(20), { 'POST /GetWordContent': groups.route });
-  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(3));
+  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(2));
 
   await act(async () => new Promise((done) => setTimeout(done, 20)));
-  expect(api.callsTo('GetWordContent')).toHaveLength(3);
+  expect(api.callsTo('GetWordContent')).toHaveLength(2);
 
   await act(async () => groups.answers[0](storiesFor(api.callsTo('GetWordContent')[0])));
-  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(4));
+  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(3));
 });
 
 test('5a I21 given two cards with the same name and translation, when content is asked, then the pair is sent once and both cards get the content', async () => {
@@ -295,7 +292,7 @@ test("5a I20 given two cards named 'bank' with different translations, when cont
     cardWord(WORD_ONE_ID, 'bank', { translation: BANK_MONEY, content: null }),
     cardWord(WORD_TWO_ID, 'bank', { translation: BANK_RIVER, content: null }),
   ];
-  // The answer comes in reverse order, so only the name and translation can match it to a card.
+  // Each pair is its own request, so each answer carries its own translation.
   const api = openActive(cards, {
     'POST /GetWordContent': (call: RecordedCall): Answer => ({
       body: [...meaningsIn(call)].reverse().map(({ name, translation }) => ({
@@ -307,8 +304,8 @@ test("5a I20 given two cards named 'bank' with different translations, when cont
   });
   await waitFor(() => expect(api.callsTo('UpdateWordContent')).toHaveLength(2));
 
-  expect(api.callsTo('GetWordContent')).toHaveLength(1);
-  expect(meaningsIn(api.callsTo('GetWordContent')[0])).toEqual([
+  expect(api.callsTo('GetWordContent')).toHaveLength(2);
+  expect(api.callsTo('GetWordContent').flatMap(meaningsIn)).toEqual([
     { name: 'bank', translation: BANK_MONEY },
     { name: 'bank', translation: BANK_RIVER },
   ]);
@@ -323,64 +320,60 @@ test("5a I20 given two cards named 'bank' with different translations, when cont
   expect(screen.getByText(bankStoryOf(BANK_RIVER))).toBeInTheDocument();
 });
 
-test('5a I16 a failed second group makes only its cards say "Content is not available." and the third group is asked', async () => {
+test('5a I16 a failed second request makes only its card say "Content is not available." and the other cards are asked', async () => {
   const CARD_COUNT = 11;
-  const FAILED_GROUP = 2;
+  const FAILED_REQUEST = 2;
   let callCount = 0;
   const api = openActive(manyCards(CARD_COUNT), {
     'POST /GetWordContent': (call: RecordedCall) => {
       callCount += 1;
 
-      return callCount === FAILED_GROUP ? problem(500, 'Not ready.') : storiesFor(call);
+      return callCount === FAILED_REQUEST ? problem(500, 'Not ready.') : storiesFor(call);
     },
   });
 
-  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(3));
-  expect(namesIn(api.callsTo('GetWordContent')[2])).toEqual([nameOf(11)]);
-  await waitFor(() => expect(api.callsTo('UpdateWordContent')).toHaveLength(6));
-  expect(api.callsTo('UpdateWordContent').map((call) => (call.body as { id: string }).id)).toEqual(
-    ['id-1', 'id-2', 'id-3', 'id-4', 'id-5', 'id-11'],
-  );
+  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(CARD_COUNT));
+  expect(namesIn(api.callsTo('GetWordContent')[CARD_COUNT - 1])).toEqual([nameOf(CARD_COUNT)]);
+  await waitFor(() => expect(api.callsTo('UpdateWordContent')).toHaveLength(CARD_COUNT - 1));
+  expect(api.callsTo('UpdateWordContent').map((call) => (call.body as { id: string }).id)).not.toContain('id-2');
 
   await showBack(nameOf(1));
   expect(screen.getByText(storyOf(nameOf(1)))).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Next word' }));
-  await skipCards(4);
-  await showBack(nameOf(6));
+  await showBack(nameOf(2));
   expect(screen.getByText(UNAVAILABLE)).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Next word' }));
-  await skipCards(4);
-  await showBack(nameOf(11));
-  expect(screen.getByText(storyOf(nameOf(11)))).toBeInTheDocument();
+  await skipCards(CARD_COUNT - 3);
+  await showBack(nameOf(CARD_COUNT));
+  expect(screen.getByText(storyOf(nameOf(CARD_COUNT)))).toBeInTheDocument();
   expect(screen.queryByText('Not ready.')).not.toBeInTheDocument();
 });
 
-test('5a I17 the first group answer shows its content before the next group returns', async () => {
+test('5a I17 the first answer shows its content before the next request returns', async () => {
   const groups = pendingGroups();
   const api = openActive(manyCards(6), { 'POST /GetWordContent': groups.route });
   await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(2));
 
   await act(async () => groups.answers[0](storiesFor(api.callsTo('GetWordContent')[0])));
-  await waitFor(() => expect(api.callsTo('UpdateWordContent')).toHaveLength(5));
+  await waitFor(() => expect(api.callsTo('UpdateWordContent')).toHaveLength(1));
 
   await showBack(nameOf(1));
   expect(screen.getByText(storyOf(nameOf(1)))).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Next word' }));
-  await skipCards(4);
-  await showBack(nameOf(6));
+  await showBack(nameOf(2));
   expect(screen.getByText('Loading content')).toBeInTheDocument();
 });
 
-test('5a I15 when the deck is closed, the remaining groups are not sent', async () => {
+test('5a I15 when the deck is closed, the remaining requests are not sent', async () => {
   const groups = pendingGroups();
   const api = openActive(manyCards(20), { 'POST /GetWordContent': groups.route });
-  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(3));
+  await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(2));
 
   cleanup();
   await act(async () => groups.answers[0](storiesFor(api.callsTo('GetWordContent')[0])));
   await act(async () => new Promise((done) => setTimeout(done, 20)));
 
-  expect(api.callsTo('GetWordContent')).toHaveLength(3);
+  expect(api.callsTo('GetWordContent')).toHaveLength(2);
   expect(api.callsTo('UpdateWordContent')).toHaveLength(0);
 });
 
@@ -444,7 +437,7 @@ test('a card keeps waiting while the engine builds (503) and shows the content o
         return callCount === 1 ? problem(503, 'The RAG collections are being built. Try again later.') : storiesFor(call);
       },
     });
-    await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(1));
+    await waitFor(() => expect(api.callsTo('GetWordContent')).toHaveLength(2));
     await showBack('Ephemeral');
 
     expect(screen.getByText('Loading content')).toBeInTheDocument();

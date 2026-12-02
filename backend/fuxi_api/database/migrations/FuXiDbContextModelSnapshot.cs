@@ -84,6 +84,22 @@ namespace FuXi.Api.Database.Migrations
                             InputType = "Number",
                             Name = "Notification period",
                             Value = "15"
+                        },
+                        new
+                        {
+                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e05"),
+                            Code = "NotificationStartTime",
+                            InputType = "Time",
+                            Name = "Default notification start time",
+                            Value = "09:00"
+                        },
+                        new
+                        {
+                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e06"),
+                            Code = "NotificationEndTime",
+                            InputType = "Time",
+                            Name = "Default notification end time",
+                            Value = "22:00"
                         });
                 });
 

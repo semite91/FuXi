@@ -2,6 +2,7 @@
 
 import logging
 import threading
+import time
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -12,6 +13,7 @@ from base import RetrievedItem
 from chroma_store import IMAGE_COLLECTION_NAME, TEXT_COLLECTION_NAME, open_collection
 from embedding_pipeline import Embedders
 from settings import Settings
+from step_timer import StepTiming, record, recording, timed_step
 
 TOP_K = 40
 # Chroma stores float32 vectors; rounding keeps a similarity of exactly the threshold.
@@ -21,6 +23,8 @@ QUERY_INCLUDE = ["documents", "metadatas", "distances"]
 # but never below the threshold minus RELAXED_FLOOR_DROP: a weak best result must not empty the context.
 RELATIVE_MARGIN = 0.02
 RELAXED_FLOOR_DROP = 0.08
+
+TOTAL_STEP = "total"
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +47,7 @@ class Word:
 class WordContent:
     name: str
     content: str | None
+    timings: tuple[StepTiming, ...] = ()
 
 
 class RagClient:
@@ -80,33 +85,37 @@ class RagClient:
     def retrieve_many(self, queries: Sequence[str]) -> tuple[list[RetrievedItem], list[RetrievedItem]]:
         """Every query is searched in both collections; the results are merged, the best similarity of a repeated item wins."""
         collections = self.init()
-        texts = _merge(
-            _query(collections.text, self._embedders.text.embed_query(query), self._settings.text_threshold)
-            for query in queries
-        )
-        images = _merge(
-            _query(collections.image, self._embedders.image.embed_text(query), self._settings.image_threshold)
-            for query in queries
-        )
+        with timed_step("retrieval: text"):
+            texts = _merge(
+                _query(collections.text, self._embedders.text.embed_query(query), self._settings.text_threshold)
+                for query in queries
+            )
+        with timed_step("retrieval: images"):
+            images = _merge(
+                _query(collections.image, self._embedders.image.embed_text(query), self._settings.image_threshold)
+                for query in queries
+            )
         return texts, images
 
     def generate(self, words: Sequence[Word]) -> list[WordContent]:
-        return [WordContent(word.name, self._generate_word(word)) for word in words]
+        return [self._generate_word(word) for word in words]
 
-    def _generate_word(self, word: Word) -> str | None:
+    def _generate_word(self, word: Word) -> WordContent:
+        """The content with the seconds of each step; the last step, total, is the whole word."""
+        with recording() as steps:
+            started = time.perf_counter()
+            content = self._content(word)
+            record(TOTAL_STEP, time.perf_counter() - started)
+        return WordContent(word.name, content, tuple(steps))
+
+    def _content(self, word: Word) -> str | None:
         try:
             queries = self._llm_client.build_search_queries(word.name, word.translation)
             texts, images = self.retrieve_many(queries)
-            return self._llm_client.generate(
-                word.name, word.translation, texts, images, lambda method: self._retrieve_for_method(word, method)
-            )
+            return self._llm_client.generate(word.name, word.translation, texts, images)
         except Exception as error:
             logger.warning("Content for %s failed: %s: %s", word.name, type(error).__name__, error)
             return None
-
-    def _retrieve_for_method(self, word: Word, method: str) -> tuple[list[RetrievedItem], list[RetrievedItem]]:
-        """The retry looks again, with queries written for the method that is tried."""
-        return self.retrieve_many(self._llm_client.build_search_queries(word.name, word.translation, method))
 
     def _open_collections(self) -> Collections:
         if self._chroma_client is None:

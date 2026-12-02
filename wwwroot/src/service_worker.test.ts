@@ -489,7 +489,7 @@ test.each([
 
 test.each([
   ['a font of another site', 'https://fonts.example/nunito.woff2', 'GET'],
-  ['a request that is not a font', `${APP_ORIGIN}/assets/index.js`, 'GET'],
+  ['a request that is neither a font nor the app shell', `${APP_ORIGIN}/api/words`, 'GET'],
   ['a font request that is not GET', FONT_URL, 'POST'],
 ])('6a B5 %s is left to the browser', async (_, url, method) => {
   const { self, dispatch } = loadServiceWorker([], [], BUILD);
@@ -500,9 +500,21 @@ test.each([
   expect(self.caches.open).not.toHaveBeenCalled();
 });
 
+test('a page load is answered from the cached copy when the network is down', async () => {
+  const { self, cache, dispatch } = loadServiceWorker();
+  const cached = fakeResponse();
+  cache.match.mockResolvedValue(cached);
+  self.fetch.mockRejectedValue(new TypeError('Failed to fetch'));
+  const event = { request: { url: `${APP_ORIGIN}/flashcard`, method: 'GET', mode: 'navigate' }, respondWith: vi.fn() };
+
+  dispatch('fetch', event);
+
+  await expect(event.respondWith.mock.calls[0][0]).resolves.toBe(cached);
+});
+
 const FONT_CONDITION = { urlPattern: '/*.woff2', requestMethod: 'GET' };
 
-test('6a B10 with Static Routing, install sends only the font requests to the worker and the rest to the network', async () => {
+test('6a B10 with Static Routing, install sends only the font and app shell requests to the worker and the rest to the network', async () => {
   const { dispatch } = loadServiceWorker([], [], BUILD);
   const addRoutes = vi.fn(async (_rules: unknown) => undefined);
 
@@ -510,9 +522,10 @@ test('6a B10 with Static Routing, install sends only the font requests to the wo
   await Promise.all(kept);
 
   expect(addRoutes).toHaveBeenCalledTimes(1);
+  const worker = { or: [FONT_CONDITION, { or: [{ requestMode: 'navigate' }, { urlPattern: '/assets/*' }] }] };
   expect(addRoutes).toHaveBeenCalledWith([
-    { condition: FONT_CONDITION, source: 'fetch-event' },
-    { condition: { not: FONT_CONDITION }, source: 'network' },
+    { condition: worker, source: 'fetch-event' },
+    { condition: { not: worker }, source: 'network' },
   ]);
 });
 

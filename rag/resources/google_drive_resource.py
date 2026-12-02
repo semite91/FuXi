@@ -212,6 +212,7 @@ TokenSourceFactory = Callable[[httpx.Client, DriveConnection], AccessTokenSource
 class GoogleDriveResource(Resource):
     name = RESOURCE_NAME
     kind = ResourceKind.IMAGE
+    reuses_stored = True
 
     def __init__(
         self,
@@ -220,8 +221,13 @@ class GoogleDriveResource(Resource):
         sleep: Callable[[float], None] = time.sleep,
         clock: Clock = time.monotonic,
         token_source_factory: TokenSourceFactory | None = None,
+        max_new_images: int | None = None,
     ) -> None:
         self._connection_factory = connection_factory
+        self._max_new_images = max_new_images
+        self._stored: dict[tuple[str, str], list[Document]] = {}
+        self._reused_images = 0
+        self._deferred_images = 0
         self._http_client_factory = http_client_factory or create_http_client
         self._sleep = sleep
         self._clock = clock
@@ -233,11 +239,28 @@ class GoogleDriveResource(Resource):
     def read_documents(self) -> list[Document]:
         self._images = 0
         self._skipped_files = 0
-        with timed_read(self._clock) as self._stats:
-            return self._read_documents()
+        self._reused_images = 0
+        self._deferred_images = 0
+        try:
+            with timed_read(self._clock) as self._stats:
+                return self._read_documents()
+        finally:
+            self._stored = {}
+
+    def use_stored(self, stored: list[Document]) -> None:
+        """Keeps the stored pictures by folder path and name; a stored picture is not downloaded or embedded again."""
+        self._stored = {}
+        for document in stored:
+            key = (str(document.metadata.get(METADATA_PATH, "")), str(document.metadata.get(METADATA_NAME, "")))
+            self._stored.setdefault(key, []).append(document)
 
     def read_summary(self) -> str:
-        return self._stats.summary(f"{self._images} images", f"{self._skipped_files} skipped files")
+        return self._stats.summary(
+            f"{self._images} images",
+            f"{self._skipped_files} skipped files",
+            f"{self._reused_images} stored images reused",
+            f"{self._deferred_images} new images left for the next update (limit {self._max_new_images})",
+        )
 
     def _read_documents(self) -> list[Document]:
         connection = self._connection_factory()
@@ -245,9 +268,27 @@ class GoogleDriveResource(Resource):
             drive = _DriveSession(client, self._token_source_factory(client, connection), self._stats, self._sleep)
             images = list(_list_folder_tree(drive, connection.folder_id))
             self._images = len(images)
-            documents = in_parallel(lambda image: _read_image(drive, image), images, DOWNLOAD_WORKERS)
+            reused, new_images = self._split_stored(images)
+            chosen = new_images if self._max_new_images is None else new_images[: self._max_new_images]
+            self._deferred_images = len(new_images) - len(chosen)
+            documents = in_parallel(lambda image: _read_image(drive, image), chosen, DOWNLOAD_WORKERS)
         self._skipped_files = documents.count(None)
-        return [document for document in documents if document is not None]
+        return [*reused, *(document for document in documents if document is not None)]
+
+    def _split_stored(self, images: list["_DriveImage"]) -> tuple[list[Document], list["_DriveImage"]]:
+        """The stored pictures that are kept (each once), and the listed images that are not stored yet."""
+        reused: list[Document] = []
+        new_images: list[_DriveImage] = []
+        kept_keys: set[tuple[str, str]] = set()
+        for image in images:
+            key = _image_key(image)
+            if key not in self._stored:
+                new_images.append(image)
+            elif key not in kept_keys:
+                kept_keys.add(key)
+                reused.extend(self._stored[key])
+        self._reused_images = len(reused)
+        return reused, new_images
 
     def _refresh_token_source(self, client: httpx.Client, connection: DriveConnection) -> AccessTokenSource:
         return RefreshTokenSource(
@@ -323,7 +364,7 @@ def create_google_drive_resource(
         client_id, client_secret = settings.require_google_client()
         return DriveConnection(rows.folder_id, rows.refresh_token, GoogleClient(client_id, client_secret))
 
-    return GoogleDriveResource(connection_factory=connection_factory)
+    return GoogleDriveResource(connection_factory=connection_factory, max_new_images=settings.max_drive_images)
 
 
 def prepare_picture(content: bytes) -> bytes:
@@ -412,6 +453,11 @@ def _read_image(drive: _DriveSession, image: _DriveImage) -> Document | None:
         return None
     text = base64.b64encode(jpeg).decode(BASE64_ENCODING)
     return Document(text, _build_metadata(image))
+
+
+def _image_key(image: _DriveImage) -> tuple[str, str]:
+    """What names a picture in the stored collection: its folder path and its file name."""
+    return PATH_SEPARATOR.join(image.folder_names), image.file.get("name", "")
 
 
 def _build_metadata(image: _DriveImage) -> dict[str, str]:

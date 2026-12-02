@@ -1,0 +1,12 @@
+Live GetWordContent run 2026-11-29 01:37, local engine with fewer Gemini calls, 10 words, 1 word per request, 2 in flight (warm-up request 88.0 s, not counted)
+mighty     http 200    4.9 s  music
+scarce     http 200    5.5 s  music
+humble     http 200    4.4 s  music
+reckless   http 200    5.0 s  none
+swift      http 200    5.3 s  none
+bitter     http 200    5.3 s  story
+brave      http 200    4.3 s  film reference
+clumsy     http 200   23.5 s  story
+eager      http 200   21.3 s  photo
+jealous    http 200    5.1 s  none
+total wall 44.4 s; content for 7/10; mean request 8.5 s

@@ -17,6 +17,7 @@ from pydantic import AfterValidator, BaseModel, Field
 
 import chroma_store
 from base import Resource
+from content_worker import ContentWorker, EngineNotReadyError, PostgresWordStore
 from embedders import EmbeddingConfig, ImageEmbedder, ModelCache, TextEmbedder, TokenCounter
 from embedding_cache import same_embedding
 from error_log import install_error_log
@@ -97,10 +98,17 @@ class GetWordContentRequest(BaseModel):
     words: list[WordRequest] = Field(min_length=MIN_WORDS, max_length=MAX_WORDS)
 
 
+class StepTimingResponse(BaseModel):
+    step: str
+    seconds: float
+
+
 class WordContentResponse(BaseModel):
     name: str
     translation: str
     content: str
+    # Seconds of each step that made this content; the last one, total, is the whole word.
+    timings: list[StepTimingResponse]
 
 
 @dataclass
@@ -205,6 +213,10 @@ class RagEngine:
         # Clock reading when this process's last build or update ended with 0 documents, a failed
         # resource or an error; None after a successful one.
         self._failed_build_at: float | None = None
+        # Clock reading when the last GetWordContent request ended or began; the background worker leaves the Gemini quota to requests.
+        self._last_request_at: float | None = None
+        self._active_requests = 0
+        self._request_lock = threading.Lock()
         self.rag_client = RagClient(
             self.chroma_client, dependencies.embedders, dependencies.settings, dependencies.llm_client
         )
@@ -230,6 +242,46 @@ class RagEngine:
         finally:
             if allowed:
                 self._guard.stop_reading()
+
+    @contextmanager
+    def serving_request(self) -> Iterator[None]:
+        """Marks a GetWordContent request, so the background worker stays quiet while Learners wait."""
+        with self._request_lock:
+            self._active_requests += 1
+        try:
+            yield
+        finally:
+            with self._request_lock:
+                self._active_requests -= 1
+                self._last_request_at = self._dependencies.clock()
+
+    def seconds_since_request(self) -> float:
+        """Zero while a request runs; infinite when none has been made."""
+        with self._request_lock:
+            if self._active_requests > 0:
+                return 0.0
+            if self._last_request_at is None:
+                return float("inf")
+            return self._dependencies.clock() - self._last_request_at
+
+    def free_gemini_requests(self) -> int:
+        """Gemini requests that could start now without waiting; unlimited for a client without a limiter."""
+        return getattr(self._dependencies.llm_client, "free_requests", lambda: MAX_WORDS * MAX_WORDS)()
+
+    def is_ready(self) -> bool:
+        """True when the collections are built from the configured model and no build or update runs."""
+        return (
+            not self.is_building()
+            and chroma_store.is_build_complete(self.chroma_client())
+            and self._text_model_is_current()
+        )
+
+    def generate_content(self, word: Word) -> str | None:
+        """Content made for the background worker, while no build or update is running."""
+        with self.reading() as allowed:
+            if not allowed:
+                raise EngineNotReadyError
+            return self.rag_client.generate([word])[0].content
 
     def init_rag(self) -> str:
         """Ready when the last build completed; empty within the cooldown after a failed build; otherwise build."""
@@ -304,6 +356,21 @@ class RagEngine:
             logger.error("RAG client refresh failed: %s", type(error).__name__)
 
 
+def warm_up_models(embedders: Embedders) -> None:
+    """Loads the embedding models in a background thread while the server already answers. A request that comes
+    before a model is loaded waits on the same load (ModelCache has one lock), so nothing loads twice. A failure
+    is logged only: the first request then loads the model and shows the real error."""
+
+    def load() -> None:
+        for embedder in (embedders.text, embedders.image):
+            try:
+                embedder.warm_up()
+            except Exception as error:
+                logger.warning("Model warm-up failed: %s: %s", type(error).__name__, error)
+
+    threading.Thread(target=load, name="model-warm-up", daemon=True).start()
+
+
 def create_app(dependencies: EngineDependencies | None = None) -> FastAPI:
     writes_error_log = dependencies is None
     dependencies = dependencies or default_dependencies()
@@ -311,9 +378,23 @@ def create_app(dependencies: EngineDependencies | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+        worker: ContentWorker | None = None
         if writes_error_log:  # at server start: importing the module (tests) writes no file
             install_error_log()
-        yield
+            worker = ContentWorker(
+                PostgresWordStore(dependencies.settings),
+                rag_engine.generate_content,
+                rag_engine.is_ready,
+                rag_engine.seconds_since_request,
+                rag_engine.free_gemini_requests,
+            )
+            worker.start()
+            warm_up_models(dependencies.embedders)
+        try:
+            yield
+        finally:
+            if worker is not None:
+                worker.stop()
 
     app = FastAPI(title="FuXi RAG engine", lifespan=lifespan)
     app.state.engine = rag_engine
@@ -332,7 +413,7 @@ def create_app(dependencies: EngineDependencies | None = None) -> FastAPI:
     # Sync handlers run in FastAPI's worker threads, so builds never block the event loop.
     @app.post(GET_WORD_CONTENT_PATH, response_model=list[WordContentResponse])
     def get_word_content(body: GetWordContentRequest) -> Any:
-        with rag_engine.reading() as allowed:
+        with rag_engine.serving_request(), rag_engine.reading() as allowed:
             if not allowed:
                 return _unavailable()
             return _generate_contents(rag_engine.rag_client, body.words)
@@ -369,11 +450,16 @@ def _generate_contents(rag_client: RagClient, words: list[WordRequest]) -> list[
         sent_words.setdefault((word.name, word.translation), word)
     keys = list(dict.fromkeys(word.key() for word in sent_words.values()))
     results = rag_client.generate([Word(name, translation) for name, translation in keys])
-    contents = {key: result.content for key, result in zip(keys, results)}
+    generated = dict(zip(keys, results))
     return [
-        {"name": word.name, "translation": word.translation, "content": contents[word.key()]}
+        {
+            "name": word.name,
+            "translation": word.translation,
+            "content": generated[word.key()].content,
+            "timings": [{"step": timing.step, "seconds": timing.seconds} for timing in generated[word.key()].timings],
+        }
         for word in sent_words.values()
-        if contents[word.key()]
+        if generated[word.key()].content
     ]
 
 

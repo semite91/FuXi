@@ -27,9 +27,14 @@ const HAS_FONT_LIST = FONT_FILES.length > 0;
 const FONT_PRECACHE_LIMIT_MS = 4_000;
 // Static Routing: only the app's font requests reach this worker; every other request goes to the network.
 const FONT_ROUTE_CONDITION = { urlPattern: `/*${FONT_EXTENSION}`, requestMethod: GET_METHOD };
+// The app shell: page loads (network first, the cached copy offline) and the hashed /assets files (cache first).
+const SHELL_CACHE = 'fuxi-shell';
+const ASSETS_PATH = '/assets/';
+const SHELL_ROUTE_CONDITION = { or: [{ requestMode: 'navigate' }, { urlPattern: `${ASSETS_PATH}*` }] };
+const WORKER_ROUTE_CONDITION = { or: [FONT_ROUTE_CONDITION, SHELL_ROUTE_CONDITION] };
 const ROUTES = [
-  { condition: FONT_ROUTE_CONDITION, source: 'fetch-event' },
-  { condition: { not: FONT_ROUTE_CONDITION }, source: 'network' },
+  { condition: WORKER_ROUTE_CONDITION, source: 'fetch-event' },
+  { condition: { not: WORKER_ROUTE_CONDITION }, source: 'network' },
 ];
 
 /**
@@ -177,8 +182,51 @@ const answerFont = async (request) => {
   return { response, stored };
 };
 
+const isShellRequest = (request) => {
+  const url = new URL(request.url);
+
+  return request.method === GET_METHOD && url.origin === self.location.origin && !url.pathname.endsWith(FONT_EXTENSION) && (request.mode === 'navigate' || url.pathname.startsWith(ASSETS_PATH));
+};
+
+/**
+ * Pages: network first, the last good copy offline. Hashed assets: cache first, stored when first loaded.
+ * shortcut: old hashed assets stay in the cache, a few hundred KB per release; prune on activate if it grows.
+ */
+const answerShell = async (request) => {
+  const cache = await self.caches.open(SHELL_CACHE);
+  const isPage = request.mode === 'navigate';
+  // One entry for every page: the single-page app serves the same index.html for each route.
+  const key = isPage ? '/' : request;
+
+  if (!isPage) {
+    const cached = await cache.match(key);
+    if (cached) {
+      return cached;
+    }
+  }
+
+  try {
+    const response = await self.fetch(request);
+    if (response.ok) {
+      await cache.put(key, response.clone());
+    }
+
+    return response;
+  } catch (error) {
+    const cached = await cache.match(key);
+    if (cached) {
+      return cached;
+    }
+
+    throw error;
+  }
+};
+
 self.addEventListener('fetch', (event) => {
   if (!isOwnFont(event.request)) {
+    if (isShellRequest(event.request)) {
+      event.respondWith(answerShell(event.request));
+    }
     return;
   }
 

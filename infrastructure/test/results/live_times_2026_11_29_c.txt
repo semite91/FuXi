@@ -1,0 +1,79 @@
+Live GetWordContent run 2026-11-29 11:44, with step timers, 10 words, 1 per request, 2 in flight (warm-up 13.1 s, not counted)
+mighty     http 200   14.1 s  music
+    gemini: retrieval.txt                        9.75 s
+    retrieval: text                              0.16 s
+    retrieval: images                            0.21 s
+    gemini: llm_suggest.txt                      0.91 s
+    spotify song search                          1.06 s
+    total                                       12.09 s
+scarce     http 200   11.6 s  photo
+    gemini: retrieval.txt                        4.31 s
+    retrieval: text                              0.15 s
+    retrieval: images                            0.18 s
+    gemini: llm_suggest.txt                      4.28 s
+    openverse image search                       0.66 s
+    total                                        9.59 s
+humble     http 200    4.3 s  story
+    gemini: retrieval.txt                        0.77 s
+    retrieval: text                              0.17 s
+    retrieval: images                            0.23 s
+    gemini: llm.txt                              1.09 s
+    total                                        2.26 s
+reckless   http 200    4.5 s  film reference
+    gemini: retrieval.txt                        0.79 s
+    retrieval: text                              0.17 s
+    retrieval: images                            0.32 s
+    gemini: llm.txt                              1.18 s
+    total                                        2.47 s
+swift      http 200    4.5 s  story
+    gemini: retrieval.txt                        0.98 s
+    retrieval: text                              0.19 s
+    retrieval: images                            0.21 s
+    gemini: llm.txt                              1.06 s
+    total                                        2.45 s
+bitter     http 200    4.3 s  story
+    gemini: retrieval.txt                        0.79 s
+    retrieval: text                              0.16 s
+    retrieval: images                            0.21 s
+    gemini: llm.txt                              1.17 s
+    total                                        2.33 s
+brave      http 200   15.0 s  example
+    gemini: retrieval.txt                        1.14 s
+    retrieval: text                              0.16 s
+    retrieval: images                            0.21 s
+    gemini: llm.txt                              2.01 s
+    gemini: llm.txt rate limit waits             1.00 s
+    gemini: llm.txt                              0.84 s
+    gemini: llm_example.txt                      8.60 s
+    gemini: llm_example.txt rate limit waits     7.00 s
+    total                                       12.96 s
+clumsy     http 200   46.5 s  example
+    gemini: retrieval.txt                        0.88 s
+    retrieval: text                              0.17 s
+    retrieval: images                            0.22 s
+    gemini: llm.txt                             15.94 s
+    gemini: llm.txt rate limit waits            15.00 s
+    gemini: llm_suggest.txt                     17.07 s
+    gemini: llm_suggest.txt rate limit waits    15.00 s
+    gemini: llm_example.txt                     10.20 s
+    total                                       44.49 s
+eager      http 200   14.0 s  example
+    gemini: retrieval.txt                        0.88 s
+    retrieval: text                              0.17 s
+    retrieval: images                            0.22 s
+    gemini: llm.txt                              0.81 s
+    gemini: llm_suggest.txt                      4.67 s
+    gemini: llm_suggest.txt rate limit waits     3.00 s
+    gemini: llm_example.txt                      5.19 s
+    gemini: llm_example.txt rate limit waits     1.00 s
+    total                                       11.95 s
+jealous    http 200   24.8 s  music
+    gemini: retrieval.txt                       19.04 s
+    gemini: retrieval.txt rate limit waits       7.00 s
+    retrieval: text                              0.18 s
+    retrieval: images                            0.20 s
+    gemini: llm.txt                              2.00 s
+    gemini: llm_suggest.txt                      0.83 s
+    spotify song search                          0.54 s
+    total                                       22.81 s
+total wall 74.2 s; content for 10/10; mean request 14.4 s

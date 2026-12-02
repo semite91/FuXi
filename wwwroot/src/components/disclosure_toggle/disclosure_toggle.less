@@ -40,6 +40,17 @@
   margin-top: @space-small;
 }
 
+// The plain sheet: no unrolling and no height limit, only a simple border.
+.disclosure-toggle__content--plain {
+  margin-top: @space-small;
+
+  .disclosure-toggle__sheet {
+    max-height: none;
+    box-shadow: none;
+    border: @border-default;
+  }
+}
+
 .disclosure-toggle__sheet {
   box-sizing: border-box;
   max-height: inherit;

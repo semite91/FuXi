@@ -1,0 +1,55 @@
+Live GetWordContent run 2026-11-29 12:09, with limiter, local queries, all text methods in one call, 10 words, 1 per request, 2 in flight (warm-up 5.0 s, not counted)
+mighty     http 200    9.6 s  story
+    retrieval: text                              0.16 s
+    retrieval: images                            0.17 s
+    gemini: llm.txt                              9.28 s
+    total                                        9.61 s
+scarce     http 200    9.8 s  story
+    retrieval: text                              0.15 s
+    retrieval: images                            0.17 s
+    gemini: llm.txt                              9.48 s
+    total                                        9.81 s
+humble     http 200    9.4 s  quote
+    retrieval: text                              0.10 s
+    retrieval: images                            0.16 s
+    gemini: llm.txt                              9.09 s
+    total                                        9.35 s
+reckless   http 200    8.4 s  story
+    retrieval: text                              0.13 s
+    retrieval: images                            0.12 s
+    gemini: llm.txt                              8.11 s
+    total                                        8.36 s
+swift      http 200    8.1 s  story
+    retrieval: text                              0.10 s
+    retrieval: images                            0.12 s
+    gemini: llm.txt                              7.85 s
+    total                                        8.07 s
+bitter     http 200    8.2 s  quote
+    retrieval: text                              0.09 s
+    retrieval: images                            0.12 s
+    gemini: llm.txt                              8.02 s
+    total                                        8.24 s
+brave      http 200    1.7 s  quote
+    retrieval: text                              0.10 s
+    retrieval: images                            0.12 s
+    gemini: llm.txt                              1.43 s
+    total                                        1.65 s
+clumsy     http 200    1.5 s  story
+    retrieval: text                              0.10 s
+    retrieval: images                            0.13 s
+    gemini: llm.txt                              1.28 s
+    total                                        1.50 s
+eager      http 200    3.3 s  music
+    retrieval: text                              0.10 s
+    retrieval: images                            0.12 s
+    gemini: llm.txt                              1.09 s
+    gemini: limiter wait                         0.04 s
+    gemini: llm_suggest.txt                      0.93 s
+    spotify song search                          1.00 s
+    total                                        3.24 s
+jealous    http 200    1.2 s  story
+    retrieval: text                              0.10 s
+    retrieval: images                            0.12 s
+    gemini: llm.txt                              0.99 s
+    total                                        1.21 s
+total wall 31.2 s; content for 10/10; mean request 6.1 s

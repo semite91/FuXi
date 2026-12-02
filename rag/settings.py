@@ -37,9 +37,13 @@ SPOTIFY_CLIENT_ID_KEY = "SPOTIFY_CLIENT_ID"
 SPOTIFY_CLIENT_SECRET_KEY = "SPOTIFY_CLIENT_SECRET"
 TMDB_TOKEN_KEY = "RAG_TMDB_TOKEN"
 GEMINI_MODEL_KEY = "RAG_GEMINI_MODEL"
+NVIDIA_API_KEY_KEY = "RAG_NVIDIA_API_KEY"
+NVIDIA_MODEL_KEY = "RAG_NVIDIA_MODEL"
 TEXT_THRESHOLD_KEY = "RAG_TEXT_THRESHOLD"
 IMAGE_THRESHOLD_KEY = "RAG_IMAGE_THRESHOLD"
 BATCH_SIZE_KEY = "RAG_BATCH_SIZE"
+MAX_NOTION_PAGES_KEY = "RAG_MAX_NOTION_PAGES"
+MAX_DRIVE_IMAGES_KEY = "RAG_MAX_DRIVE_IMAGES"
 EMBEDDING_DEVICE_KEY = "RAG_EMBEDDING_DEVICE"
 EMBEDDING_DTYPE_KEY = "RAG_EMBEDDING_DTYPE"
 MAX_SEQ_LENGTH_KEY = "RAG_MAX_SEQ_LENGTH"
@@ -50,9 +54,13 @@ REBUILD_COOLDOWN_MINUTES_KEY = "RAG_REBUILD_COOLDOWN_MINUTES"
 DB_KEYS = (DB_HOST_KEY, DB_PORT_KEY, DB_NAME_KEY, DB_USER_KEY, DB_PASSWORD_KEY)
 
 DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+DEFAULT_NVIDIA_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
 DEFAULT_TEXT_THRESHOLD = 0.5
 DEFAULT_IMAGE_THRESHOLD = 0.25
 DEFAULT_BATCH_SIZE = 8
+# Most Notion pages read and Google Drive images embedded by one create or update; the rest wait for the next update.
+DEFAULT_MAX_NOTION_PAGES = 125
+DEFAULT_MAX_DRIVE_IMAGES = 250
 MIN_THRESHOLD = 0.0
 MAX_THRESHOLD = 1.0
 MIN_BATCH_SIZE = 1
@@ -87,10 +95,13 @@ class DatabaseSettings:
 @dataclass(frozen=True)
 class Settings:
     gemini_model: str = DEFAULT_GEMINI_MODEL
+    nvidia_model: str = DEFAULT_NVIDIA_MODEL
     text_threshold: float = DEFAULT_TEXT_THRESHOLD
     image_threshold: float = DEFAULT_IMAGE_THRESHOLD
     # Documents per embedding batch, and texts per forward pass of the models.
     batch_size: int = DEFAULT_BATCH_SIZE
+    max_notion_pages: int = DEFAULT_MAX_NOTION_PAGES
+    max_drive_images: int = DEFAULT_MAX_DRIVE_IMAGES
     # auto (GPU only when torch can run it, else CPU), cpu or cuda; float32, float16 or bfloat16; tokens of the text model.
     embedding_device: str = AUTO_DEVICE
     embedding_dtype: str = FLOAT32
@@ -105,6 +116,8 @@ class Settings:
     # hash=False: a dict cannot be hashed; equal Settings still compare these values.
     database_values: Mapping[str, str | None] = field(default_factory=dict, repr=False, hash=False)
     gemini_api_key: str | None = field(default=None, repr=False)
+    # The first provider of the Word Content when set; Gemini answers when it is not set or fails.
+    nvidia_api_key: str | None = field(default=None, repr=False)
     google_client_id: str | None = field(default=None, repr=False)
     google_client_secret: str | None = field(default=None, repr=False)
     spotify_client_id: str | None = field(default=None, repr=False)
@@ -148,15 +161,19 @@ def load_settings(
     return Settings(
         database_values={key: _text(values, key) for key in DB_KEYS},
         gemini_api_key=_text(values, GEMINI_API_KEY_KEY),
+        nvidia_api_key=_text(values, NVIDIA_API_KEY_KEY),
         google_client_id=_text(values, GOOGLE_CLIENT_ID_KEY),
         google_client_secret=_text(values, GOOGLE_CLIENT_SECRET_KEY),
         spotify_client_id=_text(values, SPOTIFY_CLIENT_ID_KEY),
         spotify_client_secret=_text(values, SPOTIFY_CLIENT_SECRET_KEY),
         tmdb_token=_text(values, TMDB_TOKEN_KEY),
         gemini_model=_text(values, GEMINI_MODEL_KEY) or DEFAULT_GEMINI_MODEL,
+        nvidia_model=_text(values, NVIDIA_MODEL_KEY) or DEFAULT_NVIDIA_MODEL,
         text_threshold=_threshold(values, TEXT_THRESHOLD_KEY, text_model_spec(text_model).default_threshold),
         image_threshold=_threshold(values, IMAGE_THRESHOLD_KEY, DEFAULT_IMAGE_THRESHOLD),
         batch_size=_batch_size(values),
+        max_notion_pages=_whole_number(values, MAX_NOTION_PAGES_KEY, DEFAULT_MAX_NOTION_PAGES),
+        max_drive_images=_whole_number(values, MAX_DRIVE_IMAGES_KEY, DEFAULT_MAX_DRIVE_IMAGES),
         embedding_device=_choice(values, EMBEDDING_DEVICE_KEY, DEVICE_CHOICES, AUTO_DEVICE),
         embedding_dtype=_choice(values, EMBEDDING_DTYPE_KEY, DTYPE_CHOICES, FLOAT32),
         max_seq_length=_max_seq_length(values),
@@ -197,6 +214,20 @@ def _threshold(values: Mapping[str, str], key: str, default: float) -> float:
     if not MIN_THRESHOLD <= threshold <= MAX_THRESHOLD:
         raise SettingsError(f"{key} must be a number from 0 to 1")
     return threshold
+
+
+def _whole_number(values: Mapping[str, str], key: str, default: int) -> int:
+    """A whole number of at least 1; the default when the key is empty."""
+    raw = _text(values, key)
+    if raw is None:
+        return default
+    try:
+        number = int(raw)
+    except ValueError as error:
+        raise SettingsError(f"{key} must be a whole number of at least 1") from error
+    if number < 1:
+        raise SettingsError(f"{key} must be a whole number of at least 1")
+    return number
 
 
 def _batch_size(values: Mapping[str, str]) -> int:

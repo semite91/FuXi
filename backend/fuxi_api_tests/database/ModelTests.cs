@@ -200,6 +200,8 @@ public sealed class ModelTests : IDisposable
     [InlineData("RotationPeriod")] // E6
     [InlineData("ReinforcementPeriod")] // E7
     [InlineData("NotificationPeriod")] // E8
+    [InlineData("NotificationStartTime")]
+    [InlineData("NotificationEndTime")]
     public void ConfigSeedRowHasExpectedValues(string code)
     {
         // E5, E6, E7, E8
@@ -223,7 +225,7 @@ public sealed class ModelTests : IDisposable
     public void InputTypeHasExpectedMembers()
     {
         // E10
-        Enum.GetNames<InputType>().Should().Equal("CheckboxList", "Radiobutton", "String", "Number", "Date");
+        Enum.GetNames<InputType>().Should().Equal("CheckboxList", "Radiobutton", "String", "Number", "Date", "Time");
     }
 
     [Fact]
@@ -357,6 +359,8 @@ public sealed class ModelTests : IDisposable
         new("Rotation period", "RotationPeriod", "15", InputType.Number),
         new("Reinforcement period", "ReinforcementPeriod", "10800", InputType.Number),
         new("Notification period", "NotificationPeriod", "15", InputType.Number),
+        new("Default notification start time", "NotificationStartTime", "09:00", InputType.Time),
+        new("Default notification end time", "NotificationEndTime", "22:00", InputType.Time),
     ];
 
     private sealed record SeedRow(string Name, string Code, string Value, InputType InputType);

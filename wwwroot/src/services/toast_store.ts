@@ -1,4 +1,4 @@
-// The toasts of the app: small messages at the top right that outlive the page that raised them.
+// The toasts of the app: small messages at the bottom that outlive the page that raised them.
 import { useSyncExternalStore } from 'react';
 
 export type ToastKind = 'progress' | 'success' | 'error';

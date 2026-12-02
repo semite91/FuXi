@@ -103,7 +103,7 @@ def test_real_gemini_photo_with_a_drive_image_gives_valid_content_or_none():
         metadata={"name": "umbrella.jpg", "path": "Photos / Paris", "type": "picture", "timestamp": "2026-09-14T18:42:10"},
         similarity=0.3,
     )
-    client = LlmClient(LIVE_SETTINGS, random_source=ScriptedRandom(["photo", "story"]))
+    client = LlmClient(LIVE_SETTINGS, random_source=ScriptedRandom([("photo",), ("music",)]))
 
     content = client.generate("serendipity", "finding something good by chance", [], [image])
 

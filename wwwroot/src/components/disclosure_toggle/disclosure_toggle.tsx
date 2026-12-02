@@ -14,6 +14,8 @@ interface DisclosureToggleProps {
   children: ReactNode;
   /** Lines the toggle up with the rows above it instead of insetting it. */
   isFlush?: boolean;
+  /** Opens at once as a plain bordered sheet, with no unrolling and no rolled edge. */
+  isPlain?: boolean;
 }
 
 const BUTTON_CLASSES = {
@@ -31,7 +33,7 @@ const ICON_CLASSES = {
  * The content is drawn only while open, so aria-controls names it only then; it never points to a missing element.
  * It opens like a parchment unrolling, with a rolled edge that travels down with the sheet.
  */
-const DisclosureToggle = ({ label, isOpen, onToggle, children, isFlush = false }: DisclosureToggleProps) => {
+const DisclosureToggle = ({ label, isOpen, onToggle, children, isFlush = false, isPlain = false }: DisclosureToggleProps) => {
   const contentId = useId();
 
   return (
@@ -52,9 +54,9 @@ const DisclosureToggle = ({ label, isOpen, onToggle, children, isFlush = false }
         />
       </button>
       {isOpen && (
-        <div id={contentId} className="disclosure-toggle__content">
+        <div id={contentId} className={isPlain ? 'disclosure-toggle__content--plain' : 'disclosure-toggle__content'}>
           <div className="disclosure-toggle__sheet">{children}</div>
-          <div className="disclosure-toggle__roll" aria-hidden="true" />
+          {!isPlain && <div className="disclosure-toggle__roll" aria-hidden="true" />}
         </div>
       )}
     </div>

@@ -8,4 +8,5 @@ public enum InputType
     String,
     Number,
     Date,
+    Time,
 }

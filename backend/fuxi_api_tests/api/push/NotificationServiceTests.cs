@@ -68,16 +68,34 @@ public sealed class NotificationServiceTests : IDisposable
     public async Task NoWindowSendsNothingAndDoesNotReadWords()
     {
         // D1: GetNotificationWords would top up the Rotation, so an empty Rotation proves it was not called.
+        // A Schedule that does not hold now keeps the default period out of play.
         api.Arrange(context =>
         {
             TestData.AddWord(context, APPLE);
             TestData.AddPushSubscription(context, FCM_ENDPOINT);
+            TestData.AddSchedule(context, Now.AddDays(1), Now.AddDays(2));
         });
 
         await api.SendDueWordsAsync();
 
         api.PushSender.Sent.Should().BeEmpty();
         api.Read(context => context.RotatedWords.Count()).Should().Be(0);
+    }
+
+    [Theory]
+    [InlineData(8, 59, false)]
+    [InlineData(9, 0, true)]
+    [InlineData(21, 59, true)]
+    [InlineData(22, 0, false)]
+    public async Task WithoutSchedulesTheDefaultDailyPeriodDecides(int hour, int minute, bool sent)
+    {
+        ArrangeDueWordAndSubscription();
+        var local = TimeZoneInfo.ConvertTime(Now, api.Clock.LocalTimeZone);
+        api.Clock.SetUtcNow(Now + (local.Date.AddHours(hour).AddMinutes(minute) - local.DateTime));
+
+        await api.SendDueWordsAsync();
+
+        (api.PushSender.Sent.Count > 0).Should().Be(sent);
     }
 
     [Fact]

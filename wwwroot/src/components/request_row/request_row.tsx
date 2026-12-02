@@ -17,6 +17,8 @@ interface RequestRowProps {
   /** Shown as an alert when the sign-in failed. */
   errorText?: string;
   onConnect: () => void;
+  /** A button of this source, shown in the row beside the i, such as "Choose folder". */
+  action?: ReactNode;
   /** Lines of this source under its state, such as the chosen Google Drive folder. */
   children?: ReactNode;
 }
@@ -31,6 +33,7 @@ const RequestRow = ({
   stateText,
   errorText,
   onConnect,
+  action,
   children,
 }: RequestRowProps) => (
   // A group named after the source, so its lines read as one row of the Requests toggle.
@@ -42,6 +45,7 @@ const RequestRow = ({
       </button>
       {/* The row is at the left of the screen, so the tip grows to the right and stays under the row. */}
       <InfoTooltip label={aboutLabel} text={tipText} placement="start" />
+      {action}
     </div>
     {stateText !== undefined && (
       <p className="request-row__state" role="status">

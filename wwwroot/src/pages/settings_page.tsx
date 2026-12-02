@@ -64,14 +64,10 @@ const EXPORT_STEPS: readonly UploadGuideStep[] = [
   { image: exportStepThree, imageAlt: LETTERBOXD_TEXTS.exportStepAlt, caption: LETTERBOXD_TEXTS.exportStepCaption },
 ];
 
-/** No text until the state is known; "Uploaded: <N> movies" once a file is saved. */
+/** No text until a file is saved; then "Uploaded: <N> movies". */
 const likesStateText = (likes: LetterboxdLikes | null) => {
-  if (likes === null) {
+  if (likes === null || !likes.hasUpload) {
     return undefined;
-  }
-
-  if (!likes.hasUpload) {
-    return LETTERBOXD_TEXTS.noFile;
   }
 
   const movies = likes.movieCount === 1 ? LETTERBOXD_TEXTS.movieOne : LETTERBOXD_TEXTS.movieMany;
@@ -79,14 +75,10 @@ const likesStateText = (likes: LetterboxdLikes | null) => {
   return `${LETTERBOXD_TEXTS.uploaded}${CONNECTION_TEXTS.nameSeparator}${likes.movieCount} ${movies}`;
 };
 
-/** No text until the state is known; "Connected: <name>" when the source gave a name. */
+/** No text until the source is connected; then "Connected" or "Connected: <name>". */
 const connectionStateText = (connection: { isConnected: boolean } | null, name: string | null | undefined) => {
-  if (connection === null) {
+  if (connection === null || !connection.isConnected) {
     return undefined;
-  }
-
-  if (!connection.isConnected) {
-    return CONNECTION_TEXTS.notConnected;
   }
 
   return name ? `${CONNECTION_TEXTS.connected}${CONNECTION_TEXTS.nameSeparator}${name}` : CONNECTION_TEXTS.connected;
@@ -132,6 +124,7 @@ const SettingsPage = () => {
         label={REQUESTS_TEXTS.title}
         isOpen={isRequestsOpen}
         isFlush
+        isPlain
         onToggle={() => setIsRequestsOpen((isOpen) => !isOpen)}
       >
         <RequestRow
@@ -153,25 +146,27 @@ const SettingsPage = () => {
           stateText={connectionStateText(drive.connection, drive.connection?.email)}
           errorText={drive.hasSignInFailed ? GOOGLE_DRIVE_TEXTS.failed : undefined}
           onConnect={drive.connect}
-        >
-          {drive.connection?.isConnected && (
-            <>
-              <p className="request-row__detail">
-                {folderId === null ? (
-                  GOOGLE_DRIVE_TEXTS.noFolder
-                ) : (
-                  <>
-                    <span>{GOOGLE_DRIVE_TEXTS.folderChosen}</span>
-                    <a href={folderAddress(folderId)} target={NEW_TAB} rel={NEW_TAB_REL}>
-                      {GOOGLE_DRIVE_TEXTS.openFolder}
-                    </a>
-                  </>
-                )}
-              </p>
+          action={
+            drive.connection?.isConnected && (
               <button type="button" className="request-row__action" onClick={drive.chooseFolder}>
                 {GOOGLE_DRIVE_TEXTS.chooseFolder}
               </button>
-            </>
+            )
+          }
+        >
+          {drive.connection?.isConnected && (
+            <p className="request-row__detail">
+              {folderId === null ? (
+                GOOGLE_DRIVE_TEXTS.noFolder
+              ) : (
+                <>
+                  <span>{GOOGLE_DRIVE_TEXTS.folderChosen}</span>
+                  <a href={folderAddress(folderId)} target={NEW_TAB} rel={NEW_TAB_REL}>
+                    {GOOGLE_DRIVE_TEXTS.openFolder}
+                  </a>
+                </>
+              )}
+            </p>
           )}
         </RequestRow>
         <RequestRow
@@ -192,25 +187,27 @@ const SettingsPage = () => {
           stateText={connectionStateText(spotify.connection, spotify.connection?.name)}
           errorText={spotify.hasSignInFailed ? SPOTIFY_TEXTS.failed : undefined}
           onConnect={spotify.press}
-        >
-          {spotify.connection?.isConnected && (
-            <>
-              <p className="request-row__detail">
-                {playlistId === null ? (
-                  SPOTIFY_TEXTS.noPlaylist
-                ) : (
-                  <>
-                    <span>{SPOTIFY_TEXTS.playlistChosen}</span>
-                    <a href={playlistAddress(playlistId)} target={NEW_TAB} rel={NEW_TAB_REL}>
-                      {SPOTIFY_TEXTS.openPlaylist}
-                    </a>
-                  </>
-                )}
-              </p>
+          action={
+            spotify.connection?.isConnected && (
               <button type="button" className="request-row__action" onClick={spotify.connectAgain}>
                 {SPOTIFY_TEXTS.connectAgain}
               </button>
-            </>
+            )
+          }
+        >
+          {spotify.connection?.isConnected && (
+            <p className="request-row__detail">
+              {playlistId === null ? (
+                SPOTIFY_TEXTS.noPlaylist
+              ) : (
+                <>
+                  <span>{SPOTIFY_TEXTS.playlistChosen}</span>
+                  <a href={playlistAddress(playlistId)} target={NEW_TAB} rel={NEW_TAB_REL}>
+                    {SPOTIFY_TEXTS.openPlaylist}
+                  </a>
+                </>
+              )}
+            </p>
           )}
         </RequestRow>
       </DisclosureToggle>

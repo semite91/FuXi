@@ -38,7 +38,8 @@ const EmbeddingsUpdate = ({
     <button type="button" className="embeddings-update__link" onClick={onAsk}>
       {linkLabel}
     </button>
-    <InfoTooltip label={aboutLabel} text={tipText} />
+    {/* The row sits at the left, so the tip starts at the icon and grows to the right instead of off the screen. */}
+    <InfoTooltip label={aboutLabel} text={tipText} placement="start" />
 
     {isConfirmOpen && (
       <Dialog

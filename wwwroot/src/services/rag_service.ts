@@ -10,9 +10,16 @@ export interface WordMeaning {
   translation: string;
 }
 
+/** The seconds one step of making a Word Content took in the engine; the last step, total, is the whole Word. */
+export interface StepTiming {
+  step: string;
+  seconds: number;
+}
+
 /** content is the Word Content JSON as a string, for the name and translation as they were sent. A Word without content is left out. */
 export interface WordContent extends WordMeaning {
   content: string;
+  timings?: StepTiming[];
 }
 
 /** The app does not act on the status yet. */
