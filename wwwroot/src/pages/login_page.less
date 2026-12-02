@@ -1,0 +1,92 @@
+@import (reference) '../css/tokens.less';
+
+.login-page {
+  // The welcome text and the button sit in the middle of the space under the logo, both ways.
+  flex: 1;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: @space-medium;
+  text-align: center;
+}
+
+// The logo sits at the top of the page, on the page background, as the header's logo does; the welcome text is just under it.
+.login-header {
+  flex: none;
+  padding: 0 @space-medium;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: @space-small;
+  text-align: center;
+}
+
+.login-header__logo {
+  height: @size-control;
+  width: auto;
+}
+
+.login-header__title {
+  .page-title();
+  // The text starts where the mountains start: the landscape is fixed 68px below the top (css/main.less), and its first
+  // peaks come about 60px lower.
+  position: fixed;
+  top: 122px;
+  right: 0;
+  left: 0;
+  margin: 0;
+}
+
+.login-header__tagline {
+  // Fixed under the welcome word, with room between them.
+  position: fixed;
+  top: 188px;
+  right: 0;
+  left: 0;
+  margin: 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.login-page__button {
+  .control-reset();
+  min-height: @size-control;
+  padding: 0 @space-large;
+  border-radius: @border-radius-medium;
+  font-family: @font-family-display;
+  font-size: var(--font-size-large);
+  font-weight: @font-weight-strong;
+  background: var(--color-hover);
+  box-shadow: 0 0 0 1px var(--color-border);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: @focus-outline;
+    outline-offset: @focus-outline-offset;
+  }
+}
+
+.login-page__message {
+  margin: 0;
+  color: var(--color-no);
+}
+
+.login-footer {
+  flex: none;
+  padding: @space-small 0;
+  text-align: center;
+  font-size: var(--font-size-small);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: @space-xxsmall;
+}
+
+// A quiet line below the copyright: small and barely visible.
+.login-footer__whisper {
+  font-size: 10px;
+  font-style: italic;
+  opacity: 0.38;
+}

@@ -20,10 +20,7 @@ public sealed class NotionConnectTests
         // A1
         using var api = new NowApi(NotionTestData.ConfiguredSettings());
 
-        using var response = await api.Client.GetApiAsync(ApiRoutes.NOTION_CONNECT);
-
-        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
-        var location = response.Headers.Location!;
+        var location = await api.Client.ConnectAddressAsync(ApiRoutes.NOTION_CONNECT);
         location.GetLeftPart(UriPartial.Path).Should().Be(AUTHORIZE_ADDRESS);
         var query = QueryHelpers.ParseQuery(location.Query);
         query["client_id"].ToString().Should().Be(NotionTestData.CLIENT_ID);
@@ -106,10 +103,10 @@ public sealed class NotionConnectTests
         // A4
         using var api = new NowApi(NotionTestData.SettingsWithout(key));
 
-        using var connect = await api.Client.GetApiAsync(ApiRoutes.NOTION_CONNECT);
+        var connect = await api.Client.ConnectAddressAsync(ApiRoutes.NOTION_CONNECT);
         using var callback = await api.Client.GetApiAsync(ApiRoutes.NOTION_CALLBACK, ("code", NotionTestData.CODE), ("state", "any"));
 
-        connect.Headers.Location.Should().Be(new Uri(NotionTestData.FAILED_ADDRESS));
+        connect.Should().Be(new Uri(NotionTestData.FAILED_ADDRESS));
         callback.Headers.Location.Should().Be(new Uri(NotionTestData.FAILED_ADDRESS));
         api.Host.Notion.Requests.Should().BeEmpty();
     }
@@ -125,12 +122,11 @@ public sealed class NotionConnectTests
         await api.Client.GetApiAsync(route).ShouldBeProblemAsync(HttpStatusCode.InternalServerError);
     }
 
-    /// <summary>Calls /api/NotionConnect and returns the state value of its redirect.</summary>
+    /// <summary>Calls /api/NotionConnect and returns the state value of its address.</summary>
     public static async Task<string> ConnectStateAsync(HttpClient client)
     {
-        using var response = await client.GetApiAsync(ApiRoutes.NOTION_CONNECT);
-        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        var address = await client.ConnectAddressAsync(ApiRoutes.NOTION_CONNECT);
 
-        return QueryHelpers.ParseQuery(response.Headers.Location!.Query)["state"].ToString();
+        return QueryHelpers.ParseQuery(address.Query)["state"].ToString();
     }
 }

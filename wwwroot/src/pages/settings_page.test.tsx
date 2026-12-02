@@ -7,7 +7,17 @@ import { API_URL, deferred, mockApi, type ApiMock, networkFailure, problem } fro
 import { LOCATION_TEST_ID, renderApp } from '../test/render_app';
 
 // jsdom cannot leave the page; the Notion button's move is recorded instead.
-vi.mock('../services/page_location', () => ({ moveTo: vi.fn(), openInNewTab: vi.fn(), closeThisTab: vi.fn() }));
+// The sign-in is the API's address opened in a new tab: the mocked openSignIn asks for the address and records the tab.
+vi.mock('../services/page_location', () => {
+  const openInNewTab = vi.fn();
+
+  return {
+    moveTo: vi.fn(),
+    openInNewTab,
+    closeThisTab: vi.fn(),
+    openSignIn: vi.fn(async (getAddress: () => Promise<{ address: string }>) => openInNewTab((await getAddress()).address)),
+  };
+});
 
 const NOT_CONNECTED_ANSWER = { body: { isConnected: false, workspaceName: null } };
 const DRIVE_NOT_CONNECTED_ANSWER = { body: { isConnected: false, email: null, folderId: null } };
@@ -18,6 +28,9 @@ const openSettings = (route = {}, path = '/settings') => {
   const api = mockApi({
     'POST /Update_Collections': { status: 204 },
     'POST /api/ClearWordContent': { status: 204 },
+    'GET /api/NotionConnect': { body: { address: `${API_URL}/api/NotionConnect` } },
+    'GET /api/GoogleDriveConnect': { body: { address: `${API_URL}/api/GoogleDriveConnect` } },
+    'GET /api/SpotifyConnect': { body: { address: `${API_URL}/api/SpotifyConnect` } },
     'GET /api/GetNotionConnection': NOT_CONNECTED_ANSWER,
     'GET /api/GetGoogleDriveConnection': DRIVE_NOT_CONNECTED_ANSWER,
     'GET /api/GetLetterboxdLikes': LETTERBOXD_NO_UPLOAD_ANSWER,
@@ -687,7 +700,7 @@ test.each([
 
   clickConnect();
 
-  expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(NOTION_CONNECT_URL);
+  await waitFor(() => expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(NOTION_CONNECT_URL));
 });
 
 test.each([
@@ -700,7 +713,7 @@ test.each([
   expect(within(rowOf('Notion')).queryByRole('status')).not.toBeInTheDocument();
   clickConnect();
 
-  expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(NOTION_CONNECT_URL);
+  await waitFor(() => expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(NOTION_CONNECT_URL));
 });
 
 test('6b E4-E6 while GetNotionConnection is pending the row shows no state, so a connected Notion never reads "Not connected"', async () => {
@@ -947,7 +960,7 @@ test.each([
 
   fireEvent.click(button(CONNECT_DRIVE));
 
-  expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(DRIVE_CONNECT_URL);
+  await waitFor(() => expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(DRIVE_CONNECT_URL));
 });
 
 test('6c E8 connected without a folder, the row says "No folder chosen" and has a "Choose folder" button', async () => {
@@ -1481,7 +1494,7 @@ test.each([
 
   fireEvent.click(button(CONNECT_SPOTIFY));
 
-  expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(SPOTIFY_CONNECT_URL);
+  await waitFor(() => expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(SPOTIFY_CONNECT_URL));
 });
 
 const openPlaylistDialog = async (route = {}, answer = spotifyAnswer(true, SPOTIFY_NAME)) => {
@@ -1507,7 +1520,7 @@ test('6e H8 connected, "Connect again" opens the API sign-in start in a new tab'
 
   fireEvent.click(within(spotifyRow()).getByRole('button', { name: 'Connect again' }));
 
-  expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(SPOTIFY_CONNECT_URL);
+  await waitFor(() => expect(openInNewTab).toHaveBeenCalledExactlyOnceWith(SPOTIFY_CONNECT_URL));
 });
 
 test('6e H9 connected without a playlist, the row says "No playlist chosen"', async () => {

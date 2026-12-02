@@ -51,7 +51,7 @@ public sealed class ConfigService(FuXiDbContext database, INotificationTimer not
         }
 
         // The period is always minutes, so it is checked as a number.
-        if (!ConfigValue.TryParseNumber(newValue, out var minutes))
+        if (!ConfigValue.TryParseNumber(newValue, out _))
         {
             throw ApiException.BadRequest(VALUE_INVALID);
         }
@@ -59,8 +59,10 @@ public sealed class ConfigService(FuXiDbContext database, INotificationTimer not
         config.Value = newValue;
         await database.SaveChangesAsync(cancellationToken);
 
-        // The value is stored, so a client that disconnects now must not cancel the restart.
-        await notificationTimer.RestartAsync(TimeSpan.FromMinutes(minutes), CancellationToken.None);
+        // The value is stored, so a client that disconnects now must not cancel the restart. The one trigger repeats at
+        // the smallest period of all Users.
+        var smallestMinutes = await NotificationPeriod.ReadSmallestMinutesAsync(database, CancellationToken.None);
+        await notificationTimer.RestartAsync(TimeSpan.FromMinutes(smallestMinutes), CancellationToken.None);
     }
 
     private async Task<Config> FindConfigAsync(Guid id, CancellationToken cancellationToken) =>

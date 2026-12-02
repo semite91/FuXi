@@ -9,11 +9,23 @@ This file is initializer instructor of my project.
 
 # CONTENT
   This project is customized flashcard app. It is designed to enhance english vocabulary. 
-  It is a single user app. There is one Learner and no authentication.
+  Since Phase 11 many people can use it, each with their own data. A person logs in with Google (see USER MANAGEMENT).
   PostgreSQL will be used for relational database.
   Secrets will be stored in a git-ignored .env file. A .env.example file without values will be committed.
   At second version of this project, secrets will be moved to OpenBao. First version uses only .env file.
   Project's summary described below:
+
+  -- USER MANAGEMENT (Phase 11) --
+  - Users: Id, Name, Email (unique), CreatedDate. The first Google login of an email creates the User and its 6 default Config rows.
+  - Every row of RotatedWords, Schedule, Settings, Config and PushSubscription has a UserId. The database context filters them by the current User and stamps the UserId on add, so no endpoint can read or change another User's row (another User's id answers 404). Deleting a User deletes its rows.
+  - Words keeps only Id, Name and Translation ((Name, Translation) is unique and shared). UserWords holds one User's state of a Word: UserId, WordId, Content, IsKnown, IsReinforcement, ShownCount, KnownCount ((UserId, WordId) is unique). RotatedWords and WordHistory point to a UserWord (UserWordId). The id the API gives for a word is the UserWord's Id.
+  - The migration AddUsers deletes nothing: it adds one owner User (OwnerUser) and gives it every old row; each old Word becomes a UserWord with the same Id.
+  - Login: GET /api/GoogleLoginStart redirects to Google (scopes openid email profile). GET /api/GoogleLoginCallback swaps the code at Google's token endpoint, reads the ID token (verified email required), finds or creates the User and redirects the pop-up to <FUXI_APP_URL>/login/complete#token=<JWT>. The JWT (HS256, signed with FUXI_JWT_SECRET, which is optional: when empty the API makes a random one once and adds it to the env file (in memory only if there is no env file, so a restart then ends every session); a set one needs at least 32 characters; 30 days, subject = User id, claim picture) is the session: the app keeps it in localStorage and sends it as Authorization: Bearer. There is no refresh; after it expires or after Log out, the person logs in again.
+  - Every /api endpoint needs a valid token (401 ProblemDetails otherwise) except GoogleLoginStart, GoogleLoginCallback, GetVapidPublicKey and the Notion, Google Drive and Spotify callbacks. Those callbacks are browser redirects, so the User is kept with the one-time state. NotionConnect, GoogleDriveConnect and SpotifyConnect answer { address } as JSON (the browser cannot send the token on a navigation); the app opens the address.
+  - GET /api/GetCurrentUser returns name, email and picture.
+  - Notifications: one Quartz trigger repeats at the smallest Notification Period of all Users; each run handles every User that has a Push Subscription alone, with that User's Rotation, Config and Schedule. A User with a longer period is checked more often than asked for.
+  - The RAG engine still builds one index. It reads the Settings of the first User (the owner) and fills the content of every User's rotated UserWords.
+  - Frontend: /login (logo, Google button, pop-up) and /login/complete are public; every other route needs the session. A logged-in visit to / or /login opens /active. The menu starts with the Google picture and the name, one under the other, and ends with Log out.
 
   -- REPOSITORY --
   - Project is a monorepo. Top level folders:

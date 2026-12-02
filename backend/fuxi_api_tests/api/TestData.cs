@@ -13,6 +13,7 @@ public static class TestData
     public const string REINFORCEMENT_PERIOD_CODE = ConfigCodes.REINFORCEMENT_PERIOD;
     public const string NOTIFICATION_PERIOD_CODE = ConfigCodes.NOTIFICATION_PERIOD;
     public const int SEEDED_CONFIG_COUNT = 6;
+    public const int SEEDED_NOTIFICATION_PERIOD = 15;
     public const int SEEDED_ROTATION_COUNT = 20;
     public const int SEEDED_ROTATION_PERIOD = 15;
     public const int SEEDED_REINFORCEMENT_PERIOD = 10800;
@@ -44,6 +45,8 @@ public static class TestData
 
     public static readonly DateTimeOffset Now = ParseDate(NOW_TEXT);
 
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<UserWord, string> NAMES = [];
+
     private static readonly DateTimeOffset ScheduleDay = ParseDate(SCHEDULE_DAY_TEXT);
 
     /// <summary>A UTC time on the day the Notification Window tests use.</summary>
@@ -54,7 +57,8 @@ public static class TestData
     /// <summary>The ISO 8601 text of a date-time, as a query value carries it.</summary>
     public static string Iso(DateTimeOffset date) => date.ToString(ROUND_TRIP_FORMAT, CultureInfo.InvariantCulture);
 
-    public static Word AddWord(
+    /// <summary>Adds the shared Word (or finds it) and the current User's UserWord of it. The UserWord's Id is the id the API shows.</summary>
+    public static UserWord AddWord(
         FuXiDbContext context,
         string name = WORD_NAME,
         bool isKnown = false,
@@ -63,38 +67,63 @@ public static class TestData
         int knownCount = 0,
         string? content = null)
     {
-        var word = new Word
+        var word = FindOrAddSharedWord(context, name);
+        var userWord = new UserWord
         {
-            Name = name,
-            Translation = TRANSLATION,
+            WordId = word.Id,
             IsKnown = isKnown,
             IsReinforcement = isReinforcement,
             ShownCount = shownCount,
             KnownCount = knownCount,
             Content = content,
         };
-        context.Words.Add(word);
+        context.UserWords.Add(userWord);
         context.SaveChanges();
+        NAMES.Add(userWord, name);
+
+        return userWord;
+    }
+
+    // A word two Users both study is one Words row.
+    private static Word FindOrAddSharedWord(FuXiDbContext context, string name)
+    {
+        var word = context.Words.SingleOrDefault(stored => stored.Name == name && stored.Translation == TRANSLATION);
+        if (word is null)
+        {
+            word = new Word { Name = name, Translation = TRANSLATION };
+            context.Words.Add(word);
+            context.SaveChanges();
+        }
 
         return word;
     }
 
+    /// <summary>The name of the shared Word of a UserWord this class added.</summary>
+    public static string NameOf(this UserWord userWord) => NAMES.TryGetValue(userWord, out var name) ? name : throw new InvalidOperationException("The UserWord was not added by TestData.");
+
     /// <summary>Adds Words named prefix001, prefix002 and so on. Each can be drawn into the Rotation.</summary>
-    public static IReadOnlyList<Word> AddWords(FuXiDbContext context, int count, string namePrefix = DEFAULT_NAME_PREFIX)
+    public static IReadOnlyList<UserWord> AddWords(FuXiDbContext context, int count, string namePrefix = DEFAULT_NAME_PREFIX)
     {
         var words = Enumerable.Range(1, count)
             .Select(number => new Word { Name = NumberedName(namePrefix, number), Translation = TRANSLATION })
             .ToList();
         context.Words.AddRange(words);
         context.SaveChanges();
+        var userWords = words.Select(word => new UserWord { WordId = word.Id }).ToList();
+        context.UserWords.AddRange(userWords);
+        context.SaveChanges();
+        for (var index = 0; index < words.Count; index++)
+        {
+            NAMES.Add(userWords[index], words[index].Name);
+        }
 
-        return words;
+        return userWords;
     }
 
     public static RotatedWord AddRotatedWord(
-        FuXiDbContext context, Word word, int counter = FIRST_COUNTER, DateTimeOffset? lastShownDate = null)
+        FuXiDbContext context, UserWord word, int counter = FIRST_COUNTER, DateTimeOffset? lastShownDate = null)
     {
-        var rotatedWord = new RotatedWord { WordId = word.Id, Counter = counter, LastShownDate = lastShownDate };
+        var rotatedWord = new RotatedWord { UserWordId = word.Id, Counter = counter, LastShownDate = lastShownDate };
         context.RotatedWords.Add(rotatedWord);
         context.SaveChanges();
 
@@ -102,18 +131,18 @@ public static class TestData
     }
 
     /// <summary>Adds Words that are all in the Rotation and were never shown.</summary>
-    public static IReadOnlyList<Word> AddRotatedWords(FuXiDbContext context, int count, string namePrefix = DEFAULT_NAME_PREFIX)
+    public static IReadOnlyList<UserWord> AddRotatedWords(FuXiDbContext context, int count, string namePrefix = DEFAULT_NAME_PREFIX)
     {
         var words = AddWords(context, count, namePrefix);
-        context.RotatedWords.AddRange(words.Select(word => new RotatedWord { WordId = word.Id, Counter = FIRST_COUNTER }));
+        context.RotatedWords.AddRange(words.Select(word => new RotatedWord { UserWordId = word.Id, Counter = FIRST_COUNTER }));
         context.SaveChanges();
 
         return words;
     }
 
-    public static WordHistory AddHistory(FuXiDbContext context, Word word, bool isKnown, DateTimeOffset date)
+    public static WordHistory AddHistory(FuXiDbContext context, UserWord word, bool isKnown, DateTimeOffset date)
     {
-        var history = new WordHistory { WordId = word.Id, IsKnown = isKnown, Date = date };
+        var history = new WordHistory { UserWordId = word.Id, IsKnown = isKnown, Date = date };
         context.WordHistories.Add(history);
         context.SaveChanges();
 

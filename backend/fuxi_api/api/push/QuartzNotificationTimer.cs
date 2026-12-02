@@ -161,15 +161,8 @@ public sealed partial class QuartzNotificationTimer(IServiceScopeFactory scopeFa
     private async Task<int> ReadNotificationPeriodAsync(CancellationToken cancellationToken)
     {
         await using var scope = scopeFactory.CreateAsyncScope();
-        var database = scope.ServiceProvider.GetRequiredService<FuXiDbContext>();
-        var value = await database.Configs.AsNoTracking()
-            .Where(config => config.Code == ConfigCodes.NOTIFICATION_PERIOD)
-            .Select(config => config.Value)
-            .SingleOrDefaultAsync(cancellationToken);
 
-        return value is not null && ConfigValue.TryParseNumber(value, out var minutes)
-            ? minutes
-            : throw new InvalidOperationException($"Config value {ConfigCodes.NOTIFICATION_PERIOD} is missing or is not a whole number.");
+        return await NotificationPeriod.ReadSmallestMinutesAsync(scope.ServiceProvider.GetRequiredService<FuXiDbContext>(), cancellationToken);
     }
 
     [LoggerMessage(Level = LogLevel.Error, Message = "The Notification Period could not be read at startup, so no push notification is scheduled until it is updated.")]

@@ -52,6 +52,7 @@ public sealed class SettingsTableTests : IDisposable
         ColumnsOf(context, ExpectedSchema.SETTINGS_TABLE).Should().BeEquivalentTo(
         [
             new TableColumn { Name = ID_COLUMN, Type = UUID_TYPE, IsNullable = NOT_NULLABLE },
+            new TableColumn { Name = nameof(Setting.UserId), Type = UUID_TYPE, IsNullable = NOT_NULLABLE },
             new TableColumn { Name = nameof(Setting.Code), Type = TEXT_TYPE, IsNullable = NOT_NULLABLE },
             new TableColumn { Name = nameof(Setting.Value), Type = TEXT_TYPE, IsNullable = NOT_NULLABLE },
         ]);
@@ -108,7 +109,7 @@ public sealed class SettingsTableTests : IDisposable
         using var context = MigrateToInitial();
         var columnsBefore = ExpectedSchema.INITIAL_TABLE_NAMES.ToDictionary(table => table, table => ColumnsOf(context, table));
 
-        context.Database.Migrate();
+        MigrateToAddSettings(context);
 
         foreach (var table in ExpectedSchema.INITIAL_TABLE_NAMES)
         {
@@ -125,7 +126,7 @@ public sealed class SettingsTableTests : IDisposable
         AddRowToEveryExistingTable(context);
         var rowsBefore = ExpectedSchema.INITIAL_TABLE_NAMES.ToDictionary(table => table, table => RowsOf(context, table));
 
-        context.Database.Migrate();
+        MigrateToAddSettings(context);
 
         foreach (var table in ExpectedSchema.INITIAL_TABLE_NAMES)
         {
@@ -147,21 +148,27 @@ public sealed class SettingsTableTests : IDisposable
         return context;
     }
 
+    // The Settings migration is checked on its own: the migrations after it change these tables on purpose.
+    private static void MigrateToAddSettings(FuXiDbContext context)
+    {
+        var target = context.GetService<IMigrationsAssembly>().Migrations.Keys
+            .Single(id => id.EndsWith(ExpectedSchema.ADD_SETTINGS_MIGRATION_SUFFIX, StringComparison.Ordinal));
+        context.GetService<IMigrator>().Migrate(target);
+    }
+
+    // Raw SQL, because the database has the old table layout and the model has the new one.
     private static void AddRowToEveryExistingTable(FuXiDbContext context)
     {
-        var word = new Word { Name = WORD_NAME, Translation = WORD_TRANSLATION };
-        context.Words.Add(word);
-        context.SaveChanges();
-
         var date = ParseDate(UTC_DATE);
-        context.RotatedWords.Add(new RotatedWord { WordId = word.Id, LastShownDate = date });
-        context.WordHistories.Add(new WordHistory { WordId = word.Id, IsKnown = true, Date = date });
-        context.Schedules.Add(new Schedule { StartDate = date, EndDate = ParseDate(LATER_UTC_DATE) });
-        context.PushSubscriptions.Add(
-            new PushSubscription { Endpoint = PUSH_ENDPOINT, P256dh = PUSH_P256DH, Auth = PUSH_AUTH, CreatedDate = date });
-        context.SaveChanges();
-
-        context.Configs.ExecuteUpdate(setters => setters.SetProperty(config => config.Value, CHANGED_CONFIG_VALUE));
+        var laterDate = ParseDate(LATER_UTC_DATE);
+        var wordId = Guid.NewGuid();
+        context.Database.ExecuteSql($"INSERT INTO \"Words\" (\"Id\", \"Name\", \"Translation\") VALUES ({wordId}, {WORD_NAME}, {WORD_TRANSLATION})");
+        context.Database.ExecuteSql($"INSERT INTO \"RotatedWords\" (\"WordId\", \"LastShownDate\") VALUES ({wordId}, {date})");
+        context.Database.ExecuteSql($"INSERT INTO \"WordHistory\" (\"WordId\", \"IsKnown\", \"Date\") VALUES ({wordId}, true, {date})");
+        context.Database.ExecuteSql($"INSERT INTO \"Schedule\" (\"StartDate\", \"EndDate\") VALUES ({date}, {laterDate})");
+        context.Database.ExecuteSql(
+            $"INSERT INTO \"PushSubscription\" (\"Endpoint\", \"P256dh\", \"Auth\", \"CreatedDate\") VALUES ({PUSH_ENDPOINT}, {PUSH_P256DH}, {PUSH_AUTH}, {date})");
+        context.Database.ExecuteSql($"UPDATE \"Config\" SET \"Value\" = {CHANGED_CONFIG_VALUE}");
     }
 
     private static DateTimeOffset ParseDate(string value) => DateTimeOffset.Parse(value, CultureInfo.InvariantCulture);

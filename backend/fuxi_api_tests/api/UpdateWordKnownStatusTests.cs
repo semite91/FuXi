@@ -91,7 +91,7 @@ public sealed class UpdateWordKnownStatusTests : IDisposable
         await AnswerAsync(word.Id, isKnown).ShouldHaveStatusAsync(HttpStatusCode.NoContent);
 
         var history = databaseApi.Read(context => context.WordHistories.AsNoTracking().ToList()).Should().ContainSingle().Subject;
-        history.WordId.Should().Be(word.Id);
+        history.UserWordId.Should().Be(word.Id);
         history.IsKnown.Should().Be(isKnown);
         history.Date.Should().Be(TestData.Now);
     }
@@ -155,7 +155,7 @@ public sealed class UpdateWordKnownStatusTests : IDisposable
         nowApi.Dispose();
     }
 
-    private Word ArrangeRotatedWord(bool isKnown = false) =>
+    private UserWord ArrangeRotatedWord(bool isKnown = false) =>
         databaseApi.Arrange(context =>
         {
             var word = TestData.AddWord(context, isKnown: isKnown, shownCount: SHOWN_COUNT, knownCount: KNOWN_COUNT);
@@ -167,9 +167,9 @@ public sealed class UpdateWordKnownStatusTests : IDisposable
     private Task<HttpResponseMessage> AnswerAsync(Guid wordId, bool isKnown) =>
         databaseApi.Client.PostApiAsync(ApiRoutes.UPDATE_WORD_KNOWN_STATUS, new { wordId, isKnown });
 
-    private Word ReadWord(Word word) =>
-        databaseApi.Read(context => context.Words.AsNoTracking().Single(stored => stored.Id == word.Id));
+    private UserWord ReadWord(UserWord word) =>
+        databaseApi.Read(context => context.UserWords.AsNoTracking().Single(stored => stored.Id == word.Id));
 
-    private RotatedWord? ReadRotatedWord(Word word) =>
-        databaseApi.Read(context => context.RotatedWords.AsNoTracking().SingleOrDefault(entry => entry.WordId == word.Id));
+    private RotatedWord? ReadRotatedWord(UserWord word) =>
+        databaseApi.Read(context => context.RotatedWords.AsNoTracking().SingleOrDefault(entry => entry.UserWordId == word.Id));
 }

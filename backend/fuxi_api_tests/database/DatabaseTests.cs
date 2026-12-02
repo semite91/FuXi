@@ -21,7 +21,7 @@ public sealed class DatabaseTests : IDisposable
     private const string CHANGED_VALUE = "35";
     private const string TEST_CODE_PREFIX = "Test";
     private const string TEST_VALUE = "1";
-    private const int SEED_ROW_COUNT = 4;
+    private const int SEED_ROW_COUNT = 6;
     private const int DEFAULT_COUNTER = 1;
     private const int DEFAULT_COUNT = 0;
     private const int OVERLAPPING_WINDOW_COUNT = 2;
@@ -33,7 +33,9 @@ public sealed class DatabaseTests : IDisposable
     private const string SAME_INSTANT_WITH_OFFSET = "2026-11-10T11:18:00+03:00";
 
     private const string INSERT_WORD_SQL = "INSERT INTO \"Words\" (\"Name\", \"Translation\") VALUES ({0}, {1})";
-    private const string INSERT_ROTATED_WORD_SQL = "INSERT INTO \"RotatedWords\" (\"WordId\") VALUES ({0})";
+    private const string INSERT_USER_WORD_SQL = "INSERT INTO \"UserWords\" (\"UserId\", \"WordId\") VALUES ({0}, {1})";
+    private const string INSERT_ROTATED_WORD_SQL = "INSERT INTO \"RotatedWords\" (\"UserId\", \"UserWordId\") VALUES ({0}, {1})";
+    private const string OTHER_TRANSLATION = "apple tree";
     private const string MIGRATION_HISTORY_SQL = "SELECT \"MigrationId\" AS \"Value\" FROM \"__EFMigrationsHistory\"";
     private const string STORED_DATE_SQL = "SELECT \"Date\" AS \"Value\" FROM \"WordHistory\"";
 
@@ -131,23 +133,48 @@ public sealed class DatabaseTests : IDisposable
 
         word.Id.Should().NotBe(Guid.Empty);
         word.Translation.Should().Be(WORD_TRANSLATION);
-        word.IsKnown.Should().BeFalse();
-        word.IsReinforcement.Should().BeFalse();
-        word.ShownCount.Should().Be(DEFAULT_COUNT);
-        word.KnownCount.Should().Be(DEFAULT_COUNT);
-        word.Content.Should().BeNull();
     }
 
     [Fact]
-    public void WordsWithSameNameAreAccepted()
+    public void InsertedUserWordGetsDatabaseDefaults()
     {
-        // C13
+        // E2
+        using var context = database.RecreateMigrated();
+        var word = AddSharedWord(context);
+
+        context.Database.ExecuteSqlRaw(INSERT_USER_WORD_SQL, OwnerUser.ID, word.Id);
+
+        var userWord = context.UserWords.AsNoTracking().Single();
+        userWord.Id.Should().NotBe(Guid.Empty);
+        userWord.IsKnown.Should().BeFalse();
+        userWord.IsReinforcement.Should().BeFalse();
+        userWord.ShownCount.Should().Be(DEFAULT_COUNT);
+        userWord.KnownCount.Should().Be(DEFAULT_COUNT);
+        userWord.Content.Should().BeNull();
+    }
+
+    [Fact]
+    public void WordsWithSameNameAndOtherTranslationAreAccepted()
+    {
+        // C13, E1
+        using var context = database.RecreateMigrated();
+        InsertWordWithSql(context);
+
+        context.Database.ExecuteSqlRaw(INSERT_WORD_SQL, WORD_NAME, OTHER_TRANSLATION);
+
+        context.Words.Count(stored => stored.Name == WORD_NAME).Should().Be(DUPLICATE_WORD_COUNT);
+    }
+
+    [Fact]
+    public void WordWithSameNameAndTranslationIsAccepted()
+    {
+        // E1: not unique, so a database that already holds a word twice still migrates and nothing is deleted.
         using var context = database.RecreateMigrated();
         InsertWordWithSql(context);
 
         InsertWordWithSql(context);
 
-        context.Words.Count(stored => stored.Name == WORD_NAME).Should().Be(DUPLICATE_WORD_COUNT);
+        context.Words.Count().Should().Be(DUPLICATE_WORD_COUNT);
     }
 
     [Fact]
@@ -157,7 +184,7 @@ public sealed class DatabaseTests : IDisposable
         using var context = database.RecreateMigrated();
         var word = AddWord(context);
 
-        context.Database.ExecuteSqlRaw(INSERT_ROTATED_WORD_SQL, word.Id);
+        context.Database.ExecuteSqlRaw(INSERT_ROTATED_WORD_SQL, OwnerUser.ID, word.Id);
 
         context.RotatedWords.AsNoTracking().Single().Counter.Should().Be(DEFAULT_COUNTER);
     }
@@ -167,7 +194,7 @@ public sealed class DatabaseTests : IDisposable
     {
         // D6
         using var context = database.RecreateMigrated();
-        context.RotatedWords.Add(new RotatedWord { WordId = Guid.NewGuid() });
+        context.RotatedWords.Add(new RotatedWord { UserWordId = Guid.NewGuid() });
 
         SaveShouldBeRejected(context, FOREIGN_KEY_VIOLATION);
     }
@@ -178,9 +205,9 @@ public sealed class DatabaseTests : IDisposable
         // D7
         using var context = database.RecreateMigrated();
         var word = AddWord(context);
-        context.RotatedWords.Add(new RotatedWord { WordId = word.Id });
+        context.RotatedWords.Add(new RotatedWord { UserWordId = word.Id });
         context.SaveChanges();
-        context.RotatedWords.Add(new RotatedWord { WordId = word.Id });
+        context.RotatedWords.Add(new RotatedWord { UserWordId = word.Id });
 
         SaveShouldBeRejected(context, UNIQUE_VIOLATION);
     }
@@ -191,7 +218,7 @@ public sealed class DatabaseTests : IDisposable
         // D8
         using var context = database.RecreateMigrated();
         var word = AddWord(context);
-        context.RotatedWords.Add(new RotatedWord { WordId = word.Id });
+        context.RotatedWords.Add(new RotatedWord { UserWordId = word.Id });
         context.SaveChanges();
 
         DeleteWordInDatabase(context, word);
@@ -278,7 +305,7 @@ public sealed class DatabaseTests : IDisposable
     {
         // F4
         using var context = database.RecreateMigrated();
-        context.WordHistories.Add(new WordHistory { WordId = Guid.NewGuid(), Date = UtcDate });
+        context.WordHistories.Add(new WordHistory { UserWordId = Guid.NewGuid(), Date = UtcDate });
 
         SaveShouldBeRejected(context, FOREIGN_KEY_VIOLATION);
     }
@@ -290,8 +317,8 @@ public sealed class DatabaseTests : IDisposable
         using var context = database.RecreateMigrated();
         var word = AddWord(context);
         context.WordHistories.AddRange(
-            new WordHistory { WordId = word.Id, IsKnown = true, Date = UtcDate },
-            new WordHistory { WordId = word.Id, IsKnown = false, Date = LaterUtcDate });
+            new WordHistory { UserWordId = word.Id, IsKnown = true, Date = UtcDate },
+            new WordHistory { UserWordId = word.Id, IsKnown = false, Date = LaterUtcDate });
         context.SaveChanges();
 
         DeleteWordInDatabase(context, word);
@@ -379,7 +406,7 @@ public sealed class DatabaseTests : IDisposable
     private static int InsertWordWithSql(FuXiDbContext context) =>
         context.Database.ExecuteSqlRaw(INSERT_WORD_SQL, WORD_NAME, WORD_TRANSLATION);
 
-    private static Word AddWord(FuXiDbContext context)
+    private static Word AddSharedWord(FuXiDbContext context)
     {
         var word = new Word { Name = WORD_NAME, Translation = WORD_TRANSLATION };
         context.Words.Add(word);
@@ -388,11 +415,21 @@ public sealed class DatabaseTests : IDisposable
         return word;
     }
 
+    // The owner's UserWord of a new shared Word.
+    private static UserWord AddWord(FuXiDbContext context)
+    {
+        var userWord = new UserWord { WordId = AddSharedWord(context).Id };
+        context.UserWords.Add(userWord);
+        context.SaveChanges();
+
+        return userWord;
+    }
+
     // Deletes in the database so the cascade comes from PostgreSQL, not from EF Core tracking.
-    private static void DeleteWordInDatabase(FuXiDbContext context, Word word)
+    private static void DeleteWordInDatabase(FuXiDbContext context, UserWord userWord)
     {
         context.ChangeTracker.Clear();
-        context.Words.Where(stored => stored.Id == word.Id).ExecuteDelete();
+        context.Words.Where(stored => stored.Id == userWord.WordId).ExecuteDelete();
     }
 
     private static string CodeOf(InputType inputType) => $"{TEST_CODE_PREFIX}{inputType}";
@@ -418,7 +455,7 @@ public sealed class DatabaseTests : IDisposable
     {
         using var context = database.RecreateMigrated();
         var word = AddWord(context);
-        context.WordHistories.Add(new WordHistory { WordId = word.Id, IsKnown = true, Date = date });
+        context.WordHistories.Add(new WordHistory { UserWordId = word.Id, IsKnown = true, Date = date });
         context.SaveChanges();
     }
 

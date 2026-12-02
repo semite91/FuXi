@@ -260,7 +260,7 @@ public sealed class GetNotificationWordsTests : IDisposable
 
         var words = await api.GetNotificationWordsAsync(TestData.Now);
 
-        words.Should().Equal(new NotificationWord(word.Id, word.Name));
+        words.Should().Equal(new NotificationWord(word.Id, word.NameOf()));
         typeof(NotificationWord).GetProperties().Select(property => property.Name)
             .Should().BeEquivalentTo(nameof(NotificationWord.Id), nameof(NotificationWord.Name));
     }
@@ -279,7 +279,7 @@ public sealed class GetNotificationWordsTests : IDisposable
     public void Dispose() => api.Dispose();
 
     // The only Word is already in the Rotation, so the top-up has nothing to add.
-    private Word ArrangeRotatedWord(
+    private UserWord ArrangeRotatedWord(
         DateTimeOffset? lastShownDate, int counter = TestData.FIRST_COUNTER, bool isKnown = false, bool isReinforcement = false) =>
         api.Arrange(context =>
         {
@@ -290,5 +290,5 @@ public sealed class GetNotificationWordsTests : IDisposable
         });
 
     private List<Guid> ReadRotatedWordIds() =>
-        api.Read(context => context.RotatedWords.AsNoTracking().Select(entry => entry.WordId).ToList());
+        api.Read(context => context.RotatedWords.AsNoTracking().Select(entry => entry.UserWordId).ToList());
 }

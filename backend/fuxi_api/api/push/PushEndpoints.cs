@@ -5,7 +5,7 @@ public static class PushEndpoints
 {
     public static IEndpointRouteBuilder MapPushEndpoints(this IEndpointRouteBuilder routes)
     {
-        routes.MapGet(ApiRoutes.GET_VAPID_PUBLIC_KEY, (PushService service) => service.GetVapidPublicKey());
+        routes.MapGet(ApiRoutes.GET_VAPID_PUBLIC_KEY, (PushService service) => service.GetVapidPublicKey()).AllowAnonymous();
 
         routes.MapPost(ApiRoutes.SAVE_PUSH_SUBSCRIPTION, async (SavePushSubscriptionRequest request, PushService service, CancellationToken cancellationToken) =>
         {

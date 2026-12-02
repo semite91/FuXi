@@ -41,66 +41,19 @@ namespace FuXi.Api.Database.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Value")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
+                    b.HasIndex("UserId", "Code")
                         .IsUnique();
 
                     b.ToTable("Config", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e01"),
-                            Code = "RotationCount",
-                            InputType = "Number",
-                            Name = "Rotation Count",
-                            Value = "20"
-                        },
-                        new
-                        {
-                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e02"),
-                            Code = "RotationPeriod",
-                            InputType = "Number",
-                            Name = "Rotation period",
-                            Value = "15"
-                        },
-                        new
-                        {
-                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e03"),
-                            Code = "ReinforcementPeriod",
-                            InputType = "Number",
-                            Name = "Reinforcement period",
-                            Value = "10800"
-                        },
-                        new
-                        {
-                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e04"),
-                            Code = "NotificationPeriod",
-                            InputType = "Number",
-                            Name = "Notification period",
-                            Value = "15"
-                        },
-                        new
-                        {
-                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e05"),
-                            Code = "NotificationStartTime",
-                            InputType = "Time",
-                            Name = "Default notification start time",
-                            Value = "09:00"
-                        },
-                        new
-                        {
-                            Id = new Guid("6f1c2a3e-0b7d-4c5a-9e21-1a2b3c4d5e06"),
-                            Code = "NotificationEndTime",
-                            InputType = "Time",
-                            Name = "Default notification end time",
-                            Value = "22:00"
-                        });
                 });
 
             modelBuilder.Entity("FuXi.Api.Database.Entities.PushSubscription", b =>
@@ -125,7 +78,12 @@ namespace FuXi.Api.Database.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("PushSubscription", (string)null);
                 });
@@ -145,12 +103,17 @@ namespace FuXi.Api.Database.Migrations
                     b.Property<DateTimeOffset?>("LastShownDate")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<Guid>("WordId")
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserWordId")
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("WordId")
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("UserWordId")
                         .IsUnique();
 
                     b.ToTable("RotatedWords", (string)null);
@@ -169,7 +132,12 @@ namespace FuXi.Api.Database.Migrations
                     b.Property<DateTimeOffset>("StartDate")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Schedule", null, t =>
                         {
@@ -188,19 +156,48 @@ namespace FuXi.Api.Database.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
                     b.Property<string>("Value")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
+                    b.HasIndex("UserId", "Code")
                         .IsUnique();
 
                     b.ToTable("Settings", (string)null);
                 });
 
-            modelBuilder.Entity("FuXi.Api.Database.Entities.Word", b =>
+            modelBuilder.Entity("FuXi.Api.Database.Entities.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<DateTimeOffset>("CreatedDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Users", (string)null);
+                });
+
+            modelBuilder.Entity("FuXi.Api.Database.Entities.UserWord", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -225,20 +222,45 @@ namespace FuXi.Api.Database.Migrations
                         .HasColumnType("integer")
                         .HasDefaultValue(0);
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<int>("ShownCount")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("integer")
                         .HasDefaultValue(0);
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("WordId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WordId");
+
+                    b.HasIndex("UserId", "WordId")
+                        .IsUnique();
+
+                    b.ToTable("UserWords", (string)null);
+                });
+
+            modelBuilder.Entity("FuXi.Api.Database.Entities.Word", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasDefaultValueSql("gen_random_uuid()");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Translation")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name", "Translation");
 
                     b.ToTable("Words", (string)null);
                 });
@@ -256,18 +278,75 @@ namespace FuXi.Api.Database.Migrations
                     b.Property<bool>("IsKnown")
                         .HasColumnType("boolean");
 
-                    b.Property<Guid>("WordId")
+                    b.Property<Guid>("UserWordId")
                         .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("WordId");
+                    b.HasIndex("UserWordId");
 
                     b.ToTable("WordHistory", (string)null);
                 });
 
+            modelBuilder.Entity("FuXi.Api.Database.Entities.Config", b =>
+                {
+                    b.HasOne("FuXi.Api.Database.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FuXi.Api.Database.Entities.PushSubscription", b =>
+                {
+                    b.HasOne("FuXi.Api.Database.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("FuXi.Api.Database.Entities.RotatedWord", b =>
                 {
+                    b.HasOne("FuXi.Api.Database.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FuXi.Api.Database.Entities.UserWord", null)
+                        .WithMany()
+                        .HasForeignKey("UserWordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FuXi.Api.Database.Entities.Schedule", b =>
+                {
+                    b.HasOne("FuXi.Api.Database.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FuXi.Api.Database.Entities.Setting", b =>
+                {
+                    b.HasOne("FuXi.Api.Database.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FuXi.Api.Database.Entities.UserWord", b =>
+                {
+                    b.HasOne("FuXi.Api.Database.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("FuXi.Api.Database.Entities.Word", null)
                         .WithMany()
                         .HasForeignKey("WordId")
@@ -277,9 +356,9 @@ namespace FuXi.Api.Database.Migrations
 
             modelBuilder.Entity("FuXi.Api.Database.Entities.WordHistory", b =>
                 {
-                    b.HasOne("FuXi.Api.Database.Entities.Word", null)
+                    b.HasOne("FuXi.Api.Database.Entities.UserWord", null)
                         .WithMany()
-                        .HasForeignKey("WordId")
+                        .HasForeignKey("UserWordId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

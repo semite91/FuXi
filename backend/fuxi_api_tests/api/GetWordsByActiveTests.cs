@@ -61,7 +61,7 @@ public sealed class GetWordsByActiveTests : IDisposable
 
         var items = await api.Client.GetItemsAsync(ApiRoutes.GET_WORDS_BY_ACTIVE);
 
-        var rotatedWordIds = api.Read(context => context.RotatedWords.AsNoTracking().Select(entry => entry.WordId).ToList());
+        var rotatedWordIds = api.Read(context => context.RotatedWords.AsNoTracking().Select(entry => entry.UserWordId).ToList());
         rotatedWordIds.Should().BeEquivalentTo(words.Select(word => word.Id));
         items.Ids().Should().BeEquivalentTo(rotatedWordIds);
     }
@@ -112,10 +112,10 @@ public sealed class GetWordsByActiveTests : IDisposable
     public void Dispose() => api.Dispose();
 
     // The only Word is already in the Rotation, so the top-up has nothing to add.
-    private Word ArrangeWordShownAt(DateTimeOffset? lastShownDate) =>
+    private UserWord ArrangeWordShownAt(DateTimeOffset? lastShownDate) =>
         api.Arrange(context => AddWordShownAt(context, TestData.WORD_NAME, lastShownDate));
 
-    private static Word AddWordShownAt(FuXiDbContext context, string name, DateTimeOffset? lastShownDate)
+    private static UserWord AddWordShownAt(FuXiDbContext context, string name, DateTimeOffset? lastShownDate)
     {
         var word = TestData.AddWord(context, name);
         TestData.AddRotatedWord(context, word, lastShownDate: lastShownDate);

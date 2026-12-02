@@ -1,3 +1,4 @@
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
 using FuXi.Api.Database.Entities;
 using FuXi.Api.OAuth;
@@ -9,6 +10,7 @@ namespace FuXi.Api.Notion;
 public sealed class NotionService(
     FuXiDbContext database,
     IConfiguration configuration,
+    CurrentUser currentUser,
     OAuthStateStore stateStore,
     NotionOAuthClient oauthClient,
     ILogger<NotionService> logger)
@@ -37,7 +39,7 @@ public sealed class NotionService(
             ["response_type"] = "code",
             ["owner"] = "user",
             ["redirect_uri"] = options.RedirectUri,
-            ["state"] = stateStore.Create(NotionSettings.SOURCE_NAME),
+            ["state"] = stateStore.Create(NotionSettings.SOURCE_NAME, currentUser.Id),
         });
     }
 
@@ -48,10 +50,12 @@ public sealed class NotionService(
         var options = NotionSettings.ReadClient(configuration);
 
         // The state is checked first, so it is used up even when the Learner cancelled on Notion.
-        if (!stateStore.TryUse(NotionSettings.SOURCE_NAME, state) || options is null || !string.IsNullOrEmpty(error) || string.IsNullOrEmpty(code))
+        if (!stateStore.TryUse(NotionSettings.SOURCE_NAME, state, out var userId) || userId is null || options is null || !string.IsNullOrEmpty(error) || string.IsNullOrEmpty(code))
         {
             return failedAddress;
         }
+
+        currentUser.Id = userId;
 
         return resultAddress.For(await TryConnectAsync(options, code, cancellationToken));
     }

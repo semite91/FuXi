@@ -236,7 +236,7 @@ public sealed class GetWordsByFilterTests : IDisposable
         var items = await FilterAsync((ApiFields.NAME, MANY_PREFIX));
 
         items.Should().HaveCount(MANY_WORD_COUNT);
-        items.Names().Should().BeEquivalentTo(words.Select(word => word.Name));
+        items.Names().Should().BeEquivalentTo(words.Select(word => word.NameOf()));
     }
 
     [Fact]

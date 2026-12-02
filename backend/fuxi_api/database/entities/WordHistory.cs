@@ -5,7 +5,7 @@ public class WordHistory
 {
     public Guid Id { get; set; }
 
-    public Guid WordId { get; set; }
+    public Guid UserWordId { get; set; }
 
     public bool IsKnown { get; set; }
 

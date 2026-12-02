@@ -1,3 +1,6 @@
+using System.Net.Http.Headers;
+using FuXi.Api.Auth;
+using FuXi.Api.Database.Entities;
 using FuXi.Api.GoogleDrive;
 using FuXi.Api.Notion;
 using FuXi.Api.Push;
@@ -5,6 +8,7 @@ using FuXi.Api.Spotify;
 using FuXi.Api.Tests.Api.Spotify;
 using FuXi.Api.Tests.Api.GoogleDrive;
 using FuXi.Api.Tests.Api.Notion;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -23,9 +27,14 @@ namespace FuXi.Api.Tests.Api;
 /// The Quartz.NET timer is not started unless <paramref name="startsNotificationTimer"/> is true.
 /// The environment the API reads at startup is prepared by <see cref="NowApi"/> or <see cref="DatabaseApi"/>.
 /// </summary>
-public sealed class ApiHost(bool replacesServices = true, bool startsNotificationTimer = false) : WebApplicationFactory<Program>
+public sealed class ApiHost(bool replacesServices = true, bool startsNotificationTimer = false, bool skipsUserLookup = false) : WebApplicationFactory<Program>
 {
+    /// <summary>The User a host without a database logs in: <paramref name="skipsUserLookup"/> accepts any valid token as this User.</summary>
+    public static readonly Guid NO_DATABASE_USER_ID = Guid.Parse("00000000-0000-0000-0000-00000000f001");
+
     public const string BASE_ADDRESS = "https://localhost";
+    public const string TEST_JWT_SECRET = "a-test-secret-of-more-than-32-characters";
+    private const string BEARER_SCHEME = "Bearer";
 
     public FakeTimeProvider Clock { get; } = new(TestData.Now);
 
@@ -47,19 +56,55 @@ public sealed class ApiHost(bool replacesServices = true, bool startsNotificatio
     /// <summary>Configuration values that win over the env file. Set them before the host starts.</summary>
     public Dictionary<string, string?> Settings { get; } = [];
 
-    /// <summary>A client that calls over HTTPS and never follows a redirect on its own.</summary>
-    public HttpClient CreateApiClient() =>
-        CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri(BASE_ADDRESS), AllowAutoRedirect = false });
+    /// <summary>
+    /// A client that calls over HTTPS and never follows a redirect on its own. With a user id it sends that User's session
+    /// token, made with the fake clock; without one it sends no token.
+    /// </summary>
+    public HttpClient CreateApiClient(Guid? userId = null)
+    {
+        var client = CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri(BASE_ADDRESS), AllowAutoRedirect = false });
+        if (userId is not null)
+        {
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(BEARER_SCHEME, TokenFor(userId.Value));
+        }
+
+        return client;
+    }
+
+    /// <summary>The session token of a User, signed with the test secret and the fake clock.</summary>
+    public string TokenFor(Guid userId, string? picture = null)
+    {
+        var user = new User { Id = userId, Name = "test", Email = "test@fuxi.test" };
+
+        return Services.GetRequiredService<SessionToken>().Create(user, picture) ?? throw new InvalidOperationException("The host has no JWT secret.");
+    }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(Settings));
         builder.ConfigureTestServices(ReplacePushServices);
+        if (skipsUserLookup)
+        {
+            builder.ConfigureTestServices(SkipUserLookup);
+        }
+
         if (replacesServices)
         {
             builder.ConfigureTestServices(ReplaceClockAndTimer);
         }
     }
+
+    // A host without a database cannot look the User up; the signature and the lifetime of the token are still checked.
+    private static void SkipUserLookup(IServiceCollection services) =>
+        services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
+            options.Events = new JwtBearerEvents
+            {
+                OnTokenValidated = context =>
+                {
+                    context.HttpContext.RequestServices.GetRequiredService<CurrentUser>().Id = NO_DATABASE_USER_ID;
+                    return Task.CompletedTask;
+                },
+            });
 
     private void ReplacePushServices(IServiceCollection services)
     {

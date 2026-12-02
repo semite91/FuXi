@@ -1,7 +1,7 @@
 """Background generation of Word Content: a word's content is made before its card is shown, so the card only reads it.
 
 The worker takes the Rotation's words without content one at a time and stores each content
-in the Words table. Every Gemini call goes through the engine's limiter, so the worker never causes a 429."""
+in the UserWords table of the User who has the word. Every Gemini call goes through the engine's limiter, so the worker never causes a 429."""
 
 import logging
 import threading
@@ -27,15 +27,17 @@ THREAD_NAME = "content-worker"
 # Only the Words of the Rotation, the longest unseen first: they are the ones the Learner meets next, and the
 # few of them keep the worker far below Gemini's daily quota, which the per-minute limiter does not cover.
 SELECT_NEXT_WORD = """
-SELECT w."Id", w."Name", w."Translation"
-FROM "Words" w JOIN "RotatedWords" r ON r."WordId" = w."Id"
-WHERE (w."Content" IS NULL OR btrim(w."Content") = '') AND NOT (w."Id" = ANY(%s))
+SELECT u."Id", w."Name", w."Translation"
+FROM "UserWords" u
+JOIN "Words" w ON w."Id" = u."WordId"
+JOIN "RotatedWords" r ON r."UserWordId" = u."Id"
+WHERE (u."Content" IS NULL OR btrim(u."Content") = '') AND NOT (u."Id" = ANY(%s))
 ORDER BY r."LastShownDate" NULLS FIRST, w."Name"
 LIMIT 1
 """
 # A content the Learner's card stored meanwhile is never replaced.
 UPDATE_CONTENT = """
-UPDATE "Words" SET "Content" = %s
+UPDATE "UserWords" SET "Content" = %s
 WHERE "Id" = %s AND ("Content" IS NULL OR btrim("Content") = '')
 """
 
@@ -60,7 +62,7 @@ class WordStore(Protocol):
 
 
 class PostgresWordStore:
-    """The Words table of the FuXi database; it is written only to fill a content that is still empty."""
+    """The UserWords table of the FuXi database; it is written only to fill a content that is still empty."""
 
     def __init__(self, settings: Settings) -> None:
         self._settings = settings

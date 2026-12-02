@@ -18,26 +18,37 @@ public sealed class OAuthStateStore(TimeProvider timeProvider)
 
     private readonly ConcurrentDictionary<string, StartedSignIn> signInByState = new(StringComparer.Ordinal);
 
-    /// <summary>Makes and keeps a new random state value for a sign-in of this source.</summary>
-    public string Create(string source)
+    /// <summary>Makes and keeps a new random state value for a sign-in of this source; the User who started it is kept with it.</summary>
+    public string Create(string source, Guid? userId = null)
     {
         var now = timeProvider.GetUtcNow();
         RemoveExpired(now);
         var state = Base64Url.EncodeToString(RandomNumberGenerator.GetBytes(STATE_BYTES));
-        signInByState[state] = new StartedSignIn(source, now + LIFETIME);
+        signInByState[state] = new StartedSignIn(source, now + LIFETIME, userId);
 
         return state;
     }
 
     /// <summary>
     /// True when this API made the state for this source less than <see cref="LIFETIME"/> ago and it was not used yet.
-    /// It cannot be used again, also when it belonged to another source.
+    /// It cannot be used again, also when it belonged to another source. The callback is a plain browser redirect
+    /// without a session token, so the User who started the sign-in comes back from here.
     /// </summary>
-    public bool TryUse(string source, string? state) =>
-        !string.IsNullOrEmpty(state)
-        && signInByState.TryRemove(state, out var signIn)
-        && signIn.Source == source
-        && timeProvider.GetUtcNow() < signIn.Expiry;
+    public bool TryUse(string source, string? state, out Guid? userId)
+    {
+        userId = null;
+        if (string.IsNullOrEmpty(state)
+            || !signInByState.TryRemove(state, out var signIn)
+            || signIn.Source != source
+            || timeProvider.GetUtcNow() >= signIn.Expiry)
+        {
+            return false;
+        }
+
+        userId = signIn.UserId;
+
+        return true;
+    }
 
     // Sign-ins the Learner never finished would otherwise stay in memory.
     private void RemoveExpired(DateTimeOffset now)
@@ -51,5 +62,5 @@ public sealed class OAuthStateStore(TimeProvider timeProvider)
         }
     }
 
-    private sealed record StartedSignIn(string Source, DateTimeOffset Expiry);
+    private sealed record StartedSignIn(string Source, DateTimeOffset Expiry, Guid? UserId);
 }

@@ -1,0 +1,13 @@
+@import (reference) '../../css/tokens.less';
+
+.rotating-word {
+  display: inline-block;
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+
+  &--fading {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

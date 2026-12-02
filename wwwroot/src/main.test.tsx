@@ -7,6 +7,7 @@ test('5a I2 opening the app calls POST /Init_RAG once and its failure shows no e
   const api = mockApi({
     'POST /Init_RAG': problem(500, 'The engine failed.'),
     'GET /api/GetWordsByFilter': { body: [] },
+    'GET /api/GetWordsByActive': { body: [] },
   });
   const root = document.createElement('div');
   root.id = 'root';
@@ -17,7 +18,7 @@ test('5a I2 opening the app calls POST /Init_RAG once and its failure shows no e
     await import('./main');
   });
 
-  expect(await screen.findByRole('heading', { level: 1, name: 'Words' })).toBeInTheDocument();
+  expect(await screen.findByText('Keep working like this; there are no words to review at the moment.')).toBeInTheDocument();
   await expect.poll(() => api.callsTo('Init_RAG')).toHaveLength(1);
   expect(api.callsTo('Init_RAG')[0].method).toBe('POST');
   expect(screen.queryByText('The engine failed.')).not.toBeInTheDocument();

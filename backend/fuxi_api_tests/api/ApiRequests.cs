@@ -50,6 +50,16 @@ public static class ApiRequests
         return await client.PostAsync(route, content, TestContext.Current.CancellationToken);
     }
 
+    /// <summary>Calls a sign-in start route, expects 200 and returns the address the browser goes to.</summary>
+    public static async Task<Uri> ConnectAddressAsync(this HttpClient client, string route)
+    {
+        using var response = await client.GetApiAsync(route);
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        var body = await response.ReadJsonAsync();
+
+        return new Uri(body.GetProperty("address").GetString()!);
+    }
+
     /// <summary>Calls a GET route, expects 200 and returns the items of its JSON list.</summary>
     public static async Task<IReadOnlyList<JsonElement>> GetItemsAsync(
         this HttpClient client, string route, params (string Name, string? Value)[] query)

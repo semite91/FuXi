@@ -21,10 +21,7 @@ public sealed class SpotifyConnectTests
         // A1
         using var api = new NowApi(SpotifyTestData.ConfiguredSettings());
 
-        using var response = await api.Client.GetApiAsync(ApiRoutes.SPOTIFY_CONNECT);
-
-        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
-        var location = response.Headers.Location!;
+        var location = await api.Client.ConnectAddressAsync(ApiRoutes.SPOTIFY_CONNECT);
         location.GetLeftPart(UriPartial.Path).Should().Be(AUTHORIZE_ADDRESS);
         var query = QueryHelpers.ParseQuery(location.Query);
         query["client_id"].ToString().Should().Be(SpotifyTestData.CLIENT_ID);
@@ -77,10 +74,10 @@ public sealed class SpotifyConnectTests
         // A5
         using var api = new NowApi(SpotifyTestData.SettingsWithout(key));
 
-        using var connect = await api.Client.GetApiAsync(ApiRoutes.SPOTIFY_CONNECT);
+        var connect = await api.Client.ConnectAddressAsync(ApiRoutes.SPOTIFY_CONNECT);
         using var callback = await api.Client.GetApiAsync(ApiRoutes.SPOTIFY_CALLBACK, ("code", SpotifyTestData.CODE), ("state", "any"));
 
-        connect.Headers.Location.Should().Be(new Uri(SpotifyTestData.FAILED_ADDRESS));
+        connect.Should().Be(new Uri(SpotifyTestData.FAILED_ADDRESS));
         callback.Headers.Location.Should().Be(new Uri(SpotifyTestData.FAILED_ADDRESS));
         api.Host.Spotify.Requests.Should().BeEmpty();
         var entry = api.Host.Logs.Of(typeof(SpotifySettings).FullName!).Should().ContainSingle().Subject;
@@ -99,20 +96,19 @@ public sealed class SpotifyConnectTests
             GoogleRedirectUri = GoogleDriveTestData.REDIRECT_URI,
         });
 
-        using var notion = await api.Client.GetApiAsync(ApiRoutes.NOTION_CONNECT);
-        using var google = await api.Client.GetApiAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
+        var notion = await api.Client.ConnectAddressAsync(ApiRoutes.NOTION_CONNECT);
+        var google = await api.Client.ConnectAddressAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
 
-        notion.Headers.Location!.Host.Should().Be("api.notion.com");
-        google.Headers.Location!.Host.Should().Be("accounts.google.com");
+        notion.Host.Should().Be("api.notion.com");
+        google.Host.Should().Be("accounts.google.com");
     }
 
     /// <summary>Calls /api/SpotifyConnect and returns the state value of its redirect.</summary>
     public static async Task<string> ConnectStateAsync(HttpClient client)
     {
-        using var response = await client.GetApiAsync(ApiRoutes.SPOTIFY_CONNECT);
-        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        var address = await client.ConnectAddressAsync(ApiRoutes.SPOTIFY_CONNECT);
 
-        return QueryHelpers.ParseQuery(response.Headers.Location!.Query)["state"].ToString();
+        return QueryHelpers.ParseQuery(address.Query)["state"].ToString();
     }
 
     private static NowApiSettings AllSourcesConfigured() => SpotifyTestData.ConfiguredSettings() with

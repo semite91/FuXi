@@ -14,7 +14,7 @@ namespace FuXi.Api.Tests.Database;
 public sealed class ModelTests : IDisposable
 {
     private const string ID = "Id";
-    private const string WORD_ID = "WordId";
+    private const string USER_WORD_ID = "UserWordId";
     private const string UUID_TYPE = "uuid";
     private const string TEXT_TYPE = "text";
     private const string BOOLEAN_TYPE = "boolean";
@@ -36,7 +36,7 @@ public sealed class ModelTests : IDisposable
     {
         // C1
         ColumnsOf<Word>().Should().BeEquivalentTo(
-            "Id", "Name", "Translation", "Content", "IsKnown", "IsReinforcement", "ShownCount", "KnownCount");
+            "Id", "Name", "Translation");
         TableOf<Word>().Should().Be("Words");
     }
 
@@ -53,30 +53,30 @@ public sealed class ModelTests : IDisposable
         // C3
         ColumnTypeOf<Word>(nameof(Word.Name)).Should().Be(TEXT_TYPE);
         ColumnTypeOf<Word>(nameof(Word.Translation)).Should().Be(TEXT_TYPE);
-        ColumnTypeOf<Word>(nameof(Word.Content)).Should().Be(TEXT_TYPE);
+        ColumnTypeOf<UserWord>(nameof(UserWord.Content)).Should().Be(TEXT_TYPE);
     }
 
     [Fact]
     public void WordsFlagColumnsAreBoolean()
     {
         // C4
-        ColumnTypeOf<Word>(nameof(Word.IsKnown)).Should().Be(BOOLEAN_TYPE);
-        ColumnTypeOf<Word>(nameof(Word.IsReinforcement)).Should().Be(BOOLEAN_TYPE);
+        ColumnTypeOf<UserWord>(nameof(UserWord.IsKnown)).Should().Be(BOOLEAN_TYPE);
+        ColumnTypeOf<UserWord>(nameof(UserWord.IsReinforcement)).Should().Be(BOOLEAN_TYPE);
     }
 
     [Fact]
     public void WordsCountColumnsAreInteger()
     {
         // C5
-        ColumnTypeOf<Word>(nameof(Word.ShownCount)).Should().Be(INTEGER_TYPE);
-        ColumnTypeOf<Word>(nameof(Word.KnownCount)).Should().Be(INTEGER_TYPE);
+        ColumnTypeOf<UserWord>(nameof(UserWord.ShownCount)).Should().Be(INTEGER_TYPE);
+        ColumnTypeOf<UserWord>(nameof(UserWord.KnownCount)).Should().Be(INTEGER_TYPE);
     }
 
     [Fact]
     public void WordsContentIsNullable()
     {
         // C6, C12
-        var content = PropertyOf<Word>(nameof(Word.Content));
+        var content = PropertyOf<UserWord>(nameof(UserWord.Content));
 
         content.IsNullable.Should().BeTrue();
         content.GetDefaultValue().Should().BeNull();
@@ -94,23 +94,23 @@ public sealed class ModelTests : IDisposable
     public void WordsFlagsDefaultToFalse()
     {
         // C10
-        PropertyOf<Word>(nameof(Word.IsKnown)).GetDefaultValue().Should().Be(false);
-        PropertyOf<Word>(nameof(Word.IsReinforcement)).GetDefaultValue().Should().Be(false);
+        PropertyOf<UserWord>(nameof(UserWord.IsKnown)).GetDefaultValue().Should().Be(false);
+        PropertyOf<UserWord>(nameof(UserWord.IsReinforcement)).GetDefaultValue().Should().Be(false);
     }
 
     [Fact]
     public void WordsCountsDefaultToZero()
     {
         // C11
-        PropertyOf<Word>(nameof(Word.ShownCount)).GetDefaultValue().Should().Be(DEFAULT_COUNT);
-        PropertyOf<Word>(nameof(Word.KnownCount)).GetDefaultValue().Should().Be(DEFAULT_COUNT);
+        PropertyOf<UserWord>(nameof(UserWord.ShownCount)).GetDefaultValue().Should().Be(DEFAULT_COUNT);
+        PropertyOf<UserWord>(nameof(UserWord.KnownCount)).GetDefaultValue().Should().Be(DEFAULT_COUNT);
     }
 
     [Fact]
-    public void WordsNameIsNotUnique()
+    public void WordsNameAndTranslationHaveAnIndexThatIsNotUnique()
     {
-        // C13
-        EntityOf<Word>().GetIndexes().Where(index => index.IsUnique).Should().BeEmpty();
+        // C13, E1
+        EntityOf<Word>().GetIndexes().Should().ContainSingle().Which.IsUnique.Should().BeFalse();
         EntityOf<Word>().GetKeys().Should().ContainSingle().Which.Properties.Single().Name.Should().Be(ID);
     }
 
@@ -118,7 +118,7 @@ public sealed class ModelTests : IDisposable
     public void RotatedWordsTableHasExpectedColumns()
     {
         // D1
-        ColumnsOf<RotatedWord>().Should().BeEquivalentTo("Id", "WordId", "LastShownDate", "Counter");
+        ColumnsOf<RotatedWord>().Should().BeEquivalentTo("Id", "UserId", "UserWordId", "LastShownDate", "Counter");
         TableOf<RotatedWord>().Should().Be("RotatedWords");
     }
 
@@ -149,7 +149,7 @@ public sealed class ModelTests : IDisposable
     public void RotatedWordsWordIdIsUnique()
     {
         // D7
-        UniqueIndexColumnsOf<RotatedWord>().Should().ContainSingle().Which.Should().Equal(WORD_ID);
+        UniqueIndexColumnsOf<RotatedWord>().Should().ContainSingle().Which.Should().Equal(USER_WORD_ID);
     }
 
     [Fact]
@@ -163,7 +163,7 @@ public sealed class ModelTests : IDisposable
     public void ConfigTableHasExpectedColumns()
     {
         // E1
-        ColumnsOf<Config>().Should().BeEquivalentTo("Id", "Name", "Code", "Value", "InputType");
+        ColumnsOf<Config>().Should().BeEquivalentTo("Id", "UserId", "Name", "Code", "Value", "InputType");
         TableOf<Config>().Should().Be("Config");
     }
 
@@ -189,10 +189,8 @@ public sealed class ModelTests : IDisposable
     public void ConfigSeedHasFourRows()
     {
         // E4
-        var seedRows = EntityOf<Config>().GetSeedData().ToList();
-
-        seedRows.Should().HaveCount(ExpectedSeed.Length);
-        seedRows.Select(row => row[ID]).Should().OnlyHaveUniqueItems().And.NotContain(Guid.Empty);
+        EntityOf<Config>().GetSeedData().Should().BeEmpty();
+        ConfigDefaults.Create().Should().HaveCount(ExpectedSeed.Length);
     }
 
     [Theory]
@@ -207,18 +205,18 @@ public sealed class ModelTests : IDisposable
         // E5, E6, E7, E8
         var expected = ExpectedSeed.Single(row => row.Code == code);
 
-        var seedRow = EntityOf<Config>().GetSeedData().Single(row => (string?)row[nameof(Config.Code)] == code);
+        var defaultRow = ConfigDefaults.Create().Single(row => row.Code == code);
 
-        seedRow[nameof(Config.Name)].Should().Be(expected.Name);
-        seedRow[nameof(Config.Value)].Should().Be(expected.Value);
-        seedRow[nameof(Config.InputType)].Should().Be(expected.InputType);
+        defaultRow.Name.Should().Be(expected.Name);
+        defaultRow.Value.Should().Be(expected.Value);
+        defaultRow.InputType.Should().Be(expected.InputType);
     }
 
     [Fact]
     public void ConfigCodeIsUnique()
     {
         // E9
-        UniqueIndexColumnsOf<Config>().Should().ContainSingle().Which.Should().Equal(nameof(Config.Code));
+        UniqueIndexColumnsOf<Config>().Should().ContainSingle().Which.Should().Equal(nameof(Config.UserId), nameof(Config.Code));
     }
 
     [Fact]
@@ -232,7 +230,7 @@ public sealed class ModelTests : IDisposable
     public void WordHistoryTableHasExpectedColumns()
     {
         // F1
-        ColumnsOf<WordHistory>().Should().BeEquivalentTo("Id", "WordId", "IsKnown", "Date");
+        ColumnsOf<WordHistory>().Should().BeEquivalentTo("Id", "UserWordId", "IsKnown", "Date");
         TableOf<WordHistory>().Should().Be("WordHistory");
     }
 
@@ -261,7 +259,7 @@ public sealed class ModelTests : IDisposable
     public void ScheduleTableHasExpectedColumns()
     {
         // G1
-        ColumnsOf<Schedule>().Should().BeEquivalentTo("Id", "StartDate", "EndDate");
+        ColumnsOf<Schedule>().Should().BeEquivalentTo("Id", "UserId", "StartDate", "EndDate");
         TableOf<Schedule>().Should().Be("Schedule");
         ShouldBeUuidPrimaryKey<Schedule>();
     }
@@ -291,7 +289,7 @@ public sealed class ModelTests : IDisposable
     public void PushSubscriptionTableHasExpectedColumns()
     {
         // H1
-        ColumnsOf<PushSubscription>().Should().BeEquivalentTo("Id", "Endpoint", "P256dh", "Auth", "CreatedDate");
+        ColumnsOf<PushSubscription>().Should().BeEquivalentTo("Id", "UserId", "Endpoint", "P256dh", "Auth", "CreatedDate");
         TableOf<PushSubscription>().Should().Be("PushSubscription");
         ShouldBeUuidPrimaryKey<PushSubscription>();
     }
@@ -320,7 +318,8 @@ public sealed class ModelTests : IDisposable
             .SelectMany(entity => entity.GetIndexes().Where(index => index.IsUnique))
             .Select(index => $"{index.DeclaringEntityType.GetTableName()}.{string.Join(',', index.Properties.Select(property => property.GetColumnName()))}");
 
-        uniqueColumns.Should().BeEquivalentTo("RotatedWords.WordId", "Config.Code", "Settings.Code");
+        uniqueColumns.Should().BeEquivalentTo(
+            "RotatedWords.UserWordId", "Config.UserId,Code", "Settings.UserId,Code", "Users.Email", "UserWords.UserId,WordId");
     }
 
     [Fact]
@@ -396,10 +395,9 @@ public sealed class ModelTests : IDisposable
 
     private void ShouldCascadeFromWord<TEntity>()
     {
-        var foreignKey = EntityOf<TEntity>().GetForeignKeys().Should().ContainSingle().Subject;
+        var foreignKey = EntityOf<TEntity>().GetForeignKeys().Single(key => key.PrincipalEntityType.ClrType == typeof(UserWord));
 
-        foreignKey.PrincipalEntityType.ClrType.Should().Be<Word>();
-        foreignKey.Properties.Should().ContainSingle().Which.Name.Should().Be(WORD_ID);
+        foreignKey.Properties.Should().ContainSingle().Which.Name.Should().Be(USER_WORD_ID);
         foreignKey.PrincipalKey.Properties.Should().ContainSingle().Which.Name.Should().Be(ID);
         foreignKey.DeleteBehavior.Should().Be(DeleteBehavior.Cascade);
         foreignKey.IsRequired.Should().BeTrue();

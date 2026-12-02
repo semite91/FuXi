@@ -1,4 +1,5 @@
 using FuXi.Api;
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
 using FuXi.Api.GoogleDrive;
 using FuXi.Api.Notion;
@@ -29,10 +30,13 @@ OAuthSettings.LogMissingAppUrl(app.Configuration, loggerFactory);
 NotionSettings.LogMissingKeys(app.Configuration, loggerFactory);
 GoogleDriveSettings.LogMissingKeys(app.Configuration, loggerFactory);
 SpotifySettings.LogMissingKeys(app.Configuration, loggerFactory);
+AuthSettings.LogMissingKeys(app.Configuration, loggerFactory);
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapFuXiApi();
 
 if (DatabaseMigration.IsEnabled(app.Configuration))

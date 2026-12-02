@@ -15,11 +15,14 @@ public sealed class RouteTests : IDisposable
     private const string DELETE = "DELETE";
     private const string ANY_METHOD = "*";
     private const char ROUTE_SEPARATOR = '/';
-    private const int ROUTE_COUNT = 28;
+    private const int ROUTE_COUNT = 32;
     private const string INTERNAL_FUNCTION_NAME = "GetNotificationWords";
     private const string INTERNAL_FUNCTION_ROUTE = ApiRoutes.PREFIX + "/" + INTERNAL_FUNCTION_NAME;
     private static readonly string[] GET_ROUTES =
     [
+        ApiRoutes.GOOGLE_LOGIN_START,
+        ApiRoutes.GOOGLE_LOGIN_CALLBACK,
+        ApiRoutes.GET_CURRENT_USER,
         ApiRoutes.GET_CARD_WORDS,
         ApiRoutes.GET_WORDS_BY_ACTIVE,
         ApiRoutes.GET_WORD_HISTORY,
@@ -41,6 +44,7 @@ public sealed class RouteTests : IDisposable
     private static readonly string[] POST_ROUTES =
     [
         ApiRoutes.UPDATE_WORD_CONTENT,
+        ApiRoutes.CLEAR_WORD_CONTENT,
         ApiRoutes.UPDATE_WORD_KNOWN_STATUS,
         ApiRoutes.UPDATE_IS_REINFORCEMENT,
         ApiRoutes.UPDATE_CONFIG,
@@ -86,9 +90,9 @@ public sealed class RouteTests : IDisposable
     }
 
     [Fact]
-    public void ApiHasExactlyTwentyEightRoutes()
+    public void ApiHasExactlyThirtyTwoRoutes()
     {
-        // B5, Phase 6b: three Notion routes; Phase 6c: four Google Drive routes; Phase 6d: two Letterboxd routes; Phase 6e: four Spotify routes
+        // B5, Phase 6b: three Notion routes; Phase 6c: four Google Drive routes; Phase 6d: two Letterboxd routes; Phase 6e: four Spotify routes; Phase 11: three login routes (ClearWordContent was missing from this list)
         (string Route, string Method)[] expected =
         [
             .. GET_ROUTES.Select(route => (route, GET)),

@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FuXi.Api.Auth;
 using FuXi.Api.Configs;
 using FuXi.Api.GoogleDrive;
 using FuXi.Api.Spotify;
@@ -19,6 +20,7 @@ public static class ApiRegistration
         services
             .AddFuXiErrorHandling()
             .AddFuXiCors()
+            .AddFuXiAuth()
             .ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()))
             .AddSingleton(TimeProvider.System)
             .AddFuXiNotifications()
@@ -50,6 +52,7 @@ public static class ApiRegistration
 
     public static IEndpointRouteBuilder MapFuXiApi(this IEndpointRouteBuilder routes) =>
         routes
+            .MapAuthEndpoints()
             .MapWordEndpoints()
             .MapConfigEndpoints()
             .MapScheduleEndpoints()
@@ -66,7 +69,9 @@ public static class ApiRegistration
             .AddSingleton<QuartzNotificationTimer>()
             .AddSingleton<INotificationTimer>(provider => provider.GetRequiredService<QuartzNotificationTimer>())
             .AddHostedService(provider => provider.GetRequiredService<QuartzNotificationTimer>())
+            .AddSingleton<NotificationRunLog>()
             .AddScoped<NotificationService>()
+            .AddScoped<UserNotificationService>()
             .AddScoped<NotificationJob>()
             .AddHttpClient<IPushMessageSender, WebPushMessageSender>(
                 WebPushMessageSender.HTTP_CLIENT_NAME, client => client.Timeout = WebPushMessageSender.REQUEST_TIMEOUT);

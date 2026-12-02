@@ -97,7 +97,7 @@ public sealed class GetWordHistoryTests : IDisposable
         nowApi.Dispose();
     }
 
-    private Word ArrangeWordWithHistory() =>
+    private UserWord ArrangeWordWithHistory() =>
         databaseApi.Arrange(context =>
         {
             var word = TestData.AddWord(context);

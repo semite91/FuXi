@@ -20,10 +20,7 @@ public sealed class GoogleDriveConnectTests
         // A1
         using var api = new NowApi(GoogleDriveTestData.ConfiguredSettings());
 
-        using var response = await api.Client.GetApiAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
-
-        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
-        var location = response.Headers.Location!;
+        var location = await api.Client.ConnectAddressAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
         location.GetLeftPart(UriPartial.Path).Should().Be(AUTHORIZE_ADDRESS);
         var query = QueryHelpers.ParseQuery(location.Query);
         query["client_id"].ToString().Should().Be(GoogleDriveTestData.CLIENT_ID);
@@ -84,10 +81,10 @@ public sealed class GoogleDriveConnectTests
         // A5
         using var api = new NowApi(GoogleDriveTestData.SettingsWithout(key));
 
-        using var connect = await api.Client.GetApiAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
+        var connect = await api.Client.ConnectAddressAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
         using var callback = await api.Client.GetApiAsync(ApiRoutes.GOOGLE_DRIVE_CALLBACK, ("code", GoogleDriveTestData.CODE), ("state", "any"));
 
-        connect.Headers.Location.Should().Be(new Uri(GoogleDriveTestData.FAILED_ADDRESS));
+        connect.Should().Be(new Uri(GoogleDriveTestData.FAILED_ADDRESS));
         callback.Headers.Location.Should().Be(new Uri(GoogleDriveTestData.FAILED_ADDRESS));
         api.Host.Google.Requests.Should().BeEmpty();
         var entry = api.Host.Logs.Of(typeof(GoogleDriveSettings).FullName!).Should().ContainSingle().Subject;
@@ -112,18 +109,17 @@ public sealed class GoogleDriveConnectTests
         // A5
         using var api = new NowApi(NotionTestData.ConfiguredSettings());
 
-        using var response = await api.Client.GetApiAsync(ApiRoutes.NOTION_CONNECT);
+        var response = await api.Client.ConnectAddressAsync(ApiRoutes.NOTION_CONNECT);
 
-        response.Headers.Location!.Host.Should().Be("api.notion.com");
+        response.Host.Should().Be("api.notion.com");
     }
 
     /// <summary>Calls /api/GoogleDriveConnect and returns the state value of its redirect.</summary>
     public static async Task<string> ConnectStateAsync(HttpClient client)
     {
-        using var response = await client.GetApiAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
-        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        var address = await client.ConnectAddressAsync(ApiRoutes.GOOGLE_DRIVE_CONNECT);
 
-        return QueryHelpers.ParseQuery(response.Headers.Location!.Query)["state"].ToString();
+        return QueryHelpers.ParseQuery(address.Query)["state"].ToString();
     }
 
     private static NowApiSettings BothSourcesConfigured() => GoogleDriveTestData.ConfiguredSettings() with

@@ -1,3 +1,4 @@
+using FuXi.Api.Auth;
 using FuXi.Api.Database;
 using FuXi.Api.Database.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -5,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 namespace FuXi.Api.Push;
 
 /// <summary>The Push Subscription logic behind the push endpoints.</summary>
-public sealed class PushService(FuXiDbContext database, IConfiguration configuration, TimeProvider timeProvider)
+public sealed class PushService(FuXiDbContext database, CurrentUser currentUser, IConfiguration configuration, TimeProvider timeProvider)
 {
     private const string FIELD_MISSING = "endpoint, p256dh and auth are required.";
     private const string ENDPOINT_NOT_ALLOWED = "endpoint must be an https URL of a known push service.";
@@ -31,8 +32,17 @@ public sealed class PushService(FuXiDbContext database, IConfiguration configura
             throw ApiException.BadRequest(ENDPOINT_NOT_ALLOWED);
         }
 
-        if (await database.PushSubscriptions.AnyAsync(subscription => subscription.Endpoint == request.Endpoint, cancellationToken))
+        // A browser has one subscription: when another User saved this endpoint first, it moves to the current User.
+        var saved = await database.PushSubscriptions.IgnoreQueryFilters()
+            .SingleOrDefaultAsync(subscription => subscription.Endpoint == request.Endpoint, cancellationToken);
+        if (saved is not null)
         {
+            if (saved.UserId != currentUser.Id)
+            {
+                saved.UserId = currentUser.Id ?? throw new InvalidOperationException("No current User.");
+                await database.SaveChangesAsync(cancellationToken);
+            }
+
             return;
         }
 

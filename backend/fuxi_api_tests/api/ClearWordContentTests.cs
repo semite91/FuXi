@@ -44,6 +44,6 @@ public sealed class ClearWordContentTests : IDisposable
 
     public void Dispose() => databaseApi.Dispose();
 
-    private Word ReadWord(Word word) =>
-        databaseApi.Read(context => context.Words.AsNoTracking().Single(stored => stored.Id == word.Id));
+    private UserWord ReadWord(UserWord word) =>
+        databaseApi.Read(context => context.UserWords.AsNoTracking().Single(stored => stored.Id == word.Id));
 }

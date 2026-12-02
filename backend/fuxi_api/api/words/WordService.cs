@@ -24,13 +24,13 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
     private const long ROTATION_TOP_UP_LOCK_KEY = 7305001;
 
     private static readonly Expression<Func<RotationRow, CardWord>> TO_CARD_WORD = row => new CardWord(
-        row.Word.Id,
+        row.UserWord.Id,
         row.Word.Name,
         row.Word.Translation,
         row.Rotated.Counter,
-        row.Word.IsReinforcement,
+        row.UserWord.IsReinforcement,
         row.Rotated.LastShownDate,
-        row.Word.Content);
+        row.UserWord.Content);
 
     private const string WORD_IDS_MISSING = "wordIds is missing.";
     private const string WORD_IDS_INVALID = "wordIds must be Guids joined with a comma.";
@@ -45,7 +45,7 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
         await TopUpRotationAsync(settings.RotationCount, cancellationToken);
 
         return await DueWords(settings, date.ToUniversalTime())
-            .Select(row => new NotificationWord(row.Word.Id, row.Word.Name))
+            .Select(row => new NotificationWord(row.UserWord.Id, row.Word.Name))
             .ToListAsync(cancellationToken);
     }
 
@@ -65,13 +65,13 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
     /// <summary>Returns the Word History of a Word, newest first.</summary>
     public async Task<IReadOnlyList<WordHistoryItem>> GetWordHistoryAsync(Guid wordId, CancellationToken cancellationToken)
     {
-        if (!await database.Words.AnyAsync(word => word.Id == wordId, cancellationToken))
+        if (!await database.UserWords.AnyAsync(userWord => userWord.Id == wordId, cancellationToken))
         {
             throw ApiException.NotFound(WORD_NOT_FOUND);
         }
 
         return await database.WordHistories.AsNoTracking()
-            .Where(history => history.WordId == wordId)
+            .Where(history => history.UserWordId == wordId)
             .OrderByDescending(history => history.Date)
             .Select(history => new WordHistoryItem(history.IsKnown, history.Date))
             .ToListAsync(cancellationToken);
@@ -93,9 +93,9 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
             throw ApiException.BadRequest(CONTENT_MISSING);
         }
 
-        var updatedCount = await database.Words
-            .Where(word => word.Id == id)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(word => word.Content, content), cancellationToken);
+        var updatedCount = await database.UserWords
+            .Where(userWord => userWord.Id == id)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(userWord => userWord.Content, content), cancellationToken);
         if (updatedCount == 0)
         {
             throw ApiException.NotFound(WORD_NOT_FOUND);
@@ -105,21 +105,21 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
     /// <summary>Empties the Word Content of every Word, so each one is generated again from the new embeddings when its card is shown.</summary>
     public async Task ClearWordContentAsync(CancellationToken cancellationToken)
     {
-        await database.Words
-            .Where(word => word.Content != null)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(word => word.Content, (string?)null), cancellationToken);
+        await database.UserWords
+            .Where(userWord => userWord.Content != null)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(userWord => userWord.Content, (string?)null), cancellationToken);
     }
 
     /// <summary>Records one answer of the Learner: Rotation entry, Word counters and Word History, in one transaction.</summary>
     public async Task UpdateWordKnownStatusAsync(Guid wordId, bool isKnown, CancellationToken cancellationToken)
     {
         var now = timeProvider.GetUtcNow();
-        var rotatedWord = await database.RotatedWords.SingleOrDefaultAsync(rotated => rotated.WordId == wordId, cancellationToken)
+        var rotatedWord = await database.RotatedWords.SingleOrDefaultAsync(rotated => rotated.UserWordId == wordId, cancellationToken)
             ?? throw ApiException.NotFound(WORD_NOT_IN_ROTATION);
-        var word = await database.Words.SingleAsync(word => word.Id == wordId, cancellationToken);
+        var userWord = await database.UserWords.SingleAsync(userWord => userWord.Id == wordId, cancellationToken);
 
-        ApplyAnswer(rotatedWord, word, isKnown, now);
-        database.WordHistories.Add(new WordHistory { WordId = wordId, IsKnown = isKnown, Date = now });
+        ApplyAnswer(rotatedWord, userWord, isKnown, now);
+        database.WordHistories.Add(new WordHistory { UserWordId = wordId, IsKnown = isKnown, Date = now });
 
         // One SaveChanges writes all three changes in one transaction.
         await database.SaveChangesAsync(cancellationToken);
@@ -128,11 +128,11 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
     /// <summary>Sets the reinforcement flag and takes the Word out of the Rotation, in one transaction.</summary>
     public async Task UpdateIsReinforcementAsync(Guid wordId, bool isReinforcement, CancellationToken cancellationToken)
     {
-        var word = await database.Words.SingleOrDefaultAsync(word => word.Id == wordId, cancellationToken)
+        var userWord = await database.UserWords.SingleOrDefaultAsync(userWord => userWord.Id == wordId, cancellationToken)
             ?? throw ApiException.NotFound(WORD_NOT_FOUND);
-        var rotatedWord = await database.RotatedWords.SingleOrDefaultAsync(rotated => rotated.WordId == wordId, cancellationToken);
+        var rotatedWord = await database.RotatedWords.SingleOrDefaultAsync(rotated => rotated.UserWordId == wordId, cancellationToken);
 
-        word.IsReinforcement = isReinforcement;
+        userWord.IsReinforcement = isReinforcement;
         if (rotatedWord is not null)
         {
             database.RotatedWords.Remove(rotatedWord);
@@ -142,10 +142,10 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
         await database.SaveChangesAsync(cancellationToken);
     }
 
-    private static void ApplyAnswer(RotatedWord rotatedWord, Word word, bool isKnown, DateTimeOffset now)
+    private static void ApplyAnswer(RotatedWord rotatedWord, UserWord userWord, bool isKnown, DateTimeOffset now)
     {
         rotatedWord.LastShownDate = now;
-        word.ShownCount++;
+        userWord.ShownCount++;
 
         if (!isKnown)
         {
@@ -154,8 +154,8 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
         }
 
         rotatedWord.Counter++;
-        word.KnownCount++;
-        word.IsKnown = true;
+        userWord.KnownCount++;
+        userWord.IsKnown = true;
     }
 
     private async Task<RotationSettings> ReadRotationSettingsAsync(CancellationToken cancellationToken)
@@ -194,18 +194,18 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
             return;
         }
 
-        var wordIds = await TopUpCandidates(missingCount).ToListAsync(cancellationToken);
-        database.RotatedWords.AddRange(wordIds.Select(wordId => new RotatedWord { WordId = wordId, Counter = FIRST_COUNTER }));
+        var userWordIds = await TopUpCandidates(missingCount).ToListAsync(cancellationToken);
+        database.RotatedWords.AddRange(userWordIds.Select(userWordId => new RotatedWord { UserWordId = userWordId, Counter = FIRST_COUNTER }));
         await database.SaveChangesAsync(cancellationToken);
     }
 
     private IQueryable<Guid> TopUpCandidates(int count) =>
-        database.Words.AsNoTracking()
-            .Where(word => !word.IsKnown || word.IsReinforcement)
-            .Where(word => !database.RotatedWords.Any(rotated => rotated.WordId == word.Id))
-            .OrderBy(word => EF.Functions.Random())
+        database.UserWords.AsNoTracking()
+            .Where(userWord => !userWord.IsKnown || userWord.IsReinforcement)
+            .Where(userWord => !database.RotatedWords.Any(rotated => rotated.UserWordId == userWord.Id))
+            .OrderBy(userWord => EF.Functions.Random())
             .Take(count)
-            .Select(word => word.Id);
+            .Select(userWord => userWord.Id);
 
     // A Reinforced Word waits ReinforcementPeriod; any other Word waits Counter * RotationPeriod.
     // Never shown Words come first, then the oldest shown, then by Name; the Id makes the order unique.
@@ -216,7 +216,7 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
 
         return RotationRows()
             .Where(row => row.Rotated.LastShownDate == null
-                || (row.Word.IsReinforcement
+                || (row.UserWord.IsReinforcement
                     ? row.Rotated.LastShownDate <= reinforcedDueBefore
                     : row.Rotated.LastShownDate.Value.AddMinutes(row.Rotated.Counter * rotationPeriod) <= date))
             .OrderBy(row => row.Rotated.LastShownDate != null)
@@ -225,11 +225,12 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
             .ThenBy(row => row.Word.Id);
     }
 
-    // Every Word in the Rotation, next to its Rotation entry.
+    // Every Word of the current User that is in the Rotation, next to its UserWord and Rotation entry.
     private IQueryable<RotationRow> RotationRows() =>
-        from word in database.Words.AsNoTracking()
-        join rotated in database.RotatedWords on word.Id equals rotated.WordId
-        select new RotationRow { Word = word, Rotated = rotated };
+        from userWord in database.UserWords.AsNoTracking()
+        join word in database.Words on userWord.WordId equals word.Id
+        join rotated in database.RotatedWords on userWord.Id equals rotated.UserWordId
+        select new RotationRow { Word = word, UserWord = userWord, Rotated = rotated };
 
     private async Task<IReadOnlyList<CardWord>> GetCardWordsAsync(Guid[] wordIds, CancellationToken cancellationToken)
     {
@@ -244,7 +245,7 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
     }
 
     private IQueryable<CardWord> CardWords(Guid[] wordIds) =>
-        RotationRows().Where(row => wordIds.Contains(row.Word.Id)).Select(TO_CARD_WORD);
+        RotationRows().Where(row => wordIds.Contains(row.UserWord.Id)).Select(TO_CARD_WORD);
 
     // Returns each id once, in the order it was given.
     private static Guid[] ParseWordIds(string? wordIds)
@@ -267,10 +268,11 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
     private IQueryable<FilteredWord> FilteredWords(WordFilter filter)
     {
         var query =
-            from word in database.Words.AsNoTracking()
-            join rotated in database.RotatedWords on word.Id equals rotated.WordId into rotation
+            from userWord in database.UserWords.AsNoTracking()
+            join word in database.Words on userWord.WordId equals word.Id
+            join rotated in database.RotatedWords on userWord.Id equals rotated.UserWordId into rotation
             from rotated in rotation.DefaultIfEmpty()
-            select new { Word = word, Rotated = rotated };
+            select new { Word = word, UserWord = userWord, Rotated = rotated };
 
         if (filter.Name is not null)
         {
@@ -283,12 +285,12 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
 
         if (filter.IsReinforcement is bool isReinforcement)
         {
-            query = query.Where(row => row.Word.IsReinforcement == isReinforcement);
+            query = query.Where(row => row.UserWord.IsReinforcement == isReinforcement);
         }
 
         if (filter.IsKnown is bool isKnown)
         {
-            query = query.Where(row => row.Word.IsKnown == isKnown);
+            query = query.Where(row => row.UserWord.IsKnown == isKnown);
         }
 
         if (filter.IsRotated is bool isRotated)
@@ -299,13 +301,13 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
         return query
             .OrderBy(row => row.Word.Name)
             .Select(row => new FilteredWord(
-                row.Word.Id,
+                row.UserWord.Id,
                 row.Word.Name,
-                row.Word.IsReinforcement,
-                row.Word.IsKnown,
+                row.UserWord.IsReinforcement,
+                row.UserWord.IsKnown,
                 row.Rotated!.LastShownDate,
-                row.Word.ShownCount,
-                row.Word.KnownCount,
+                row.UserWord.ShownCount,
+                row.UserWord.KnownCount,
                 row.Rotated != null,
                 (int?)row.Rotated!.Counter));
     }
@@ -320,6 +322,8 @@ public sealed class WordService(FuXiDbContext database, TimeProvider timeProvide
     private sealed class RotationRow
     {
         public required Word Word { get; init; }
+
+        public required UserWord UserWord { get; init; }
 
         public required RotatedWord Rotated { get; init; }
     }

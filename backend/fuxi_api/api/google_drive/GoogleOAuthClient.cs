@@ -36,7 +36,8 @@ public sealed class GoogleOAuthClient(HttpClient httpClient)
 
         var answer = await response.Content.ReadFromJsonAsync<TokenAnswer>(cancellationToken);
 
-        return new GoogleTokens(answer?.AccessToken ?? string.Empty, answer?.RefreshToken ?? string.Empty, answer?.Scope ?? string.Empty);
+        return new GoogleTokens(
+            answer?.AccessToken ?? string.Empty, answer?.RefreshToken ?? string.Empty, answer?.Scope ?? string.Empty, answer?.IdToken ?? string.Empty);
     }
 
     /// <summary>The email of the signed-in account, or null when Drive gives none.</summary>
@@ -55,7 +56,8 @@ public sealed class GoogleOAuthClient(HttpClient httpClient)
     private sealed record TokenAnswer(
         [property: JsonPropertyName("access_token")] string? AccessToken,
         [property: JsonPropertyName("refresh_token")] string? RefreshToken,
-        [property: JsonPropertyName("scope")] string? Scope);
+        [property: JsonPropertyName("scope")] string? Scope,
+        [property: JsonPropertyName("id_token")] string? IdToken);
 
     private sealed record AboutAnswer([property: JsonPropertyName("user")] AboutUser? User);
 
@@ -63,4 +65,4 @@ public sealed class GoogleOAuthClient(HttpClient httpClient)
 }
 
 /// <summary>What Google gives after a code exchange. A missing value is empty.</summary>
-public sealed record GoogleTokens(string AccessToken, string RefreshToken, string Scope);
+public sealed record GoogleTokens(string AccessToken, string RefreshToken, string Scope, string IdToken);

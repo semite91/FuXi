@@ -5,6 +5,10 @@ public static class ApiRoutes
 {
     public const string PREFIX = "/api";
 
+    public const string GOOGLE_LOGIN_START = PREFIX + "/GoogleLoginStart";
+    public const string GOOGLE_LOGIN_CALLBACK = PREFIX + "/GoogleLoginCallback";
+    public const string GET_CURRENT_USER = PREFIX + "/GetCurrentUser";
+
     public const string GET_CARD_WORDS = PREFIX + "/GetCardWords";
     public const string GET_WORDS_BY_ACTIVE = PREFIX + "/GetWordsByActive";
     public const string GET_WORD_HISTORY = PREFIX + "/GetWordHistory";

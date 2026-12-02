@@ -1,0 +1,40 @@
+@import (reference) '../../css/tokens.less';
+
+@user-picture-size: 56px;
+
+.user-header {
+  min-width: 0;
+  padding: @space-small @space-medium;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: @space-xsmall;
+}
+
+.user-header__picture {
+  flex: none;
+  width: @user-picture-size;
+  height: @user-picture-size;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--color-border);
+
+  &--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: @font-family-display;
+    font-size: var(--font-size-large);
+    font-weight: @font-weight-strong;
+    background: var(--color-hover);
+  }
+}
+
+.user-header__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: @font-family-display;
+  font-weight: @font-weight-strong;
+}
