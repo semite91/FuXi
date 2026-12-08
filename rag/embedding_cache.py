@@ -94,3 +94,14 @@ def _by_key(keys: Sequence[str], embeddings: Any) -> dict[str, array]:
     if embeddings is None:
         return {}
     return {key: array(VECTOR_TYPE_CODE, vector) for key, vector in zip(keys, embeddings)}
+
+
+IMPORT_BATCH_SIZE = 500
+
+
+def import_vectors(client: ClientAPI, identity: str | None, hashes: Sequence[str], vectors: Sequence[Vector]) -> None:
+    """Puts vectors made elsewhere (by the hash of their text) into the progress collection, where the next build finds them."""
+    progress = _open_progress(client, identity)
+    for start in range(0, len(hashes), IMPORT_BATCH_SIZE):
+        end = start + IMPORT_BATCH_SIZE
+        progress.upsert(ids=list(hashes[start:end]), embeddings=[list(map(float, v)) for v in vectors[start:end]])
