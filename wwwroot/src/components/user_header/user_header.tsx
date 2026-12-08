@@ -7,7 +7,7 @@ interface UserHeaderProps {
   picture: string | null;
 }
 
-/** The picture and the name of the logged-in user, one under the other, at the top of the menu. */
+/** The picture and the name of the logged-in user, side by side, above a line at the top of the menu. */
 const UserHeader = ({ name, picture }: UserHeaderProps) => {
   const [hasPictureFailed, setHasPictureFailed] = useState(false);
   const showsPicture = picture !== null && picture !== '' && !hasPictureFailed;
