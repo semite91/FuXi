@@ -22,6 +22,7 @@ logs/
 
 # RAG engine data
 rag/chroma_data/
+rag/batch/
 rag/secrets/
 rag/data/
 .cache/
