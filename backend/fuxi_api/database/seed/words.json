@@ -1,0 +1,5757 @@
+[
+    {
+        "id": "822c762b-82be-46ac-97ca-f9b61c059b2a",
+        "name": "a decline in student numbers",
+        "translation": "öğrenci sayısında düşüş"
+    },
+    {
+        "id": "31a25ffd-85f2-44c0-9a62-7f41f3ff8764",
+        "name": "a means of sth",
+        "translation": "... aracı, ... yöntemi"
+    },
+    {
+        "id": "2d50c700-c7b0-4f03-a578-1e239f168a75",
+        "name": "a pound or two",
+        "translation": "bir iki pound"
+    },
+    {
+        "id": "fdbc83cb-a808-42ef-b6bf-b98fdd3e47b3",
+        "name": "a range of sth",
+        "translation": "bir dizi ..."
+    },
+    {
+        "id": "f399a298-b298-4a8f-8296-8d32bd3be6d1",
+        "name": "a rise in the number of visitors",
+        "translation": "ziyaretçi sayısında artış"
+    },
+    {
+        "id": "0906f286-944d-40aa-a580-949b235100d6",
+        "name": "a wide range of sth",
+        "translation": "çok çeşitli ..."
+    },
+    {
+        "id": "f26e734f-a138-4119-afe7-dd337c663229",
+        "name": "abolish",
+        "translation": "kaldırmak"
+    },
+    {
+        "id": "303f7c86-987c-4215-a917-0b7ea6504d23",
+        "name": "abortion",
+        "translation": "kürtaj"
+    },
+    {
+        "id": "63daf8f9-aaf0-4000-8e34-9021cdc3951b",
+        "name": "absence",
+        "translation": "yokluk"
+    },
+    {
+        "id": "eb3311ac-ba53-4d2e-8632-e8dc1abd863b",
+        "name": "absent",
+        "translation": "bulunmayan, devamsız"
+    },
+    {
+        "id": "fce12d16-7963-484d-9580-957f21701029",
+        "name": "abundance",
+        "translation": "bol miktar, bolluk"
+    },
+    {
+        "id": "cec1a3d9-f7f4-4a47-9829-2055fd7a0d09",
+        "name": "abuse",
+        "translation": "istismar etmek, kötüye kullanmak"
+    },
+    {
+        "id": "af029b0d-6e0a-4dc3-8a8f-627ec7085a68",
+        "name": "accelerate",
+        "translation": "hızlandırmak"
+    },
+    {
+        "id": "0aedeed1-e7fb-47fd-bd94-73eeef3af4a9",
+        "name": "accommodate",
+        "translation": "yer sağlamak, uyum sağlamak"
+    },
+    {
+        "id": "34111eae-ef80-461c-bbd1-4891d286c575",
+        "name": "accomplish",
+        "translation": "başarmak, tamamlamak"
+    },
+    {
+        "id": "80c0cbfe-41b0-40bb-8b9b-cb999c2542d7",
+        "name": "accountability",
+        "translation": "hesap verebilirlik"
+    },
+    {
+        "id": "da580d40-e6b6-4980-9f86-262b5601627c",
+        "name": "accountable",
+        "translation": "hesap verebilir"
+    },
+    {
+        "id": "d481ed04-2d9a-4f59-bcea-6fb2fe736861",
+        "name": "accumulate",
+        "translation": "biriktirmek, birikmek"
+    },
+    {
+        "id": "fcc1aebf-01ca-4e41-8119-2ff3fc5f9186",
+        "name": "accusation",
+        "translation": "suçlama"
+    },
+    {
+        "id": "924d2eaf-c4e8-488c-abe7-2e4765ed3c8c",
+        "name": "accused",
+        "translation": "sanık, suçlanan"
+    },
+    {
+        "id": "4c3a0ce7-a4d5-4582-a887-1579c644da9a",
+        "name": "acquisition",
+        "translation": "edinme, satın alma"
+    },
+    {
+        "id": "b4baa94e-a72b-4728-9110-bf73efd5695b",
+        "name": "acre",
+        "translation": "akre (alan ölçüsü)"
+    },
+    {
+        "id": "896c6dc9-e5f6-4371-a4c1-5fd9ad6d8952",
+        "name": "acute",
+        "translation": "şiddetli, akut"
+    },
+    {
+        "id": "cdc9c185-b964-4296-a661-f09d4d9b06bd",
+        "name": "adaptation",
+        "translation": "uyarlama, adaptasyon"
+    },
+    {
+        "id": "590ccfef-adc2-4072-a994-fd7a98f56e6e",
+        "name": "adequate",
+        "translation": "yeterli"
+    },
+    {
+        "id": "79eb6fbf-c6cc-4037-8b53-33d2294eb282",
+        "name": "adhere",
+        "translation": "bağlı kalmak, yapışmak"
+    },
+    {
+        "id": "0125cd20-aeb5-4513-b51a-1f108367d60a",
+        "name": "adjacent",
+        "translation": "bitişik, komşu"
+    },
+    {
+        "id": "00702888-ae7f-446a-a99e-67506a7a18ab",
+        "name": "administer",
+        "translation": "yönetmek, uygulamak"
+    },
+    {
+        "id": "1086c0d6-1715-42a1-a72b-94d6d7801814",
+        "name": "administrative",
+        "translation": "idari"
+    },
+    {
+        "id": "f77cf8a9-e80b-40da-a93b-ee8760c1ae1c",
+        "name": "administrator",
+        "translation": "yönetici"
+    },
+    {
+        "id": "da592f1e-cda4-4603-8024-2f2586262809",
+        "name": "admission",
+        "translation": "kabul, giriş"
+    },
+    {
+        "id": "aa209a45-5143-4027-b9cd-dd17919405e8",
+        "name": "adolescent",
+        "translation": "ergen"
+    },
+    {
+        "id": "bd6e6839-0991-4375-be87-71157cfbb35b",
+        "name": "adverse",
+        "translation": "olumsuz, ters"
+    },
+    {
+        "id": "1d87899f-75ba-4ff8-aa3d-715e5c8f4e38",
+        "name": "advocate",
+        "translation": "savunmak, savunucu"
+    },
+    {
+        "id": "5bcbe3de-d1f4-450e-9ea9-84c36601926b",
+        "name": "aide",
+        "translation": "yardımcı"
+    },
+    {
+        "id": "6dcd55e7-8795-4e04-b3e3-d56b53421241",
+        "name": "albeit",
+        "translation": "... olsa da"
+    },
+    {
+        "id": "0a156303-b156-4e26-a1a2-26d7e393a57f",
+        "name": "all the more",
+        "translation": "daha da fazla"
+    },
+    {
+        "id": "282ecb48-6622-4613-8195-6e813aa3cc0a",
+        "name": "allegation",
+        "translation": "iddia, suçlama"
+    },
+    {
+        "id": "91b67f58-d374-4aaf-ba57-ef9eac7b4685",
+        "name": "allege",
+        "translation": "iddia etmek"
+    },
+    {
+        "id": "5a5f46ce-7007-4c2c-94ac-6144fc7f26a4",
+        "name": "allegedly",
+        "translation": "iddialara göre"
+    },
+    {
+        "id": "1b0dcdcb-9850-42a6-a1a1-a3bad8154217",
+        "name": "alliance",
+        "translation": "ittifak, birlik"
+    },
+    {
+        "id": "7c44decc-687e-4c73-9d34-6ee02c481ba0",
+        "name": "allocate",
+        "translation": "tahsis etmek, paylaştırmak"
+    },
+    {
+        "id": "06115cce-1c0f-4fac-9526-a99ffe1acdfb",
+        "name": "allocation",
+        "translation": "tahsis, paylaştırma"
+    },
+    {
+        "id": "42ca4d45-5675-472f-982c-6014efdece85",
+        "name": "allowance",
+        "translation": "ödenek, harçlık"
+    },
+    {
+        "id": "bc1b0260-614a-42c9-ab4c-39fdce963018",
+        "name": "ally",
+        "translation": "müttefik"
+    },
+    {
+        "id": "38c8bca6-173b-4862-9235-b94e3ba2d8cb",
+        "name": "alongside",
+        "translation": "yanında, yanı sıra"
+    },
+    {
+        "id": "b3bdcffd-b0c0-4373-9a79-fd5d7efee5b7",
+        "name": "amend",
+        "translation": "değiştirmek, düzeltmek"
+    },
+    {
+        "id": "d6e68cb3-6773-4259-8150-9fcee25fcde8",
+        "name": "amendment",
+        "translation": "değişiklik, düzeltme"
+    },
+    {
+        "id": "ef8d7fda-a7c1-4ce3-8d9d-ad14bee2e0dc",
+        "name": "amusing",
+        "translation": "eğlenceli"
+    },
+    {
+        "id": "23469206-5b9d-44c7-b64f-43973543fa6f",
+        "name": "anchor",
+        "translation": "çapa, sunucu"
+    },
+    {
+        "id": "293df6c6-3afa-4170-87ff-420bcb0959a2",
+        "name": "apart from",
+        "translation": "... dışında, yanı sıra"
+    },
+    {
+        "id": "9492515b-d0a5-4ccc-b422-d0e106b157f5",
+        "name": "appealing",
+        "translation": "çekici, cazip"
+    },
+    {
+        "id": "5041a8b0-92b0-4018-b9ae-40e92d32ce3f",
+        "name": "appetite",
+        "translation": "iştah"
+    },
+    {
+        "id": "d0cd6571-cdd8-4dc6-b72f-733bc28e33a7",
+        "name": "applaud",
+        "translation": "alkışlamak"
+    },
+    {
+        "id": "13f51f00-d67c-4fcf-b918-d4155714aac1",
+        "name": "arguably",
+        "translation": "muhtemelen, tartışmaya açık biçimde"
+    },
+    {
+        "id": "e4026ec2-9df9-48d0-8642-ee1b7615c6ee",
+        "name": "artwork",
+        "translation": "sanat eseri"
+    },
+    {
+        "id": "6d845fca-4b56-4a78-9371-359bcce8846a",
+        "name": "as far as sb/sth is concerned",
+        "translation": "... açısından, ... söz konusu olduğunda"
+    },
+    {
+        "id": "27d3f83d-1e64-4157-9958-660301da9249",
+        "name": "as follows…",
+        "translation": "şöyle"
+    },
+    {
+        "id": "2018ac88-a21f-4154-9264-fc1cbbcc5829",
+        "name": "as for sb/sth",
+        "translation": "...ya gelince"
+    },
+    {
+        "id": "dcbfee68-606a-4a7b-9baa-562a34389db8",
+        "name": "as of…",
+        "translation": "... itibarıyla"
+    },
+    {
+        "id": "7df27e72-e05f-4902-ac8d-3109ec1c2f05",
+        "name": "as opposed to",
+        "translation": "...nın aksine"
+    },
+    {
+        "id": "0b8aad16-3201-405b-abb3-1ec4e0d3ac58",
+        "name": "as such",
+        "translation": "bu hâliyle"
+    },
+    {
+        "id": "a17c023b-d4b0-46b1-8e50-777dea97f27a",
+        "name": "as though…",
+        "translation": "sanki"
+    },
+    {
+        "id": "a77d9c89-747a-46de-8b21-257aaef9ec1b",
+        "name": "as to how…",
+        "translation": "nasıl olduğuna ilişkin"
+    },
+    {
+        "id": "6562be6e-d6a7-4d7f-bf89-ad970935e608",
+        "name": "as to sth",
+        "translation": "... hakkında"
+    },
+    {
+        "id": "f49387b4-feab-4b96-ae76-415a511d0062",
+        "name": "as to whether…",
+        "translation": "olup olmadığına ilişkin"
+    },
+    {
+        "id": "382e4caa-6aa8-4693-93df-1754e6c54702",
+        "name": "aside",
+        "translation": "bir kenara, dışında"
+    },
+    {
+        "id": "424c2dc3-f3bb-4958-ae18-1689c7900d57",
+        "name": "aspiration",
+        "translation": "hedef, özlem"
+    },
+    {
+        "id": "7ece0e3f-d5e0-49e1-8984-90dc460b78bb",
+        "name": "aspire",
+        "translation": "hedeflemek, arzulamak"
+    },
+    {
+        "id": "02aa0343-3df5-4202-9b01-54a645235b27",
+        "name": "asylum",
+        "translation": "sığınma, iltica"
+    },
+    {
+        "id": "4540b143-942e-4fda-a13f-0c6b14217fea",
+        "name": "at the expense of sb/sth",
+        "translation": "... pahasına"
+    },
+    {
+        "id": "5fff6e25-68e8-49b7-bc40-48e93e832e51",
+        "name": "attain",
+        "translation": "ulaşmak, elde etmek"
+    },
+    {
+        "id": "2e866aa1-3a8d-4fcb-9886-89c783e1d2a8",
+        "name": "auction",
+        "translation": "açık artırma"
+    },
+    {
+        "id": "ac8742e8-9044-401f-ba04-27bd18ab1e40",
+        "name": "audit",
+        "translation": "denetim"
+    },
+    {
+        "id": "43ea1bc0-98f8-4f10-854a-d63de8799ca1",
+        "name": "autonomy",
+        "translation": "özerklik"
+    },
+    {
+        "id": "b307c109-c09b-460d-9356-2683dd4530ff",
+        "name": "back and forth",
+        "translation": "ileri geri"
+    },
+    {
+        "id": "3f851025-b422-4b35-8b34-555bf5d177ff",
+        "name": "back sb/sth up",
+        "translation": "...yı desteklemek"
+    },
+    {
+        "id": "e3c6d88e-35a2-4293-9065-fe6b8d854a0f",
+        "name": "backdrop",
+        "translation": "arka plan"
+    },
+    {
+        "id": "3b97d27c-7ec1-4423-8cb3-1cac46f62cd8",
+        "name": "backing",
+        "translation": "destek"
+    },
+    {
+        "id": "761f021b-7394-4bd8-b06c-1243dbef1eac",
+        "name": "bail",
+        "translation": "kefalet"
+    },
+    {
+        "id": "4afd6328-aae8-4d74-86f8-4564cc8e1424",
+        "name": "ballot",
+        "translation": "oy pusulası"
+    },
+    {
+        "id": "bb259dd6-6688-46a5-b1c1-c779b04ef68b",
+        "name": "bare",
+        "translation": "çıplak, yalın"
+    },
+    {
+        "id": "342dd04c-456e-4886-906a-c798d12bd32f",
+        "name": "bargain",
+        "translation": "pazarlık, kelepir"
+    },
+    {
+        "id": "688f84f3-aee8-426c-826d-3fcb607a849c",
+        "name": "bass",
+        "translation": "bas (müzik), levrek"
+    },
+    {
+        "id": "467f5686-088c-4949-ab87-c7ac5cbaed0f",
+        "name": "be derived from sth",
+        "translation": "...dan türetilmek"
+    },
+    {
+        "id": "5762dab2-a50b-4aa8-8096-a320e5b0c71d",
+        "name": "beam",
+        "translation": "kiriş, ışın"
+    },
+    {
+        "id": "bec304d1-05e9-4f55-aa6f-642474553c52",
+        "name": "bear in mind that…",
+        "translation": "... olduğunu akılda tutmak"
+    },
+    {
+        "id": "7fbc03f8-83d9-4dd4-8eec-1487da7800d4",
+        "name": "bear sb/sth in mind",
+        "translation": "...yı akılda tutmak"
+    },
+    {
+        "id": "ce00d5a2-34ba-47d9-8a1a-ebbe54a18601",
+        "name": "beast",
+        "translation": "canavar"
+    },
+    {
+        "id": "1cc6e948-c7de-47ce-bad8-2e1bb6ed18db",
+        "name": "behalf",
+        "translation": "adına"
+    },
+    {
+        "id": "be9392ef-ba0a-48ca-8568-efb08842ad65",
+        "name": "beloved",
+        "translation": "sevgili"
+    },
+    {
+        "id": "7a88085a-8015-4549-9b3c-9a95a4571abf",
+        "name": "beneath",
+        "translation": "altında"
+    },
+    {
+        "id": "75ae01c3-1a08-4bb3-9552-6265469a8ee9",
+        "name": "beneficial",
+        "translation": "faydalı"
+    },
+    {
+        "id": "31929e81-9350-4911-a15c-a0b778d51f87",
+        "name": "beneficiary",
+        "translation": "yararlanıcı, lehtar"
+    },
+    {
+        "id": "d648ce7a-cc2d-4e25-abb3-4464656cc2fb",
+        "name": "bishop",
+        "translation": "piskopos"
+    },
+    {
+        "id": "93416d26-7061-4247-b4d9-294e290f1faa",
+        "name": "bizarre",
+        "translation": "tuhaf, acayip"
+    },
+    {
+        "id": "84d3dd84-e2ad-4edc-ad66-deb79f35dd76",
+        "name": "boast",
+        "translation": "övünmek"
+    },
+    {
+        "id": "e15e608d-b036-403b-9536-f9cd2792f8ed",
+        "name": "bolster",
+        "translation": "güçlendirmek, desteklemek"
+    },
+    {
+        "id": "dddc6dbb-5546-41ad-bdaf-daa71d9f7593",
+        "name": "bout",
+        "translation": "dönem, karşılaşma"
+    },
+    {
+        "id": "9af4a8aa-8a07-4823-a9cb-c6f51814fcf1",
+        "name": "breach",
+        "translation": "ihlal, gedik"
+    },
+    {
+        "id": "cb877562-cc33-4b23-9826-b350a20aef29",
+        "name": "breakdown",
+        "translation": "arıza, çöküş, döküm"
+    },
+    {
+        "id": "52d2991f-57ca-4421-beb6-f6863829e654",
+        "name": "broadband",
+        "translation": "geniş bant"
+    },
+    {
+        "id": "568f058e-90d1-48ae-b487-f3284e661f47",
+        "name": "broadly",
+        "translation": "genel olarak"
+    },
+    {
+        "id": "751397b9-14ff-44d5-ac42-6be4147f3356",
+        "name": "buffer",
+        "translation": "tampon, ara bellek"
+    },
+    {
+        "id": "c9ced2b4-bc08-486a-a7e9-3b1768adbcaa",
+        "name": "burial",
+        "translation": "defin"
+    },
+    {
+        "id": "29a8435f-b4cc-4fef-88e7-2e59b11d6788",
+        "name": "burst",
+        "translation": "patlamak, patlama"
+    },
+    {
+        "id": "716fcd99-df2f-42a4-8957-5d5f28712718",
+        "name": "buzz",
+        "translation": "vızıltı, heyecan"
+    },
+    {
+        "id": "fbcd93ad-7e26-4ed7-a65e-99ae9b31c047",
+        "name": "by means of sth",
+        "translation": "... aracılığıyla"
+    },
+    {
+        "id": "52b175da-499f-468e-a8d2-32d8d1acb720",
+        "name": "by no means",
+        "translation": "kesinlikle ... değil"
+    },
+    {
+        "id": "784a6fb4-6c40-439a-aea6-28dea7434ba0",
+        "name": "by now",
+        "translation": "şimdiye kadar"
+    },
+    {
+        "id": "1e3bc808-1bc4-4516-a7b1-b8e24aff553f",
+        "name": "by the end of sth",
+        "translation": "...nın sonuna kadar"
+    },
+    {
+        "id": "6953928a-099c-4c37-8962-169bbed68d34",
+        "name": "canvas",
+        "translation": "tuval"
+    },
+    {
+        "id": "bc3f5378-ee9a-4127-8bd9-78d90cdb19a6",
+        "name": "caption",
+        "translation": "altyazı, açıklama"
+    },
+    {
+        "id": "7384f164-d72f-4297-ace7-ac2e6f57503f",
+        "name": "cater",
+        "translation": "ikram sağlamak, ihtiyaçları karşılamak"
+    },
+    {
+        "id": "2b243524-5b77-4d3b-8b19-72843ac28028",
+        "name": "cease",
+        "translation": "sona ermek, durdurmak"
+    },
+    {
+        "id": "bc868ca8-c745-401d-9c2f-61799b893f05",
+        "name": "chamber",
+        "translation": "oda, meclis"
+    },
+    {
+        "id": "75669f2a-352b-4b34-98cd-f07544220a96",
+        "name": "charter",
+        "translation": "kuruluş belgesi, kiralamak"
+    },
+    {
+        "id": "a575b8a4-5a5f-422b-ac12-49a572b1807d",
+        "name": "choir",
+        "translation": "koro"
+    },
+    {
+        "id": "3cb71469-2cb8-4709-9a08-38a2e244128b",
+        "name": "chunk",
+        "translation": "parça"
+    },
+    {
+        "id": "eee0c318-455b-4696-8f8f-d3053a1f4128",
+        "name": "circuit",
+        "translation": "devre, tur"
+    },
+    {
+        "id": "716e7b99-983f-42bd-9b0a-220586910cd3",
+        "name": "circulate",
+        "translation": "dolaşmak, dağıtmak"
+    },
+    {
+        "id": "d88a9e0e-f823-4145-b8cd-b3753ac25c9c",
+        "name": "circulation",
+        "translation": "dolaşım, tiraj"
+    },
+    {
+        "id": "cc1e10a3-a9b5-41c2-b0f8-3aa36a461bab",
+        "name": "civic",
+        "translation": "sivil, yurttaşlıkla ilgili"
+    },
+    {
+        "id": "3db9d688-bf5c-40ab-a49f-e409eb9b0e03",
+        "name": "clash",
+        "translation": "çatışma"
+    },
+    {
+        "id": "96cbd797-00d6-457d-babd-08fad3abb0cf",
+        "name": "clean sth up",
+        "translation": "...yı temizlemek"
+    },
+    {
+        "id": "3430dd35-dd1c-490f-b649-f3dbaf844836",
+        "name": "clean up",
+        "translation": "temizlemek"
+    },
+    {
+        "id": "aca585f7-e6d2-45ea-94f5-99f989c649d4",
+        "name": "click on sth",
+        "translation": "...ya tıklamak"
+    },
+    {
+        "id": "a4d8900e-feac-4cce-acf3-4915aeaed17b",
+        "name": "cling",
+        "translation": "sıkıca tutunmak"
+    },
+    {
+        "id": "fa664ad2-54d5-4dd7-9c73-54ee48df81e1",
+        "name": "closure",
+        "translation": "kapanış, kapatma"
+    },
+    {
+        "id": "8353fac0-67f5-47f0-a7c4-04e0a4f49ff5",
+        "name": "coastal",
+        "translation": "kıyıdaki"
+    },
+    {
+        "id": "dce440d8-47a4-4cc6-84e1-05eab3704ba0",
+        "name": "coincide",
+        "translation": "çakışmak, aynı zamana denk gelmek"
+    },
+    {
+        "id": "a11106c7-11e5-4e12-affb-6f408dde9a0a",
+        "name": "combat",
+        "translation": "mücadele etmek, savaşmak"
+    },
+    {
+        "id": "64a3d561-d49e-4a1e-839b-177106030448",
+        "name": "come up with sth",
+        "translation": "... bulmak, ortaya atmak"
+    },
+    {
+        "id": "be0688f7-238a-4555-8f02-67bcea3d95ed",
+        "name": "commence",
+        "translation": "başlamak"
+    },
+    {
+        "id": "3d376815-a3dc-4044-9292-d96ab79f1451",
+        "name": "commentary",
+        "translation": "yorum"
+    },
+    {
+        "id": "46365bd2-299e-4fec-bb5c-4541431cae5b",
+        "name": "commodity",
+        "translation": "emtia, ticari mal"
+    },
+    {
+        "id": "4db5eb4f-fdab-4fac-8694-f0d491041cd2",
+        "name": "compassion",
+        "translation": "şefkat"
+    },
+    {
+        "id": "f7bd9cfd-d1e5-4543-8e83-cab77878ba7e",
+        "name": "compel",
+        "translation": "zorlamak"
+    },
+    {
+        "id": "617a5502-179c-4582-bca5-0c5d0fc7a27d",
+        "name": "compelling",
+        "translation": "ikna edici, etkileyici"
+    },
+    {
+        "id": "3de9008f-793c-4690-aac1-4068b092c363",
+        "name": "comply",
+        "translation": "uyum sağlamak, itaat etmek"
+    },
+    {
+        "id": "e35df330-3014-4700-bba0-69867a64f6de",
+        "name": "comprise",
+        "translation": "içermek, oluşmak"
+    },
+    {
+        "id": "9dd42b0d-ad92-43ae-83c6-b1877bf59cf4",
+        "name": "compromise",
+        "translation": "uzlaşma, taviz"
+    },
+    {
+        "id": "4821f6a3-3730-413f-ad99-90ea06a1ec2a",
+        "name": "compulsory",
+        "translation": "zorunlu"
+    },
+    {
+        "id": "81d8e1bb-72bd-4aae-b050-1a0fff9d13b7",
+        "name": "conceal",
+        "translation": "gizlemek"
+    },
+    {
+        "id": "3d716925-1ab2-44d3-a8d2-7b75e3194219",
+        "name": "concede",
+        "translation": "kabul etmek, taviz vermek"
+    },
+    {
+        "id": "985b8443-ae9a-4073-9e27-751f0578e2b4",
+        "name": "conceive",
+        "translation": "tasarlamak, kavramak"
+    },
+    {
+        "id": "799d807d-ab4d-48c1-8067-8df6499136bf",
+        "name": "concentrate on sth",
+        "translation": "...ya odaklanmak"
+    },
+    {
+        "id": "0009090d-c0ca-457e-91e5-694963e9ee42",
+        "name": "concerned about sth",
+        "translation": "... hakkında endişeli"
+    },
+    {
+        "id": "b089e164-8778-4cde-8658-c40852b66048",
+        "name": "concerned with sth",
+        "translation": "... ile ilgili"
+    },
+    {
+        "id": "bf34f91a-10d9-4b2d-bcb6-b6f3dd68753f",
+        "name": "concession",
+        "translation": "taviz, imtiyaz"
+    },
+    {
+        "id": "bb7451a9-7e00-43be-972f-c36008d52b3a",
+        "name": "condemn",
+        "translation": "kınamak, mahkûm etmek"
+    },
+    {
+        "id": "7535b942-601f-4fa6-9f34-7425a471f347",
+        "name": "confidence in sb/sth",
+        "translation": "...ya güven"
+    },
+    {
+        "id": "18ce0d70-fc34-4a6b-b723-c55485ff19ad",
+        "name": "confine",
+        "translation": "sınırlamak, hapsetmek"
+    },
+    {
+        "id": "c1c8834e-c6fa-4d42-9720-d532985bf96e",
+        "name": "confront",
+        "translation": "yüzleşmek"
+    },
+    {
+        "id": "417a3ff4-8038-4837-8b70-7b0810ec84a7",
+        "name": "confrontation",
+        "translation": "yüzleşme, çatışma"
+    },
+    {
+        "id": "cb590aa7-caf6-4196-a079-6d319fe9772b",
+        "name": "congregation",
+        "translation": "cemaat, topluluk"
+    },
+    {
+        "id": "69d8cec2-b3cb-4f16-b3c7-deea64fd91d1",
+        "name": "congressional",
+        "translation": "kongreye ait"
+    },
+    {
+        "id": "b3037fbd-cbd0-4082-9737-3018e2626765",
+        "name": "conscience",
+        "translation": "vicdan"
+    },
+    {
+        "id": "9797ad8f-55d1-4fb5-b0fc-b05261b8c6cf",
+        "name": "consciousness",
+        "translation": "bilinç"
+    },
+    {
+        "id": "97edeacb-2b6a-4939-b2e3-d537ec7ce75b",
+        "name": "constituency",
+        "translation": "seçim bölgesi, seçmen kitlesi"
+    },
+    {
+        "id": "7acb75c5-efca-4a1f-b618-cb3843c566af",
+        "name": "contemplate",
+        "translation": "derinlemesine düşünmek"
+    },
+    {
+        "id": "97d32bca-8954-45ab-9d2d-39f0baa7eda3",
+        "name": "contempt",
+        "translation": "hor görme, küçümseme"
+    },
+    {
+        "id": "d4997012-7cd5-4d82-ae2d-a4f5441f191d",
+        "name": "contend",
+        "translation": "iddia etmek, mücadele etmek"
+    },
+    {
+        "id": "c5e0f558-cbdb-45e6-b229-421acf12c03f",
+        "name": "contention",
+        "translation": "iddia, çekişme"
+    },
+    {
+        "id": "20cd6801-02cc-4885-8066-61fed9325eea",
+        "name": "contrary",
+        "translation": "aksine, zıt"
+    },
+    {
+        "id": "202ebb55-e6a9-4d72-942a-f9b747c3514f",
+        "name": "control over sb/sth",
+        "translation": "birisi/bir şey üzerinde kontrol"
+    },
+    {
+        "id": "4c5519e5-5a6d-4603-a462-98334c5aa68f",
+        "name": "convey",
+        "translation": "iletmek, aktarmak"
+    },
+    {
+        "id": "bd39aa25-a9f6-4b8d-b967-d2e860e80451",
+        "name": "cope",
+        "translation": "başa çıkmak"
+    },
+    {
+        "id": "4cecd6cb-9f51-4c86-8df5-1226799eb752",
+        "name": "cope with sth",
+        "translation": "... ile başa çıkmak"
+    },
+    {
+        "id": "b21f19c8-428a-4f68-8787-46436c618461",
+        "name": "copper",
+        "translation": "bakır"
+    },
+    {
+        "id": "7d408672-ea0d-4748-96fe-75e40aa6e375",
+        "name": "corporation",
+        "translation": "şirket, kurum"
+    },
+    {
+        "id": "1fd30fe1-a2d5-4cbc-b28f-050f748f5fa9",
+        "name": "correlate",
+        "translation": "ilişkili olmak"
+    },
+    {
+        "id": "52749729-31d1-48c0-8bba-1222edb8a6b4",
+        "name": "correspond",
+        "translation": "karşılık gelmek, yazışmak"
+    },
+    {
+        "id": "b325445d-0130-4449-99e1-faf224d4b2d1",
+        "name": "correspondent",
+        "translation": "muhabir, yazışma arkadaşı"
+    },
+    {
+        "id": "714bbe93-fa79-4829-bc66-2dfa0a3813ca",
+        "name": "corresponding",
+        "translation": "karşılık gelen"
+    },
+    {
+        "id": "665ebfd7-6f09-4899-96fe-36afc2595795",
+        "name": "corrupt",
+        "translation": "yozlaşmış, rüşvetle bozmak"
+    },
+    {
+        "id": "edd42f2c-cd03-448b-adf8-144ce3f19235",
+        "name": "councillor",
+        "translation": "belediye meclisi üyesi"
+    },
+    {
+        "id": "be963a47-06ea-430c-aa9d-70898aece45b",
+        "name": "counselling",
+        "translation": "danışmanlık"
+    },
+    {
+        "id": "7b1d7c9b-091f-4b1e-93bb-c2efda1378eb",
+        "name": "counsellor",
+        "translation": "danışman"
+    },
+    {
+        "id": "ad54ef51-242f-4880-96c7-ebcc34072824",
+        "name": "counterpart",
+        "translation": "muadil, karşılık gelen kişi"
+    },
+    {
+        "id": "638037d5-68c4-4ca3-9899-fb15aebd62c7",
+        "name": "coup",
+        "translation": "darbe"
+    },
+    {
+        "id": "6a91e65b-396e-4b53-9d8c-8aa63d4b4f9f",
+        "name": "courtesy",
+        "translation": "nezaket"
+    },
+    {
+        "id": "c3e39652-8f9b-4a16-b9a7-037a510834de",
+        "name": "crude",
+        "translation": "ham, kaba"
+    },
+    {
+        "id": "6c923256-cf6d-4a86-9c3d-d6ce2b9f01c7",
+        "name": "cruise",
+        "translation": "gemi gezisi, seyretmek"
+    },
+    {
+        "id": "83eef2a6-eb6e-4342-845d-2f46732fa01d",
+        "name": "cue",
+        "translation": "ipucu, işaret"
+    },
+    {
+        "id": "6812aafa-8107-4489-b864-be2e863749c2",
+        "name": "cultivate",
+        "translation": "yetiştirmek, geliştirmek"
+    },
+    {
+        "id": "710b1d0d-d6c8-44ed-af55-7b615fb73412",
+        "name": "curriculum",
+        "translation": "müfredat"
+    },
+    {
+        "id": "8497fbc6-0332-4bf5-8130-43dd65af2dc2",
+        "name": "custody",
+        "translation": "gözaltı, velayet"
+    },
+    {
+        "id": "1258b752-878b-40ff-9d81-c415a8ca4841",
+        "name": "dam",
+        "translation": "baraj"
+    },
+    {
+        "id": "1f3b1b7d-dbde-4b92-aa7c-cf7806be1a6d",
+        "name": "debris",
+        "translation": "moloz, enkaz"
+    },
+    {
+        "id": "6219c958-f139-4b48-b6e9-07f5ebe6a9a1",
+        "name": "debut",
+        "translation": "ilk sahneye çıkış"
+    },
+    {
+        "id": "684fc38d-9f5c-45d6-ad56-be459eaf3c63",
+        "name": "decisive",
+        "translation": "belirleyici, kesin"
+    },
+    {
+        "id": "8c5ec970-082a-4404-a986-101a9f5e867e",
+        "name": "deck",
+        "translation": "güverte, deste"
+    },
+    {
+        "id": "d259c1ff-0819-489e-8a11-3c7ddaf02241",
+        "name": "decline in sth",
+        "translation": "...da düşüş"
+    },
+    {
+        "id": "c6fd18e4-7658-422c-a89f-80b939f4f801",
+        "name": "deed",
+        "translation": "eylem, tapu"
+    },
+    {
+        "id": "e35934ba-9dfc-460d-b1bc-87e726ea9044",
+        "name": "deem",
+        "translation": "saymak, kabul etmek"
+    },
+    {
+        "id": "1502bbaf-2bd1-4750-ac74-befef9adc869",
+        "name": "deficit",
+        "translation": "açık, eksiklik"
+    },
+    {
+        "id": "b338951c-c540-4b7d-98cb-351fea4d934e",
+        "name": "defy",
+        "translation": "karşı gelmek, meydan okumak"
+    },
+    {
+        "id": "73d132b1-ce7e-4bf4-8a2b-8d7a0abae933",
+        "name": "delicate",
+        "translation": "narin, hassas"
+    },
+    {
+        "id": "db2a35ab-a316-4537-9403-ef2f19812860",
+        "name": "denial",
+        "translation": "inkâr"
+    },
+    {
+        "id": "981457c5-c6cd-43c6-ad1e-a49aa79f5c9e",
+        "name": "denounce",
+        "translation": "şiddetle kınamak"
+    },
+    {
+        "id": "b982a9f8-5422-4928-87e3-48b5754e4a3e",
+        "name": "depart",
+        "translation": "ayrılmak"
+    },
+    {
+        "id": "5e812b2b-0937-4320-8f96-fa58b07b7bcc",
+        "name": "dependent on sb/sth",
+        "translation": "...ya bağımlı, ...ya bağlı"
+    },
+    {
+        "id": "884a7cce-1c41-4ce7-81af-20afedddc077",
+        "name": "depict",
+        "translation": "tasvir etmek"
+    },
+    {
+        "id": "610b9814-bcae-40bb-bfa2-d278668d769c",
+        "name": "deprive",
+        "translation": "mahrum bırakmak"
+    },
+    {
+        "id": "395ef5dc-414f-49fc-ae18-da9c1e55602d",
+        "name": "deprive sb/sth of sth",
+        "translation": "birini/bir şeyi ...dan mahrum bırakmak"
+    },
+    {
+        "id": "ce50b458-6759-4227-a3c7-21633f7320cc",
+        "name": "derive",
+        "translation": "türemek, elde etmek"
+    },
+    {
+        "id": "8d9a8cdf-d353-42c0-9a4c-2715822abd7b",
+        "name": "descent",
+        "translation": "iniş, soy"
+    },
+    {
+        "id": "9636a375-70b1-4889-b353-942dcff38343",
+        "name": "despite the fact that…",
+        "translation": "... gerçeğine rağmen"
+    },
+    {
+        "id": "488b58d2-3d1c-40cd-9fbe-77fcc5cb5a08",
+        "name": "destructive",
+        "translation": "yıkıcı"
+    },
+    {
+        "id": "df71407f-b144-45b9-8a7d-ec7ad2b60264",
+        "name": "detain",
+        "translation": "gözaltına almak, alıkoymak"
+    },
+    {
+        "id": "c75b3af4-ab38-47bc-892a-155e5ff76246",
+        "name": "detention",
+        "translation": "gözaltı, alıkoyma"
+    },
+    {
+        "id": "dc2254dd-3c30-424e-96cb-579305470ef6",
+        "name": "deteriorate",
+        "translation": "kötüleşmek"
+    },
+    {
+        "id": "ac35686d-7c7d-4b10-8fd3-4ea87d8ce00b",
+        "name": "devise",
+        "translation": "tasarlamak, geliştirmek"
+    },
+    {
+        "id": "747a10d7-6c99-411d-8384-4384389754d2",
+        "name": "devote",
+        "translation": "adamak, ayırmak"
+    },
+    {
+        "id": "babe78b3-b679-4e18-a8e6-a1ee78d58783",
+        "name": "differ",
+        "translation": "farklı olmak"
+    },
+    {
+        "id": "25a79cfd-67fd-4b04-bcfb-46a48c6957b0",
+        "name": "dignity",
+        "translation": "onur, saygınlık"
+    },
+    {
+        "id": "bb114e4b-78a5-4c93-a375-9f2fa370d837",
+        "name": "diminish",
+        "translation": "azaltmak, azalmak"
+    },
+    {
+        "id": "1dfdb29d-8682-4a96-b827-0ebcc75381ea",
+        "name": "disclose",
+        "translation": "açıklamak, ifşa etmek"
+    },
+    {
+        "id": "66915594-692f-41dd-836b-8fdb7e4e6afe",
+        "name": "disclosure",
+        "translation": "açıklama, ifşa"
+    },
+    {
+        "id": "7e762d81-b077-4046-8ece-3d61342ceab7",
+        "name": "discourage",
+        "translation": "cesaretini kırmak"
+    },
+    {
+        "id": "81285c55-eacb-400c-845e-4a365bf4d913",
+        "name": "discourse",
+        "translation": "söylem, söyleşi"
+    },
+    {
+        "id": "41eb01a5-440e-4d64-8665-0c55c89cb900",
+        "name": "discretion",
+        "translation": "takdir yetkisi, ihtiyat"
+    },
+    {
+        "id": "e0d33e1f-ec1a-4477-a56a-8b276b791070",
+        "name": "dismissal",
+        "translation": "işten çıkarma, reddetme"
+    },
+    {
+        "id": "f82cd796-5417-4e79-a490-800bdc0278a7",
+        "name": "disorder",
+        "translation": "bozukluk, düzensizlik"
+    },
+    {
+        "id": "2f565aea-fef0-407f-97e5-b396b6977b8e",
+        "name": "displace",
+        "translation": "yerinden etmek"
+    },
+    {
+        "id": "3580336c-1dd7-46e4-910b-422299bbb111",
+        "name": "disposal",
+        "translation": "elden çıkarma, bertaraf"
+    },
+    {
+        "id": "5f5b1d4f-52fa-4f24-afff-00633ea46510",
+        "name": "dispose",
+        "translation": "elden çıkarmak, eğilimli olmak"
+    },
+    {
+        "id": "838faf57-6a1a-429d-867e-3860c93f52a4",
+        "name": "dispose of sb/sth",
+        "translation": "...dan kurtulmak, ...yı elden çıkarmak"
+    },
+    {
+        "id": "74758c79-d7e0-4f8a-9465-df0fb3912686",
+        "name": "dispute",
+        "translation": "anlaşmazlık, tartışmak"
+    },
+    {
+        "id": "47d3c5a7-bcd1-40ae-931e-7edf50925e34",
+        "name": "disrupt",
+        "translation": "aksatmak, bozmak"
+    },
+    {
+        "id": "1478f0c6-0377-4784-a129-8f4c6d881ecd",
+        "name": "disruption",
+        "translation": "aksama, kesinti"
+    },
+    {
+        "id": "d0694bb7-25a7-49d5-8af2-e116abed69bf",
+        "name": "dissolve",
+        "translation": "çözünmek, feshetmek"
+    },
+    {
+        "id": "0cd1190d-8922-4547-8cd8-7f4c3f3ffc41",
+        "name": "distant",
+        "translation": "uzak"
+    },
+    {
+        "id": "2bea2b5b-d8e1-4fad-a8df-13a2c7a28768",
+        "name": "distress",
+        "translation": "sıkıntı, üzüntü"
+    },
+    {
+        "id": "b2f2d8b3-b1b4-401b-8353-800fc22924bd",
+        "name": "divert",
+        "translation": "saptırmak, yönlendirmek"
+    },
+    {
+        "id": "2ba38b91-fd54-46f2-882b-2ca3315d9698",
+        "name": "dividend",
+        "translation": "temettü, pay"
+    },
+    {
+        "id": "ef4dc896-0bda-45d3-afce-9d9146d0ba48",
+        "name": "drain",
+        "translation": "boşaltmak, drenaj"
+    },
+    {
+        "id": "84432330-21ba-4513-8a3f-48f40087bc0e",
+        "name": "draw attention to sb/sth",
+        "translation": "...ya dikkat çekmek"
+    },
+    {
+        "id": "bb90f9e8-2721-4e89-b235-21421c77b55b",
+        "name": "drought",
+        "translation": "kuraklık"
+    },
+    {
+        "id": "16308838-d477-4f3c-9162-5e3fc4245ad1",
+        "name": "drown",
+        "translation": "boğulmak"
+    },
+    {
+        "id": "9ee3545b-f9b0-4d00-8bc0-91d1c05dc739",
+        "name": "dual",
+        "translation": "ikili"
+    },
+    {
+        "id": "4b980f53-34bb-4d7e-93cd-19d65c40becf",
+        "name": "dub",
+        "translation": "adlandırmak, seslendirmek"
+    },
+    {
+        "id": "1d562013-95a5-4a3c-b373-10bbdf5c0b1f",
+        "name": "dull",
+        "translation": "sıkıcı, mat"
+    },
+    {
+        "id": "a8fb07c6-56f7-4247-b935-6fe006ae8110",
+        "name": "ease",
+        "translation": "kolaylık, hafifletmek"
+    },
+    {
+        "id": "666e7fb0-bf9b-4afe-a5f5-e44a52b2971a",
+        "name": "elaborate",
+        "translation": "ayrıntılı, detaylandırmak"
+    },
+    {
+        "id": "e839d72a-79da-4233-a2ca-9e00138e1bc5",
+        "name": "electoral",
+        "translation": "seçimle ilgili"
+    },
+    {
+        "id": "448d03fc-c562-4661-90b6-ae20d8ec22d5",
+        "name": "elegant",
+        "translation": "zarif"
+    },
+    {
+        "id": "c803c6ac-c656-4e54-90b6-e65f9f9c8374",
+        "name": "elevate",
+        "translation": "yükseltmek"
+    },
+    {
+        "id": "b4606520-d380-4dbc-8533-1bfc6568268d",
+        "name": "eligible",
+        "translation": "uygun, hak sahibi"
+    },
+    {
+        "id": "c80b624d-d7bf-43f1-b3a0-46fb39f2f839",
+        "name": "embark",
+        "translation": "girişmek, binmek"
+    },
+    {
+        "id": "828c4707-bc2b-426c-971d-11f3afeccbbf",
+        "name": "embed",
+        "translation": "gömmek, yerleştirmek"
+    },
+    {
+        "id": "5b2c7379-e233-49b2-bf73-b232b87dd9e1",
+        "name": "embody",
+        "translation": "cisimleştirmek, somutlaştırmak"
+    },
+    {
+        "id": "3b827dab-c03f-4243-82f6-33af9dee6026",
+        "name": "embrace",
+        "translation": "kucaklamak, benimsemek"
+    },
+    {
+        "id": "d3e813e1-3ff1-454d-b127-5f0bcec03020",
+        "name": "emergence",
+        "translation": "ortaya çıkış"
+    },
+    {
+        "id": "d0c5fa42-b7de-4206-8de8-a525a3fc9b8c",
+        "name": "emission",
+        "translation": "salım, emisyon"
+    },
+    {
+        "id": "26bfbc62-1d39-49e6-bf86-ea9cb24fdfe3",
+        "name": "empire",
+        "translation": "imparatorluk"
+    },
+    {
+        "id": "82db6713-7b4b-4c41-9556-a44abe9f2bab",
+        "name": "empower",
+        "translation": "güçlendirmek, yetki vermek"
+    },
+    {
+        "id": "11e5c384-a9dc-4976-953f-bb609ef2495d",
+        "name": "enact",
+        "translation": "yasalaştırmak, yürürlüğe koymak"
+    },
+    {
+        "id": "00367358-97cf-4370-8671-dac46b585fe2",
+        "name": "encompass",
+        "translation": "kapsamak"
+    },
+    {
+        "id": "b6b65aa8-879b-4058-b797-4f8e29290b07",
+        "name": "encouragement",
+        "translation": "teşvik, cesaretlendirme"
+    },
+    {
+        "id": "ff76d331-49a8-46b4-a2ff-3a9f04c23466",
+        "name": "encouraging",
+        "translation": "umut verici, teşvik edici"
+    },
+    {
+        "id": "eb6e80de-0343-45e2-a4dd-18938135152e",
+        "name": "end up",
+        "translation": "sonunda ... olmak"
+    },
+    {
+        "id": "5b52f487-0f93-4185-b372-1f94ac03f5bf",
+        "name": "endeavour",
+        "translation": "çaba, gayret"
+    },
+    {
+        "id": "6191ec4c-9b48-4575-bbcb-c24d21d13c8c",
+        "name": "endless",
+        "translation": "sonsuz"
+    },
+    {
+        "id": "b5bbbded-1d39-4d62-a948-35b1c143b96d",
+        "name": "endorse",
+        "translation": "desteklemek, onaylamak"
+    },
+    {
+        "id": "c595f62c-2ae7-4fbc-9005-25fe73073ae3",
+        "name": "endorsement",
+        "translation": "onay, destek"
+    },
+    {
+        "id": "0b0cec7c-c434-4215-958e-d681f08b3ed9",
+        "name": "endure",
+        "translation": "dayanmak, katlanmak"
+    },
+    {
+        "id": "807cfd01-8796-4ccb-8ff1-ee1cacf78947",
+        "name": "enforce",
+        "translation": "uygulamak, zorla kabul ettirmek"
+    },
+    {
+        "id": "9255e97b-8528-48b9-9949-e5519e569ec0",
+        "name": "enforcement",
+        "translation": "uygulama, yaptırım"
+    },
+    {
+        "id": "eae9023d-5704-401c-8055-e925f7bf634b",
+        "name": "engage in sth",
+        "translation": "... ile uğraşmak, ...ya katılmak"
+    },
+    {
+        "id": "ddd841f3-ff04-4197-ad14-ffc31a062750",
+        "name": "engaged in sth",
+        "translation": "... ile meşgul"
+    },
+    {
+        "id": "ceda823f-2afb-458d-866f-99931c4b1edb",
+        "name": "engagement",
+        "translation": "katılım, nişan, bağlılık"
+    },
+    {
+        "id": "dbabd4db-ef94-4437-b220-af8f5844877d",
+        "name": "engaging",
+        "translation": "ilgi çekici"
+    },
+    {
+        "id": "4dafcf34-bfc8-449b-97f5-3e38c45bc0c3",
+        "name": "enjoyable",
+        "translation": "keyifli"
+    },
+    {
+        "id": "46153584-c6d8-4a5b-8d0f-59774ea3a71c",
+        "name": "enquire",
+        "translation": "sormak, soruşturmak"
+    },
+    {
+        "id": "817898cd-ee6d-49fc-a7e3-6726bbf1afe8",
+        "name": "enrich",
+        "translation": "zenginleştirmek"
+    },
+    {
+        "id": "98efacc2-a9c2-48c5-b5fb-29811d854538",
+        "name": "enrol",
+        "translation": "kaydolmak"
+    },
+    {
+        "id": "dac7bead-fc22-423b-be25-3ac5b95917eb",
+        "name": "ensue",
+        "translation": "ardından gelmek"
+    },
+    {
+        "id": "06b16310-96be-4658-af61-5fd9b92c704b",
+        "name": "enterprise",
+        "translation": "girişim, işletme"
+    },
+    {
+        "id": "95508afb-41b8-469b-a526-b5aaec99cd76",
+        "name": "entertaining",
+        "translation": "eğlenceli"
+    },
+    {
+        "id": "528ea2ad-9b17-4940-8e79-98aea2e4b769",
+        "name": "enthusiast",
+        "translation": "meraklı, tutkun"
+    },
+    {
+        "id": "b9176b9e-b72e-43e0-8d60-8d6578cf470e",
+        "name": "entitle",
+        "translation": "hak kazandırmak, adlandırmak"
+    },
+    {
+        "id": "2d90828c-3afa-4f6a-8b00-274ef33ceddb",
+        "name": "entity",
+        "translation": "varlık, kuruluş"
+    },
+    {
+        "id": "4e271b63-3fa5-47e1-ad75-902193509f2e",
+        "name": "entrepreneur",
+        "translation": "girişimci"
+    },
+    {
+        "id": "2833253d-899d-49a1-b5ca-8a8da4fee2bd",
+        "name": "envelope",
+        "translation": "zarf"
+    },
+    {
+        "id": "82196986-d852-44c6-a885-8bed01663b1a",
+        "name": "epidemic",
+        "translation": "salgın"
+    },
+    {
+        "id": "dc531961-1814-49d5-89e5-d5830348b02b",
+        "name": "equality",
+        "translation": "eşitlik"
+    },
+    {
+        "id": "19b6c77a-6335-4501-8414-9e96a908afd8",
+        "name": "equation",
+        "translation": "denklem"
+    },
+    {
+        "id": "996711bb-d244-4c90-a11e-433b9701df3f",
+        "name": "equip",
+        "translation": "donatmak"
+    },
+    {
+        "id": "e5d08799-0889-4e9a-8b34-022f2b5841ec",
+        "name": "equity",
+        "translation": "öz kaynak, hakkaniyet"
+    },
+    {
+        "id": "8a3e618f-1ff7-46a4-b54b-b11043762263",
+        "name": "equivalent",
+        "translation": "eşdeğer"
+    },
+    {
+        "id": "6fa0b127-74de-4ba8-bdeb-6b770ea04c6c",
+        "name": "era",
+        "translation": "çağ, dönem"
+    },
+    {
+        "id": "e2f9ef04-a1c3-4b7d-959f-9dadb310cbad",
+        "name": "erect",
+        "translation": "dikmek, inşa etmek"
+    },
+    {
+        "id": "9093f089-0f65-4574-a60b-a9047db30d59",
+        "name": "erupt",
+        "translation": "patlamak, püskürmek"
+    },
+    {
+        "id": "4946cf71-0a45-48e6-82b8-2d13dd544a81",
+        "name": "escalate",
+        "translation": "tırmanmak, artırmak"
+    },
+    {
+        "id": "73c8c41f-9266-4ba7-861d-bd51ca1f39ad",
+        "name": "essence",
+        "translation": "öz"
+    },
+    {
+        "id": "3efe7658-cb66-41ef-9983-5360ac368d3c",
+        "name": "essentially",
+        "translation": "esas olarak"
+    },
+    {
+        "id": "b60a3fea-db27-46e0-84eb-1db4f7f69bb4",
+        "name": "establishment",
+        "translation": "kuruluş, tesis"
+    },
+    {
+        "id": "79b5f6db-ed82-4db4-a0ad-d5c59fc4d080",
+        "name": "ethic",
+        "translation": "etik ilke"
+    },
+    {
+        "id": "ad8b4b40-8945-4b28-99d1-974e98efa630",
+        "name": "ethnic",
+        "translation": "etnik"
+    },
+    {
+        "id": "a5615c3c-9ad6-4b25-ab60-0cb6154fe521",
+        "name": "evacuate",
+        "translation": "tahliye etmek"
+    },
+    {
+        "id": "6820cc3c-5f1f-4f33-b077-dbf0635b264e",
+        "name": "evaluation",
+        "translation": "değerlendirme"
+    },
+    {
+        "id": "83cf3fcb-f87b-4d83-9969-59487e62367a",
+        "name": "even more…",
+        "translation": "daha da fazla"
+    },
+    {
+        "id": "0bb0d691-642c-46ba-8581-e222811a5041",
+        "name": "ever since(…)",
+        "translation": "...den beri"
+    },
+    {
+        "id": "b5c683c2-d841-443e-ba89-1bcc4d8e61e2",
+        "name": "evident",
+        "translation": "açık, belli"
+    },
+    {
+        "id": "52a86552-9b5f-4857-ba53-f4d46bd88517",
+        "name": "evoke",
+        "translation": "çağrıştırmak, uyandırmak"
+    },
+    {
+        "id": "25a50663-cc3c-44ea-8cf5-38b1589b539c",
+        "name": "evolution",
+        "translation": "evrim"
+    },
+    {
+        "id": "bba2cb46-5d21-4240-8f60-c44f04bb19f5",
+        "name": "evolutionary",
+        "translation": "evrimsel"
+    },
+    {
+        "id": "02552e93-6c94-4605-82ca-c2ee6f0dee2e",
+        "name": "evolve",
+        "translation": "gelişmek, evrilmek"
+    },
+    {
+        "id": "a3b9b02e-b5a2-4599-9a6d-6e16a14a2343",
+        "name": "exaggerate",
+        "translation": "abartmak"
+    },
+    {
+        "id": "919b8f1d-59bd-471b-8218-c2c06c96ffc4",
+        "name": "exceed",
+        "translation": "aşmak"
+    },
+    {
+        "id": "d402b3f6-a274-4dae-a913-bf3932430f3c",
+        "name": "excellence",
+        "translation": "mükemmellik"
+    },
+    {
+        "id": "a5e649cb-1049-4fe4-b914-ad2c8608c681",
+        "name": "exception",
+        "translation": "istisna"
+    },
+    {
+        "id": "c6064805-472b-40d4-8ab2-634715ef5d3b",
+        "name": "exceptional",
+        "translation": "olağanüstü"
+    },
+    {
+        "id": "0a49d30c-296d-4c50-88f0-ba3af075e04f",
+        "name": "excess",
+        "translation": "fazlalık"
+    },
+    {
+        "id": "8e494a27-5121-4e3a-beda-b7e1d66f735d",
+        "name": "excessive",
+        "translation": "aşırı"
+    },
+    {
+        "id": "0980e3bf-43b2-4927-9eb2-93726d0d2611",
+        "name": "exclude",
+        "translation": "hariç tutmak"
+    },
+    {
+        "id": "1a256e5c-e7ea-4bfc-8e04-77b12ab54cd9",
+        "name": "exclusion",
+        "translation": "dışlama"
+    },
+    {
+        "id": "cfca16ce-0e06-4679-9bf9-19fab1c26ea4",
+        "name": "exclusive",
+        "translation": "özel, ayrıcalıklı"
+    },
+    {
+        "id": "8a2a2e20-8b6b-41b5-a752-a40d8875eb8c",
+        "name": "exclusively",
+        "translation": "yalnızca"
+    },
+    {
+        "id": "07102fb2-f7ca-4e77-a355-741ee1f36492",
+        "name": "execute",
+        "translation": "uygulamak, idam etmek"
+    },
+    {
+        "id": "d89e5fd1-dc54-4af4-97c1-cda6650c6077",
+        "name": "execution",
+        "translation": "uygulama, infaz"
+    },
+    {
+        "id": "53ebfcdc-8300-41fe-bd1b-66ee3eee1d45",
+        "name": "exhibit",
+        "translation": "sergilemek, sergi"
+    },
+    {
+        "id": "209447c2-0544-4b55-9ab9-b67b5bb74273",
+        "name": "exile",
+        "translation": "sürgün"
+    },
+    {
+        "id": "f2ce017a-e841-42e0-a7b5-6f1947a330fc",
+        "name": "exit",
+        "translation": "çıkış"
+    },
+    {
+        "id": "29f85af5-1573-4ab5-99a0-b208c4e50257",
+        "name": "exotic",
+        "translation": "egzotik"
+    },
+    {
+        "id": "f75d6263-d4b1-4540-8567-e9d78d16d187",
+        "name": "expansion",
+        "translation": "genişleme"
+    },
+    {
+        "id": "00122e3a-0128-45fa-b8fc-98dfb5fb8244",
+        "name": "expenditure",
+        "translation": "harcama"
+    },
+    {
+        "id": "96601a25-939c-4465-9add-502b0816daeb",
+        "name": "experimental",
+        "translation": "deneysel"
+    },
+    {
+        "id": "e654ea6c-80f9-41b6-9b96-06266e6f1b36",
+        "name": "expertise",
+        "translation": "uzmanlık"
+    },
+    {
+        "id": "01490402-780f-4dfb-a651-c04a7fb037d1",
+        "name": "expire",
+        "translation": "süresi dolmak"
+    },
+    {
+        "id": "f79adcc5-4189-44ce-9fc4-422ca814e543",
+        "name": "explicit",
+        "translation": "açık, net"
+    },
+    {
+        "id": "e20b89ef-716b-4170-9782-ed53fd48ca46",
+        "name": "exploit",
+        "translation": "sömürmek, yararlanmak"
+    },
+    {
+        "id": "11348af4-878c-4dc6-96bd-7d4f0ea9d2ab",
+        "name": "exploitation",
+        "translation": "sömürü"
+    },
+    {
+        "id": "49df3597-51c3-45cc-ac87-1d32d8492124",
+        "name": "explosive",
+        "translation": "patlayıcı"
+    },
+    {
+        "id": "8c85d46d-35ac-460b-a2ac-e061fa047ebc",
+        "name": "exposure",
+        "translation": "maruz kalma, teşhir"
+    },
+    {
+        "id": "f7a5970d-f531-42d0-8763-71b87786d2ed",
+        "name": "exposure to sth",
+        "translation": "...ya maruz kalma"
+    },
+    {
+        "id": "3ca838fe-e4dc-4fcf-a65f-acf5fe355eff",
+        "name": "extension",
+        "translation": "uzatma, ek"
+    },
+    {
+        "id": "a022baeb-4b7d-4610-b8f9-342b632456b2",
+        "name": "extensive",
+        "translation": "kapsamlı, geniş"
+    },
+    {
+        "id": "76dc1cae-97dd-4404-92ee-0def73776fb9",
+        "name": "extract",
+        "translation": "çıkarmak, özüt"
+    },
+    {
+        "id": "65e7ceed-7ad4-420b-a04d-5e3076ab373d",
+        "name": "extremist",
+        "translation": "aşırılık yanlısı"
+    },
+    {
+        "id": "0f15e9dc-89d8-4475-87b7-4cd18300c4cc",
+        "name": "fabric",
+        "translation": "kumaş"
+    },
+    {
+        "id": "eba6342d-7af5-457d-919b-732441d3976a",
+        "name": "fabulous",
+        "translation": "harika"
+    },
+    {
+        "id": "c9b3b07d-f1c3-45ff-a58a-81fb221c5881",
+        "name": "facilitate",
+        "translation": "kolaylaştırmak"
+    },
+    {
+        "id": "959fa8d4-1325-40b4-95c5-c8617e7ad42b",
+        "name": "faction",
+        "translation": "grup, hizip"
+    },
+    {
+        "id": "97e38d8a-5e8d-4193-bc77-409650a67d5c",
+        "name": "faculty",
+        "translation": "fakülte, yeti"
+    },
+    {
+        "id": "075e5328-5a6a-4402-b9f1-c290f32cd65e",
+        "name": "fade",
+        "translation": "solmak"
+    },
+    {
+        "id": "0b6e87df-5113-4a5d-9c0d-dbe3960ba73a",
+        "name": "fairness",
+        "translation": "adalet, dürüstlük"
+    },
+    {
+        "id": "ff0b8ebb-93e5-4d60-a07e-1fe582a281cb",
+        "name": "fake",
+        "translation": "sahte"
+    },
+    {
+        "id": "dbb6a945-21bb-48de-b366-1d792ac921e0",
+        "name": "fall off sth",
+        "translation": "...dan düşmek"
+    },
+    {
+        "id": "29f7a7ed-db81-4eb6-8b69-3066acdcce72",
+        "name": "fame",
+        "translation": "şöhret"
+    },
+    {
+        "id": "28a0245e-5397-44bc-bb48-3aae8d3c3854",
+        "name": "fantasy",
+        "translation": "hayal, fantezi"
+    },
+    {
+        "id": "6067a574-337c-4724-8f61-707129813248",
+        "name": "far more",
+        "translation": "çok daha fazla"
+    },
+    {
+        "id": "faaf4794-5db2-4729-ac1a-b6d697c1fc6c",
+        "name": "far too",
+        "translation": "gereğinden çok"
+    },
+    {
+        "id": "9afecd7a-278c-4ec1-bb06-3ce18bc74497",
+        "name": "fare",
+        "translation": "ücret, yolculuk"
+    },
+    {
+        "id": "6cc77902-f2d1-41d3-aa48-43d63f2607f5",
+        "name": "fatal",
+        "translation": "ölümcül"
+    },
+    {
+        "id": "ed28b84d-1027-4282-8a25-4deaa43086af",
+        "name": "fate",
+        "translation": "kader"
+    },
+    {
+        "id": "795ef643-31ec-4d35-86fe-7f9edec8ecdf",
+        "name": "favourable",
+        "translation": "olumlu, elverişli"
+    },
+    {
+        "id": "adb233cd-436f-4302-8b28-f39415c94335",
+        "name": "federal",
+        "translation": "federal"
+    },
+    {
+        "id": "de26e84d-88e5-4661-bf80-d168aa825927",
+        "name": "feminist",
+        "translation": "feminist"
+    },
+    {
+        "id": "822cbd28-d3d0-4c48-9d48-4933970a6661",
+        "name": "festive",
+        "translation": "şenlikli"
+    },
+    {
+        "id": "3dc05294-6661-4ec4-99df-d076cd5cb011",
+        "name": "fever",
+        "translation": "ateş"
+    },
+    {
+        "id": "7cae28b3-6a9b-464d-8615-fc3c096d974f",
+        "name": "fibre",
+        "translation": "lif"
+    },
+    {
+        "id": "9e5721ca-bf54-4bd1-89a0-9b20f1c39932",
+        "name": "fierce",
+        "translation": "şiddetli, amansız"
+    },
+    {
+        "id": "48930da7-0a47-4de1-82ca-2a438de58817",
+        "name": "fill sth in",
+        "translation": "...yı doldurmak"
+    },
+    {
+        "id": "c9550fe5-676f-4d46-b9d4-1c4de73ec83d",
+        "name": "film-maker",
+        "translation": "film yapımcısı"
+    },
+    {
+        "id": "6f1259cc-df2f-4f88-88eb-27a1bbf6d5c4",
+        "name": "filter",
+        "translation": "filtre, süzmek"
+    },
+    {
+        "id": "4cda6e1e-f180-4fa5-8cc3-cfc89cb2eb8e",
+        "name": "fine",
+        "translation": "iyi, para cezası"
+    },
+    {
+        "id": "a11f5a48-3181-412f-8cd6-5bfe1b1bd5e4",
+        "name": "firearm",
+        "translation": "ateşli silah"
+    },
+    {
+        "id": "d6b175c3-6d00-4804-8b67-60d22ff31a6f",
+        "name": "firefighter",
+        "translation": "itfaiyeci"
+    },
+    {
+        "id": "aaca15ab-08ed-4793-8edb-36ca6f013d9a",
+        "name": "firework",
+        "translation": "havai fişek"
+    },
+    {
+        "id": "2af6eefb-f9ff-40df-b3d6-579157176914",
+        "name": "firm",
+        "translation": "şirket, sağlam"
+    },
+    {
+        "id": "4e02c3b7-106f-426f-a777-44d14fdc12cf",
+        "name": "firmly",
+        "translation": "sıkıca"
+    },
+    {
+        "id": "f0cd5823-d5ee-453a-930f-c296e400ebe7",
+        "name": "fit",
+        "translation": "uygun, formda"
+    },
+    {
+        "id": "ef2490e8-cd7c-4651-93ae-aa21af531b30",
+        "name": "fixture",
+        "translation": "sabit eşya, fikstür"
+    },
+    {
+        "id": "9fb668d9-38a7-45f7-9095-68c7da060a83",
+        "name": "flavour",
+        "translation": "tat, aroma"
+    },
+    {
+        "id": "fa91ee36-689b-43f4-8eea-5521e3f9e504",
+        "name": "flaw",
+        "translation": "kusur"
+    },
+    {
+        "id": "5b763fc5-1005-418e-9542-66371125da43",
+        "name": "flawed",
+        "translation": "kusurlu"
+    },
+    {
+        "id": "4889d62b-439c-48a4-a11d-b18f75f12d6b",
+        "name": "flee",
+        "translation": "kaçmak"
+    },
+    {
+        "id": "8ea4635b-2671-4acc-ab51-52c57e6d5deb",
+        "name": "fleet",
+        "translation": "filo"
+    },
+    {
+        "id": "c8bca644-17c7-42d9-86bf-8db881e67da7",
+        "name": "flesh",
+        "translation": "et"
+    },
+    {
+        "id": "8ff3f7f3-b820-4210-a60f-4719e3ff7955",
+        "name": "flexibility",
+        "translation": "esneklik"
+    },
+    {
+        "id": "531c5a59-1711-462f-bf3a-d1403ac8cf7d",
+        "name": "flourish",
+        "translation": "gelişmek, serpilmek"
+    },
+    {
+        "id": "036f2c1e-530a-4229-9f1a-1466f91907d6",
+        "name": "fluid",
+        "translation": "sıvı, akıcı"
+    },
+    {
+        "id": "8b1f1498-aae5-4c69-bb3f-de0028cdef19",
+        "name": "follow-up",
+        "translation": "takip, devam işlemi"
+    },
+    {
+        "id": "53e3e5a2-5614-4efa-80bd-f7e972605815",
+        "name": "follow sth up",
+        "translation": "...yı takip etmek"
+    },
+    {
+        "id": "9b1fab9d-acb4-4c8a-9e09-680ccc420266",
+        "name": "follower",
+        "translation": "takipçi"
+    },
+    {
+        "id": "8be185a4-d120-4bb0-97b7-a5a0affe6ce9",
+        "name": "fond",
+        "translation": "düşkün, seven"
+    },
+    {
+        "id": "330abded-ff9a-43ef-ad3c-e25f2299b162",
+        "name": "fool",
+        "translation": "aptal, kandırmak"
+    },
+    {
+        "id": "477bd81f-3a24-4aea-ab8d-89fb160e9d8a",
+        "name": "footage",
+        "translation": "görüntü kaydı"
+    },
+    {
+        "id": "249ea71d-7fb5-4170-b5aa-0c035de69690",
+        "name": "footprint",
+        "translation": "ayak izi, karbon ayak izi"
+    },
+    {
+        "id": "ee9c6841-7566-45da-a4c4-8bd0ac68918a",
+        "name": "forbid",
+        "translation": "yasaklamak"
+    },
+    {
+        "id": "ae5dacb6-efcd-461d-86a1-be853a9cc495",
+        "name": "forecast",
+        "translation": "tahmin, öngörmek"
+    },
+    {
+        "id": "8c6a6d64-a7f9-4754-b332-b6865912c2a2",
+        "name": "forge",
+        "translation": "demir dövmek, sahte belge düzenlemek"
+    },
+    {
+        "id": "5dbf4b87-b2c7-472f-9235-f13a8c286df9",
+        "name": "format",
+        "translation": "biçim, format"
+    },
+    {
+        "id": "bbe844c6-687d-4926-a6a1-707057263c39",
+        "name": "formation",
+        "translation": "oluşum"
+    },
+    {
+        "id": "a4cbbcea-3e84-4492-9840-f996ddd8d455",
+        "name": "formerly",
+        "translation": "eskiden"
+    },
+    {
+        "id": "a79559df-3569-4499-8432-c5f2ff2450a0",
+        "name": "formula",
+        "translation": "formül"
+    },
+    {
+        "id": "b440fac2-a07d-4e87-aa81-d3345b6a186f",
+        "name": "formulate",
+        "translation": "formüle etmek"
+    },
+    {
+        "id": "20af1a63-dccb-4a6f-82cf-43d0f8fab1c4",
+        "name": "forth",
+        "translation": "ileri"
+    },
+    {
+        "id": "6af4e004-a9c2-4739-a95c-650732ca48f2",
+        "name": "forthcoming",
+        "translation": "yaklaşan, gelecek"
+    },
+    {
+        "id": "995a271a-6587-4bc9-9e64-9f7edd6df29f",
+        "name": "fortunate",
+        "translation": "şanslı"
+    },
+    {
+        "id": "ec0b11de-f2b2-4a60-a1e6-6846e1621e1e",
+        "name": "forum",
+        "translation": "forum"
+    },
+    {
+        "id": "06fdb935-35f2-432a-815e-37ed3dc11f77",
+        "name": "fossil",
+        "translation": "fosil"
+    },
+    {
+        "id": "69c9ac93-ea4b-48cb-9f06-f9a6777e2078",
+        "name": "foster",
+        "translation": "teşvik etmek, koruyucu aile olmak"
+    },
+    {
+        "id": "4d912e3e-7c64-4b94-9170-7f9d0acd53ef",
+        "name": "foundation",
+        "translation": "temel, vakıf"
+    },
+    {
+        "id": "88c53422-7f9e-41e6-9282-5de905b99173",
+        "name": "founder",
+        "translation": "kurucu"
+    },
+    {
+        "id": "afc1a5a4-ba94-4457-85a7-d791abf07641",
+        "name": "fraction",
+        "translation": "kesir, küçük bölüm"
+    },
+    {
+        "id": "2624b581-57b8-4efb-bc9e-1a761c7cbaf5",
+        "name": "fragile",
+        "translation": "kırılgan"
+    },
+    {
+        "id": "51b22c61-8165-4928-bf38-4a9f3f05ac31",
+        "name": "fragment",
+        "translation": "parça"
+    },
+    {
+        "id": "4e6ee12a-6b85-43ed-8169-d35814662065",
+        "name": "framework",
+        "translation": "çerçeve, yapı"
+    },
+    {
+        "id": "1b9f9e7c-80d6-4e61-8ce5-76f20d3b9155",
+        "name": "franchise",
+        "translation": "bayilik, imtiyaz"
+    },
+    {
+        "id": "94d25eb8-ab62-407a-8d32-275c7acae4ce",
+        "name": "frankly",
+        "translation": "açıkçası"
+    },
+    {
+        "id": "e00cff34-e766-4737-b5a3-9fcb70246204",
+        "name": "fraud",
+        "translation": "dolandırıcılık"
+    },
+    {
+        "id": "6caae985-f37f-4acb-8552-607667fc31a4",
+        "name": "freely",
+        "translation": "özgürce"
+    },
+    {
+        "id": "d2c1c1b9-8aff-4150-95ff-a81912e1d374",
+        "name": "frequent",
+        "translation": "sık"
+    },
+    {
+        "id": "3b8b0c30-707f-4e4b-a109-73148b97a44c",
+        "name": "frustrated",
+        "translation": "hayal kırıklığına uğramış"
+    },
+    {
+        "id": "b7aca5b6-b633-4470-8e3f-36a447aaeec4",
+        "name": "frustrating",
+        "translation": "sinir bozucu"
+    },
+    {
+        "id": "af7fd850-826d-41cb-ba60-3e8d6106a01f",
+        "name": "frustration",
+        "translation": "hayal kırıklığı, engellenmişlik"
+    },
+    {
+        "id": "e48ed345-6aca-4d61-a722-09f9f86329b7",
+        "name": "fulfil",
+        "translation": "yerine getirmek"
+    },
+    {
+        "id": "f279cad4-5df1-41db-b8cb-6e104d4d3735",
+        "name": "full-time /ad",
+        "translation": "tam zamanlı"
+    },
+    {
+        "id": "0eec9d3e-70bb-4c8e-9389-46398f407809",
+        "name": "functional",
+        "translation": "işlevsel"
+    },
+    {
+        "id": "65b6affb-b016-4420-b18a-7b353d63eb3b",
+        "name": "fundraising",
+        "translation": "bağış toplama"
+    },
+    {
+        "id": "8ea4f200-9b27-4d68-b898-7b54667ff31a",
+        "name": "funeral",
+        "translation": "cenaze töreni"
+    },
+    {
+        "id": "fa8e502b-f498-4ed9-8278-8d30552759e2",
+        "name": "gaze",
+        "translation": "uzun uzun bakmak"
+    },
+    {
+        "id": "dc5e9c22-fe2e-406b-87d9-6ebabf5d7c5d",
+        "name": "gear",
+        "translation": "dişli, ekipman"
+    },
+    {
+        "id": "812b95e5-4473-40c2-b6e1-ab4f5eedde03",
+        "name": "gene",
+        "translation": "gen"
+    },
+    {
+        "id": "d49942af-557c-40c4-b07d-1142eb61bd7b",
+        "name": "generic",
+        "translation": "genel, jenerik"
+    },
+    {
+        "id": "27110dc0-1c42-4712-805c-df2940a42662",
+        "name": "genetic",
+        "translation": "genetik"
+    },
+    {
+        "id": "fab4cd9d-bd6a-4bff-a858-376844faad52",
+        "name": "genius",
+        "translation": "deha"
+    },
+    {
+        "id": "1b8b1767-b00c-4c8b-a865-ff76e8572cec",
+        "name": "genocide",
+        "translation": "soykırım"
+    },
+    {
+        "id": "74ecf14a-d262-41f5-bf22-6e67dfeece75",
+        "name": "genuine",
+        "translation": "gerçek, samimi"
+    },
+    {
+        "id": "bb9b5a67-0530-41b6-a700-8473358d8e45",
+        "name": "genuinely",
+        "translation": "gerçekten, içtenlikle"
+    },
+    {
+        "id": "eaee2fe6-5091-42d6-96fe-25d6a6761021",
+        "name": "gesture",
+        "translation": "jest, el hareketi"
+    },
+    {
+        "id": "1ecbd7d0-98be-4bb7-a9c9-5e03b44b8342",
+        "name": "get away with sth",
+        "translation": "...dan ceza almadan kurtulmak"
+    },
+    {
+        "id": "76788aa8-2f7a-4c6c-9d4b-4ee0a22bd3d6",
+        "name": "get back",
+        "translation": "geri dönmek, geri almak"
+    },
+    {
+        "id": "0a54e6f6-cf01-4f86-b521-a94c47440c4a",
+        "name": "get better",
+        "translation": "iyileşmek"
+    },
+    {
+        "id": "04e266a4-0135-45ec-8e21-8a94b02ef63b",
+        "name": "get into sth",
+        "translation": "...ya girmek, ...ya başlamak"
+    },
+    {
+        "id": "a76d6fa4-f71b-4a2f-8e0e-e040634f2f80",
+        "name": "get lost",
+        "translation": "kaybolmak"
+    },
+    {
+        "id": "40433f55-ea6f-457f-9a3c-dfb3dc2a69dc",
+        "name": "gig",
+        "translation": "konser, geçici iş"
+    },
+    {
+        "id": "cb5c6f45-6c16-48ce-8190-042518c55cac",
+        "name": "given that…",
+        "translation": "... göz önüne alındığında"
+    },
+    {
+        "id": "f2027a71-34f7-4db4-ace1-4c021f78384f",
+        "name": "glance",
+        "translation": "göz atmak"
+    },
+    {
+        "id": "faca9216-9520-4bf8-895e-10b2a4f2b825",
+        "name": "glimpse",
+        "translation": "kısa bakış"
+    },
+    {
+        "id": "6edc2573-1a35-48f1-b70b-774341a7ecd9",
+        "name": "globalization",
+        "translation": "küreselleşme"
+    },
+    {
+        "id": "812c5f74-ddb3-4a00-94b0-92529bfcc4af",
+        "name": "globe",
+        "translation": "küre, dünya"
+    },
+    {
+        "id": "f558d8b2-3b12-4acd-8f5a-e88ce36ad061",
+        "name": "glorious",
+        "translation": "şanlı, görkemli"
+    },
+    {
+        "id": "b391a838-4ead-4f23-9a26-dc0f40aa6719",
+        "name": "glory",
+        "translation": "şan, ihtişam"
+    },
+    {
+        "id": "e312f6b5-97fe-4387-a39e-26e616eb94a2",
+        "name": "go away",
+        "translation": "uzaklaşmak, gitmek"
+    },
+    {
+        "id": "083588cc-8b84-49ac-8dff-c0aabc73bdac",
+        "name": "go on to do sth",
+        "translation": "sonrasında ... yapmaya devam etmek"
+    },
+    {
+        "id": "d72db40d-8086-4b37-bea2-bc50c5da1a62",
+        "name": "go through sth",
+        "translation": "...dan geçmek, ...yı incelemek"
+    },
+    {
+        "id": "e7213bc2-988e-499c-9233-118bbaabb664",
+        "name": "golden",
+        "translation": "altın, altın değerinde"
+    },
+    {
+        "id": "8627263f-0fc5-4b01-8ffa-f13a4a31379b",
+        "name": "goodness",
+        "translation": "iyilik"
+    },
+    {
+        "id": "c436935f-39d8-4927-80b8-63be9b07856c",
+        "name": "gorgeous",
+        "translation": "çok güzel, muhteşem"
+    },
+    {
+        "id": "4b513849-64d8-42b2-930e-7bf6dd62500d",
+        "name": "governance",
+        "translation": "yönetişim"
+    },
+    {
+        "id": "399bc808-91d0-436e-95f9-cc4fdfbdb0bf",
+        "name": "governor",
+        "translation": "vali, yönetici"
+    },
+    {
+        "id": "a53cd917-6a61-45ed-b202-e196cba6e29d",
+        "name": "grace",
+        "translation": "zarafet, lütuf"
+    },
+    {
+        "id": "5b991526-49e9-4aae-a750-ee9ab07c56c6",
+        "name": "graphic",
+        "translation": "grafik, görsel"
+    },
+    {
+        "id": "7ef164f7-d537-443b-8878-9e4aeabc2816",
+        "name": "graphics",
+        "translation": "grafikler"
+    },
+    {
+        "id": "2a90d260-9c4f-4ac3-8398-bf870ccd327b",
+        "name": "grasp",
+        "translation": "kavramak, sıkıca tutmak"
+    },
+    {
+        "id": "208d37d2-73e5-4ffc-90fa-908445ee2017",
+        "name": "grave (for dead person)",
+        "translation": "mezar"
+    },
+    {
+        "id": "4d848be9-755e-43a9-abe3-59de5142b19a",
+        "name": "grave (serious)",
+        "translation": "ciddi, ağır"
+    },
+    {
+        "id": "1d9ce9c2-48ad-479e-ad0f-4643d6275ade",
+        "name": "gravity",
+        "translation": "yer çekimi, ciddiyet"
+    },
+    {
+        "id": "c1d2b2d5-da50-4bfc-95a8-f9e8e2c68788",
+        "name": "greatly",
+        "translation": "büyük ölçüde"
+    },
+    {
+        "id": "ba85264a-b3f9-415e-ac62-4d11fb522456",
+        "name": "greenhouse",
+        "translation": "sera"
+    },
+    {
+        "id": "dc693397-03ee-4c2a-9972-5dcc6ae386bb",
+        "name": "grid",
+        "translation": "ızgara, şebeke"
+    },
+    {
+        "id": "ca457763-55b3-4c59-aa15-7e6ab61df833",
+        "name": "grief",
+        "translation": "derin üzüntü"
+    },
+    {
+        "id": "b3d176eb-5519-4fc7-a23d-f1999939d0c8",
+        "name": "grind",
+        "translation": "öğütmek, ezmek"
+    },
+    {
+        "id": "db607e78-0be2-428a-a166-cf9d5571a194",
+        "name": "grip",
+        "translation": "tutuş, kavramak"
+    },
+    {
+        "id": "fb9d7728-6784-4225-a009-5375eeeb1375",
+        "name": "grocery",
+        "translation": "market alışverişi"
+    },
+    {
+        "id": "1fa58e64-079b-4295-a7bc-88be3df72eba",
+        "name": "guidance",
+        "translation": "rehberlik"
+    },
+    {
+        "id": "738f72d8-9b76-437a-8f78-c1a1228cfe6c",
+        "name": "guideline",
+        "translation": "ilke, kılavuz"
+    },
+    {
+        "id": "fc1fdec5-7de3-4828-ad14-5613f01e4a78",
+        "name": "guilt",
+        "translation": "suçluluk"
+    },
+    {
+        "id": "c8354a09-bec8-4d42-9597-41f027a57280",
+        "name": "gut",
+        "translation": "bağırsak, içgüdü"
+    },
+    {
+        "id": "d795feb9-d9e2-4777-9911-6110e9335130",
+        "name": "habitat",
+        "translation": "yaşam alanı"
+    },
+    {
+        "id": "999462c5-4249-4a9d-82c0-4a60970d7461",
+        "name": "hack",
+        "translation": "sisteme izinsiz girmek, doğramak"
+    },
+    {
+        "id": "50cad330-2a9c-41ab-aad4-2423939fb734",
+        "name": "hail",
+        "translation": "dolu, selamlamak"
+    },
+    {
+        "id": "729ef524-a94a-4100-9f69-cbaeca519c31",
+        "name": "halfway",
+        "translation": "yarı yolda"
+    },
+    {
+        "id": "37544ef8-6ec7-4c10-a594-0212ad606d47",
+        "name": "halt",
+        "translation": "durdurmak, duraklama"
+    },
+    {
+        "id": "22f9f3fa-a40d-4830-8647-656aa692509c",
+        "name": "hammer",
+        "translation": "çekiç"
+    },
+    {
+        "id": "079c47b0-43ab-4ca6-9b76-1169cd83129d",
+        "name": "handful",
+        "translation": "avuç dolusu, az sayıda"
+    },
+    {
+        "id": "43d43e08-4960-4524-9d18-89ece0f16e66",
+        "name": "handling",
+        "translation": "işleme, ele alma"
+    },
+    {
+        "id": "89ca1163-a364-415f-8f99-ff6782137d2e",
+        "name": "handy",
+        "translation": "kullanışlı"
+    },
+    {
+        "id": "2ac22a15-bed2-45a3-b1d5-10bfbcfec507",
+        "name": "harassment",
+        "translation": "taciz"
+    },
+    {
+        "id": "ef864c5c-b695-40a0-881e-e010fbddc4c9",
+        "name": "harbour",
+        "translation": "liman, barındırmak"
+    },
+    {
+        "id": "cad8b136-d5d2-4e94-acaa-30aaca630a60",
+        "name": "hardware",
+        "translation": "donanım"
+    },
+    {
+        "id": "84833800-639d-4b77-bd6c-ba834ecc8a96",
+        "name": "harmony",
+        "translation": "uyum"
+    },
+    {
+        "id": "1b6fa15b-44f3-45af-a0b0-7044305957cb",
+        "name": "harsh",
+        "translation": "sert, acımasız"
+    },
+    {
+        "id": "85372559-1bb0-490e-8662-b5352db06522",
+        "name": "harvest",
+        "translation": "hasat"
+    },
+    {
+        "id": "a49132cc-7a6c-414f-a0a9-605faf118427",
+        "name": "hatred",
+        "translation": "nefret"
+    },
+    {
+        "id": "b4466fbc-f667-4460-a106-a23dd54170a6",
+        "name": "haunt",
+        "translation": "musallat olmak, sık sık ziyaret etmek"
+    },
+    {
+        "id": "f8c21447-1c64-4a38-8252-1ef1fd51add0",
+        "name": "hazard",
+        "translation": "tehlike"
+    },
+    {
+        "id": "93cf3861-2663-43c0-9ad8-aa215b0ff362",
+        "name": "headquarters",
+        "translation": "merkez, genel merkez"
+    },
+    {
+        "id": "77524f36-8298-4a07-a4a8-96e4eac85c3f",
+        "name": "heal",
+        "translation": "iyileşmek, iyileştirmek"
+    },
+    {
+        "id": "c9a2075d-f8e2-4628-8add-bf81cb931fe4",
+        "name": "healthcare",
+        "translation": "sağlık hizmetleri"
+    },
+    {
+        "id": "6440962f-75a0-4a85-bc6c-f991e34ea69a",
+        "name": "heighten",
+        "translation": "artırmak, yükseltmek"
+    },
+    {
+        "id": "0725f467-205a-4deb-8c37-b53812c61b0e",
+        "name": "helmet",
+        "translation": "kask"
+    },
+    {
+        "id": "fff6aca4-02b8-48f2-a2a5-0800e2dab498",
+        "name": "hence",
+        "translation": "bu nedenle"
+    },
+    {
+        "id": "8b0f2647-d7fb-4d31-a650-2e2dcc129e5e",
+        "name": "herb",
+        "translation": "ot, şifalı bitki"
+    },
+    {
+        "id": "35911e9c-5f17-496a-8a36-eadcfe818645",
+        "name": "heritage",
+        "translation": "miras"
+    },
+    {
+        "id": "10aa9bc7-3f5b-418e-9efb-a7c40aad5d9b",
+        "name": "hidden",
+        "translation": "gizli"
+    },
+    {
+        "id": "0137f0f6-f3ee-469d-bccb-43eb5d471f2f",
+        "name": "hierarchy",
+        "translation": "hiyerarşi"
+    },
+    {
+        "id": "089d8b50-561d-4564-9fec-c1becda4f315",
+        "name": "high-profile",
+        "translation": "çok tanınmış, göz önünde"
+    },
+    {
+        "id": "8279e656-7f9d-4b51-b434-3de61a7aa9e5",
+        "name": "highway",
+        "translation": "ana yol, otoyol"
+    },
+    {
+        "id": "19b3aec4-9a61-48ee-8ae7-3bfecdaa9910",
+        "name": "hilarious",
+        "translation": "çok komik"
+    },
+    {
+        "id": "a67275a6-eff4-48b3-a72f-42dc95393448",
+        "name": "hint",
+        "translation": "ipucu, ima"
+    },
+    {
+        "id": "f612ebe1-b9d4-46a6-86a2-440c434168f4",
+        "name": "hip",
+        "translation": "kalça"
+    },
+    {
+        "id": "bfb0a4aa-d2fa-4289-a971-06e02c336888",
+        "name": "historian",
+        "translation": "tarihçi"
+    },
+    {
+        "id": "22940a63-676d-4377-9a42-a487d4a18f4f",
+        "name": "homeland",
+        "translation": "vatan"
+    },
+    {
+        "id": "d6fc1269-8014-4d19-9616-311fec18b597",
+        "name": "homeless",
+        "translation": "evsiz"
+    },
+    {
+        "id": "6983e0f1-9d5f-4799-9575-f2c6f342f7b7",
+        "name": "honesty",
+        "translation": "dürüstlük"
+    },
+    {
+        "id": "5a46f404-45f3-4908-8c9b-67e9d8fece5a",
+        "name": "hook",
+        "translation": "kanca, bağlamak"
+    },
+    {
+        "id": "82c3d9d2-c63a-4ebf-b59d-b146f865a920",
+        "name": "hopeful",
+        "translation": "umutlu"
+    },
+    {
+        "id": "af837426-636c-4cbd-b266-a428449165c0",
+        "name": "hopefully",
+        "translation": "umarım"
+    },
+    {
+        "id": "f80cac3b-f494-41b9-8a1c-3455cd15e0ee",
+        "name": "horizon",
+        "translation": "ufuk"
+    },
+    {
+        "id": "4e9c38c0-e466-48ad-84f2-b78a5760880a",
+        "name": "horn",
+        "translation": "boynuz, korna"
+    },
+    {
+        "id": "1daaceb1-916d-4985-b0b3-0864286b3a0d",
+        "name": "hospitality",
+        "translation": "misafirperverlik"
+    },
+    {
+        "id": "e74e3071-b3cb-4428-aaa5-259cca0a7e20",
+        "name": "hostage",
+        "translation": "rehin"
+    },
+    {
+        "id": "96a93722-266d-4b7a-9016-f0188dacebc0",
+        "name": "hostile",
+        "translation": "düşmanca"
+    },
+    {
+        "id": "e2a17aa2-67f8-486f-ace3-c29032f5f231",
+        "name": "hub",
+        "translation": "merkez"
+    },
+    {
+        "id": "2f87de1e-e0e1-4166-a120-2b8271357240",
+        "name": "hug",
+        "translation": "kucaklamak"
+    },
+    {
+        "id": "3562ff5d-6060-48c1-9b37-279d31505404",
+        "name": "humanitarian",
+        "translation": "insani, yardımsever"
+    },
+    {
+        "id": "09e2baba-9864-4f03-8f9c-b6e5f7a50124",
+        "name": "humanity",
+        "translation": "insanlık"
+    },
+    {
+        "id": "ea403332-68c4-4150-9be8-9385e258702d",
+        "name": "humble",
+        "translation": "alçakgönüllü, mütevazı"
+    },
+    {
+        "id": "5cac00a3-4347-4133-966a-58c9e23df5a0",
+        "name": "hunger",
+        "translation": "açlık"
+    },
+    {
+        "id": "466c4e1f-8043-4dfc-b01d-bc213de48b65",
+        "name": "hybrid",
+        "translation": "melez, hibrit"
+    },
+    {
+        "id": "23f20703-ec92-47c7-a180-b8c0ea7a43e0",
+        "name": "hydrogen",
+        "translation": "hidrojen"
+    },
+    {
+        "id": "6692d6ab-7665-457c-b8b9-4b73840be8c8",
+        "name": "hypothesis",
+        "translation": "hipotez"
+    },
+    {
+        "id": "bbcf7a9d-933c-4ccb-8ec4-7a2dc1606610",
+        "name": "icon",
+        "translation": "simge"
+    },
+    {
+        "id": "3a4536fe-154a-4f9b-9680-88e88fa70df7",
+        "name": "identical",
+        "translation": "özdeş, tıpatıp aynı"
+    },
+    {
+        "id": "4f5fa076-0d97-493a-b38c-16a7527bc1bf",
+        "name": "identification",
+        "translation": "kimlik tespiti, tanımlama"
+    },
+    {
+        "id": "3d1820a3-356b-41ef-aab3-4970ab47b4b7",
+        "name": "ideology",
+        "translation": "ideoloji"
+    },
+    {
+        "id": "34758275-54f9-4ce6-adf3-0e06bf00d1d0",
+        "name": "ignorance",
+        "translation": "cehalet"
+    },
+    {
+        "id": "bc113152-90fd-4b5a-9677-1e1e327e79ac",
+        "name": "illusion",
+        "translation": "yanılsama"
+    },
+    {
+        "id": "8dcba7d8-e088-4b6a-b247-4f9d43f03f53",
+        "name": "imagery",
+        "translation": "imgeler, görsel anlatım"
+    },
+    {
+        "id": "824215d3-67f5-41c7-884c-1f8dbb1661d8",
+        "name": "immense",
+        "translation": "muazzam"
+    },
+    {
+        "id": "332361cb-eeed-4eea-a2ce-0578fcfd41a7",
+        "name": "immigration",
+        "translation": "göç, göçmenlik"
+    },
+    {
+        "id": "da1fad35-a98f-4f0c-ad78-c3729bda93f9",
+        "name": "imminent",
+        "translation": "eli kulağında, yakın"
+    },
+    {
+        "id": "61277074-7d8c-4151-9559-8fe7a6ad2a2d",
+        "name": "immune",
+        "translation": "bağışık"
+    },
+    {
+        "id": "e7d2ab7f-3c0b-441f-baa2-181cbf24127d",
+        "name": "immunity",
+        "translation": "bağışıklık"
+    },
+    {
+        "id": "e1c2246c-3c19-41fb-8e30-68da6455111e",
+        "name": "implement",
+        "translation": "uygulamak, araç"
+    },
+    {
+        "id": "e519ddd9-329b-42f5-a824-7ab8282ce5c6",
+        "name": "implementation",
+        "translation": "uygulama"
+    },
+    {
+        "id": "625e9a75-07ab-48d4-b426-dcc1da8cf865",
+        "name": "implication",
+        "translation": "ima, sonuç, çıkarım"
+    },
+    {
+        "id": "a61b6b87-48c9-4254-b73c-d6a6149b38b1",
+        "name": "imprisonment",
+        "translation": "hapis"
+    },
+    {
+        "id": "62a8f94b-4eb8-4e29-82df-7863c35fbab5",
+        "name": "in advance",
+        "translation": "önceden"
+    },
+    {
+        "id": "4c5f81cf-d0c2-4e9c-9881-1f78a05e2825",
+        "name": "in an attempt to do sth",
+        "translation": "... yapmak amacıyla"
+    },
+    {
+        "id": "89a0d5b2-5afa-4b1c-a681-b459535ba8e8",
+        "name": "in light of sth",
+        "translation": "... ışığında"
+    },
+    {
+        "id": "0fc162c7-8a2c-4f5b-8929-098f5b6d7320",
+        "name": "in love with sb",
+        "translation": "birine âşık"
+    },
+    {
+        "id": "90920749-bfa8-41a8-a801-1c28cbcf93c6",
+        "name": "in part",
+        "translation": "kısmen"
+    },
+    {
+        "id": "ff2a0dca-e0fa-4557-86cd-71f2bb2289c3",
+        "name": "in place",
+        "translation": "yerinde, mevcut"
+    },
+    {
+        "id": "9daca0f1-4e2f-4273-bd3c-b4eeb03655a6",
+        "name": "in spite of sth",
+        "translation": "...ya rağmen"
+    },
+    {
+        "id": "12b2dba0-dcc2-479e-815a-8230b1c0d2fe",
+        "name": "in the course of…",
+        "translation": "... sırasında"
+    },
+    {
+        "id": "97dded05-00bb-4f6b-8fcb-26d102974e49",
+        "name": "in the event of sth",
+        "translation": "... durumunda"
+    },
+    {
+        "id": "b54dcfeb-26cb-405a-9c76-589d63dd8a21",
+        "name": "in the face of sth",
+        "translation": "... karşısında"
+    },
+    {
+        "id": "8eef0271-b6a4-4d75-a46b-25e47b603256",
+        "name": "in the midst of sth",
+        "translation": "...nın ortasında"
+    },
+    {
+        "id": "9ddfe2b6-fa5b-41df-bbe6-04c220df5a84",
+        "name": "in the presence of sb",
+        "translation": "...nın huzurunda"
+    },
+    {
+        "id": "5379f7d4-0136-482d-b8be-6bfb3a8637fb",
+        "name": "in the wake of sb/sth",
+        "translation": "...nın ardından"
+    },
+    {
+        "id": "34cfe72e-e75e-4330-b146-0ff0380fcb90",
+        "name": "in turn",
+        "translation": "sırasıyla, bunun sonucunda"
+    },
+    {
+        "id": "4625409c-0232-46f1-b172-9ddeef869c7e",
+        "name": "inability",
+        "translation": "yetersizlik, yapamama"
+    },
+    {
+        "id": "001c09cc-df79-4431-8243-db8b7cf3b663",
+        "name": "inadequate",
+        "translation": "yetersiz"
+    },
+    {
+        "id": "63d390e3-59bd-4ed0-9b30-ec7a3505dd81",
+        "name": "inappropriate",
+        "translation": "uygunsuz"
+    },
+    {
+        "id": "8eea49c3-40d1-4249-a719-36eb4c031be4",
+        "name": "incentive",
+        "translation": "teşvik, özendirici unsur"
+    },
+    {
+        "id": "2402b0a4-0912-40a9-8be8-48b21daae75d",
+        "name": "incidence",
+        "translation": "görülme sıklığı, vaka oranı"
+    },
+    {
+        "id": "7d46a37b-d28d-49de-b2d2-022a96426959",
+        "name": "inclined",
+        "translation": "eğilimli"
+    },
+    {
+        "id": "bea7dd16-2064-4bda-90bb-8767cb8b27ac",
+        "name": "inclusion",
+        "translation": "dahil etme"
+    },
+    {
+        "id": "b9083256-298e-4275-a692-142e3f8e2547",
+        "name": "inclusive",
+        "translation": "kapsayıcı"
+    },
+    {
+        "id": "a1fb4da9-e839-45f9-947b-17a341499e83",
+        "name": "incorporate",
+        "translation": "dahil etmek, birleştirmek"
+    },
+    {
+        "id": "aaf41309-1fdc-43c7-b9b4-fbae327e6f15",
+        "name": "incorrect",
+        "translation": "yanlış"
+    },
+    {
+        "id": "e5d69dc1-d937-4148-8f43-22f459eb4920",
+        "name": "incur",
+        "translation": "maruz kalmak, üstlenmek"
+    },
+    {
+        "id": "3c1dbf0e-eee0-4714-87b0-8219b592e6e1",
+        "name": "independence",
+        "translation": "bağımsızlık"
+    },
+    {
+        "id": "153885af-4179-4e3e-a593-3efb2cab1cb1",
+        "name": "index",
+        "translation": "dizin, endeks"
+    },
+    {
+        "id": "21ac4a64-488b-4ce2-9dae-3e501727106b",
+        "name": "indication",
+        "translation": "belirti, gösterge"
+    },
+    {
+        "id": "3880ca00-6783-40be-904d-59bd5035ecfc",
+        "name": "indicator",
+        "translation": "gösterge"
+    },
+    {
+        "id": "846dd680-b25f-487e-9a18-90418a45f28a",
+        "name": "indictment",
+        "translation": "iddianame, suçlama"
+    },
+    {
+        "id": "6a5b6c1a-181c-4042-abe4-9fadd34e3d27",
+        "name": "indigenous",
+        "translation": "yerli"
+    },
+    {
+        "id": "965c40f1-3a24-4ec4-80b7-03ee2e5eb24b",
+        "name": "induce",
+        "translation": "sebep olmak, teşvik etmek"
+    },
+    {
+        "id": "0df41718-4c39-4d1b-998e-8b59f45e4f11",
+        "name": "indulge",
+        "translation": "kendini şımartmak, izin vermek"
+    },
+    {
+        "id": "af2fe008-b56f-45d5-90ad-35e418214b39",
+        "name": "inequality",
+        "translation": "eşitsizlik"
+    },
+    {
+        "id": "586e7ee3-8104-495c-8824-2c8a58d94aa7",
+        "name": "inevitable",
+        "translation": "kaçınılmaz"
+    },
+    {
+        "id": "851a2b66-a468-4c7a-84fd-719cb2505abd",
+        "name": "infamous",
+        "translation": "kötü şöhretli"
+    },
+    {
+        "id": "b124f845-8cdd-4591-9ddb-53fb1394f940",
+        "name": "infant",
+        "translation": "bebek"
+    },
+    {
+        "id": "b4acecef-58dd-45bf-a54f-cdacbb1cd8d0",
+        "name": "infect",
+        "translation": "enfekte etmek, bulaştırmak"
+    },
+    {
+        "id": "a3a807b5-47d6-4ff6-997c-237e8dc4531d",
+        "name": "infectious",
+        "translation": "bulaşıcı"
+    },
+    {
+        "id": "7f7ff029-5b7c-4371-baec-42e40266b8f5",
+        "name": "infer",
+        "translation": "sonuç çıkarmak"
+    },
+    {
+        "id": "cd29fe34-9ecd-4110-8b3b-5a88d21861f3",
+        "name": "inflation",
+        "translation": "enflasyon"
+    },
+    {
+        "id": "f31a9bdf-69d8-4533-9794-5c483dfcdd56",
+        "name": "inflict",
+        "translation": "vermek, çektirmek"
+    },
+    {
+        "id": "c25d116b-ba58-462c-ac37-a8caf289c673",
+        "name": "influential",
+        "translation": "nüfuzlu, etkili"
+    },
+    {
+        "id": "c4c0eec1-81cf-4a3e-b1a4-4575af0a1d85",
+        "name": "info",
+        "translation": "bilgi"
+    },
+    {
+        "id": "97261867-2d51-43a8-936e-f493eaa211f7",
+        "name": "infrastructure",
+        "translation": "altyapı"
+    },
+    {
+        "id": "e418a4e9-cec1-4561-bed0-979fb32db5ba",
+        "name": "inhabitant",
+        "translation": "sakin, yerleşik"
+    },
+    {
+        "id": "7cf76a8c-e0a3-4067-9b83-8a17d38b3489",
+        "name": "inherent",
+        "translation": "doğasında olan"
+    },
+    {
+        "id": "5cfc4bba-132b-41b9-bf79-a1611a589cc1",
+        "name": "inherit",
+        "translation": "miras almak"
+    },
+    {
+        "id": "76b807f4-2506-48b7-ad0d-74c7c7f3d62a",
+        "name": "inhibit",
+        "translation": "engellemek, baskılamak"
+    },
+    {
+        "id": "44a8a87f-5ef9-40e1-8373-051a201483c1",
+        "name": "initiate",
+        "translation": "başlatmak"
+    },
+    {
+        "id": "8687dc90-2cbc-45f7-8163-e5f0a098ff92",
+        "name": "inject",
+        "translation": "enjekte etmek"
+    },
+    {
+        "id": "b621b356-28f4-47a1-8ed0-c045c46d21dc",
+        "name": "injection",
+        "translation": "enjeksiyon"
+    },
+    {
+        "id": "fdfeef11-9286-4a05-81c2-1f35836c22f8",
+        "name": "injustice",
+        "translation": "adaletsizlik"
+    },
+    {
+        "id": "8a1b3b81-6cbf-49c0-ae0d-6a3084c7a11b",
+        "name": "ink",
+        "translation": "mürekkep"
+    },
+    {
+        "id": "1d5ed44c-c388-4c55-baa5-6715f5d654ba",
+        "name": "inmate",
+        "translation": "mahkûm, tutuklu"
+    },
+    {
+        "id": "f3d31758-d226-45f6-b426-bf8f2e4a00d9",
+        "name": "innovation",
+        "translation": "yenilik"
+    },
+    {
+        "id": "1a68d3c8-ad98-48af-afe0-371f03b52372",
+        "name": "innovative",
+        "translation": "yenilikçi"
+    },
+    {
+        "id": "abb01001-de78-4a00-9426-81e01aa9946e",
+        "name": "input",
+        "translation": "girdi, katkı"
+    },
+    {
+        "id": "a0b77acc-c97e-4aa1-9ce4-5680dd6aebe6",
+        "name": "insert",
+        "translation": "eklemek, yerleştirmek"
+    },
+    {
+        "id": "081a20e3-c75a-4578-a702-73c4ec6a2cbb",
+        "name": "insider",
+        "translation": "içeriden biri"
+    },
+    {
+        "id": "33c37798-e83c-48fd-aa1d-e48ecce23541",
+        "name": "inspect",
+        "translation": "incelemek, denetlemek"
+    },
+    {
+        "id": "5c45eb99-7995-4ad7-bbde-cb9da50917fc",
+        "name": "inspection",
+        "translation": "inceleme, denetim"
+    },
+    {
+        "id": "e9569fd4-ec36-47d3-b196-1751f257b696",
+        "name": "inspector",
+        "translation": "müfettiş"
+    },
+    {
+        "id": "dc04300b-2fd3-44a5-bb54-8483bf6bfb17",
+        "name": "inspiration",
+        "translation": "ilham"
+    },
+    {
+        "id": "92894bf3-c60e-46f1-9299-1a7e4a0cccad",
+        "name": "installation",
+        "translation": "kurulum, tesisat"
+    },
+    {
+        "id": "85d5d272-4b39-47a2-99da-e002aaea3097",
+        "name": "instant",
+        "translation": "anlık, hemen"
+    },
+    {
+        "id": "868e847f-9242-4f3d-ab1f-f9681c616dc4",
+        "name": "instantly",
+        "translation": "anında"
+    },
+    {
+        "id": "499e0811-0757-4fad-98b9-8ca121d103d9",
+        "name": "instinct",
+        "translation": "içgüdü"
+    },
+    {
+        "id": "70501fa1-a12a-4696-a175-70b0148c7032",
+        "name": "institutional",
+        "translation": "kurumsal"
+    },
+    {
+        "id": "4479200d-94e5-43cd-8d69-d7ce2449ea82",
+        "name": "instruct",
+        "translation": "talimat vermek, öğretmek"
+    },
+    {
+        "id": "b6df086a-45db-4cc4-98ba-438390787eb0",
+        "name": "instrumental",
+        "translation": "etkili, araçsal"
+    },
+    {
+        "id": "4ce66936-2867-4263-9c03-d29eeb8aa092",
+        "name": "insufficient",
+        "translation": "yetersiz"
+    },
+    {
+        "id": "de6de4bb-60bf-401a-bf52-dc8d293a92f5",
+        "name": "insult",
+        "translation": "hakaret"
+    },
+    {
+        "id": "551400e5-4123-4cc0-9a44-242133c2bf7b",
+        "name": "intact",
+        "translation": "sağlam, bozulmamış"
+    },
+    {
+        "id": "7cac1301-2faf-4562-b8fe-b38b7fe2dda8",
+        "name": "intake",
+        "translation": "alım, giriş"
+    },
+    {
+        "id": "406e7639-2551-462b-81b3-89077fcbd05f",
+        "name": "integral",
+        "translation": "ayrılmaz, temel"
+    },
+    {
+        "id": "ab564388-03a1-4303-8fbf-9b0433ad401f",
+        "name": "integrate",
+        "translation": "bütünleştirmek"
+    },
+    {
+        "id": "2ff10514-9143-4696-92b2-64fbe9cd2dc3",
+        "name": "integrated",
+        "translation": "entegre"
+    },
+    {
+        "id": "e98faa23-c24a-4409-92d2-b63322942915",
+        "name": "integration",
+        "translation": "bütünleşme, entegrasyon"
+    },
+    {
+        "id": "6d0bf84f-ef1c-431b-a9dd-3268c50edf70",
+        "name": "integrity",
+        "translation": "dürüstlük, bütünlük"
+    },
+    {
+        "id": "8f66d2bb-c83c-4367-af4c-b7cafc7a5a0a",
+        "name": "intellectual",
+        "translation": "entelektüel, zihinsel"
+    },
+    {
+        "id": "87367ab6-c1f8-4c4c-8d42-dbcb3d4a6237",
+        "name": "intensify",
+        "translation": "şiddetlendirmek, yoğunlaştırmak"
+    },
+    {
+        "id": "98c512e7-bbb5-418e-9838-0bf4b49fafa4",
+        "name": "intensity",
+        "translation": "yoğunluk"
+    },
+    {
+        "id": "0608e34e-db53-4cf2-abe2-ea4ded9411ad",
+        "name": "intensive",
+        "translation": "yoğun"
+    },
+    {
+        "id": "1f9a0630-257c-4aab-b91e-375a3dbbd261",
+        "name": "intent",
+        "translation": "niyet, amaç"
+    },
+    {
+        "id": "b1879320-310c-451f-be5c-d79c3e0839c6",
+        "name": "interact",
+        "translation": "etkileşim kurmak"
+    },
+    {
+        "id": "5328c02f-bee8-4655-aa72-0dc7596d300d",
+        "name": "interaction",
+        "translation": "etkileşim"
+    },
+    {
+        "id": "45885bf4-b12f-46ad-8e9c-3cc348c108dc",
+        "name": "interactive",
+        "translation": "etkileşimli"
+    },
+    {
+        "id": "e7ec700a-4836-44fb-8efd-c85c744cc9da",
+        "name": "interface",
+        "translation": "arayüz"
+    },
+    {
+        "id": "c5454065-78ff-43be-a82a-bf44a528d8c5",
+        "name": "interfere",
+        "translation": "müdahale etmek"
+    },
+    {
+        "id": "2c971447-3e44-49e0-a933-d32119ef730b",
+        "name": "interference",
+        "translation": "müdahale, parazit"
+    },
+    {
+        "id": "5420659e-b38d-4d26-8d90-551752621081",
+        "name": "interim",
+        "translation": "geçici, ara dönem"
+    },
+    {
+        "id": "a7d1add9-d56d-4dc6-a088-2ba994cc9c29",
+        "name": "interior",
+        "translation": "iç, iç mekân"
+    },
+    {
+        "id": "b1ae196e-5077-41db-bca1-251bfbb6132f",
+        "name": "interpretation",
+        "translation": "yorum, yorumlama"
+    },
+    {
+        "id": "25fec736-628b-4330-aa38-f8f0b9b0e46f",
+        "name": "interval",
+        "translation": "aralık"
+    },
+    {
+        "id": "e52172d2-7a2b-40b7-a779-94acd9e5ca95",
+        "name": "intervene",
+        "translation": "müdahale etmek"
+    },
+    {
+        "id": "690ab034-6a88-416e-a895-f9f63c69a054",
+        "name": "intervention",
+        "translation": "müdahale"
+    },
+    {
+        "id": "37e2ac35-e515-488c-9b13-8f448ca7dd8f",
+        "name": "intimate",
+        "translation": "yakın, samimi"
+    },
+    {
+        "id": "700b1304-0540-42b7-b7e7-27de9fa354c4",
+        "name": "intriguing",
+        "translation": "merak uyandırıcı"
+    },
+    {
+        "id": "f0a755f8-ae14-4909-ada0-7ed4f32b0dd6",
+        "name": "invade",
+        "translation": "istila etmek"
+    },
+    {
+        "id": "58f0d3dd-e206-42be-b038-b4939b1b1c92",
+        "name": "invasion",
+        "translation": "istila"
+    },
+    {
+        "id": "de6e489a-d578-425c-9a4e-83523f307ca3",
+        "name": "investigator",
+        "translation": "soruşturmacı"
+    },
+    {
+        "id": "47328211-f721-408e-b1a3-b6922b2eef15",
+        "name": "investment in sth",
+        "translation": "...ya yatırım"
+    },
+    {
+        "id": "f33158db-6378-404c-94bd-ebe533447a15",
+        "name": "investor",
+        "translation": "yatırımcı"
+    },
+    {
+        "id": "310acabb-aa20-4f08-a3ee-2c45c98995a6",
+        "name": "invisible",
+        "translation": "görünmez"
+    },
+    {
+        "id": "1d9e8905-5310-44ca-9c0d-1393939486cc",
+        "name": "invoke",
+        "translation": "başvurmak, çağırmak"
+    },
+    {
+        "id": "dc3f53bd-b107-4e99-adc2-592ea0e2deac",
+        "name": "involvement",
+        "translation": "katılım, dahil olma"
+    },
+    {
+        "id": "692a2539-597a-4f7e-a8de-12597110ba0e",
+        "name": "ironically",
+        "translation": "ironik biçimde"
+    },
+    {
+        "id": "a71b8541-69c0-49a3-99c7-1d16da358c0a",
+        "name": "irony",
+        "translation": "ironi"
+    },
+    {
+        "id": "146746a9-9614-42a6-b43f-d1d96869dca8",
+        "name": "irrelevant",
+        "translation": "ilgisiz, alakasız"
+    },
+    {
+        "id": "85724c35-bd80-44f1-88e7-abbe5f304c3e",
+        "name": "isolate",
+        "translation": "izole etmek, ayırmak"
+    },
+    {
+        "id": "ca170623-152e-4f85-8ad3-9cee950152a6",
+        "name": "isolated",
+        "translation": "izole, yalıtılmış"
+    },
+    {
+        "id": "a8645d07-fa03-4ada-800b-fb9050666196",
+        "name": "isolation",
+        "translation": "yalıtım, tecrit"
+    },
+    {
+        "id": "9ad77ff4-4162-4804-bafe-b4491138780d",
+        "name": "jail",
+        "translation": "hapis, hapishane"
+    },
+    {
+        "id": "fdd9d26b-d7b2-4e04-8342-4a28b431177a",
+        "name": "jet",
+        "translation": "jet uçağı, fışkırmak"
+    },
+    {
+        "id": "bc8ca821-84df-40d3-9144-8d30939ee84b",
+        "name": "joint",
+        "translation": "eklem, ortak"
+    },
+    {
+        "id": "6a3cd252-34d5-4fd4-80ec-4bc47c0bf9cb",
+        "name": "journalism",
+        "translation": "gazetecilik"
+    },
+    {
+        "id": "2401aee8-966d-4a40-aa24-00410e62f8c8",
+        "name": "judicial",
+        "translation": "yargısal"
+    },
+    {
+        "id": "06642dfe-c3e2-43da-87d9-579d71f73ce0",
+        "name": "junction",
+        "translation": "kavşak, birleşme noktası"
+    },
+    {
+        "id": "b7a2be7c-70a1-4070-96ef-1d700544aa04",
+        "name": "jurisdiction",
+        "translation": "yargı yetkisi, yetki alanı"
+    },
+    {
+        "id": "beea7966-4ccb-40e2-9a2f-3b2969e4ef0f",
+        "name": "jury",
+        "translation": "jüri"
+    },
+    {
+        "id": "5253deae-ec6e-4adb-818e-94bece49274e",
+        "name": "just",
+        "translation": "adil, yalnızca"
+    },
+    {
+        "id": "2a8475b9-5921-4f51-a031-c6c788b7a729",
+        "name": "justification",
+        "translation": "gerekçe, haklı çıkarma"
+    },
+    {
+        "id": "89d0b6ea-f7ae-4a3d-8114-b3dd7ff188be",
+        "name": "kidnap",
+        "translation": "kaçırmak"
+    },
+    {
+        "id": "aa3ebac6-3f1e-4f71-b4f3-38afe12019a1",
+        "name": "kidney",
+        "translation": "böbrek"
+    },
+    {
+        "id": "36771df3-2369-436a-aaf8-1c6003958851",
+        "name": "kingdom",
+        "translation": "krallık"
+    },
+    {
+        "id": "54f6e614-d2a9-483a-bab0-910942ff8606",
+        "name": "kit",
+        "translation": "takım, set"
+    },
+    {
+        "id": "4ff7278c-e197-46a0-887f-f02bb6196268",
+        "name": "lad",
+        "translation": "delikanlı"
+    },
+    {
+        "id": "a201a021-2e5b-471d-9d47-ae305ecab887",
+        "name": "ladder",
+        "translation": "merdiven"
+    },
+    {
+        "id": "eace5db8-f718-4781-880c-76b502618600",
+        "name": "landing",
+        "translation": "iniş, rıhtım"
+    },
+    {
+        "id": "b5e41cc2-d6c6-434a-b24f-f9affb3a9f3d",
+        "name": "landlord",
+        "translation": "ev sahibi"
+    },
+    {
+        "id": "bd75bc4d-129e-4da1-bdff-5ff29f2832e1",
+        "name": "landmark",
+        "translation": "önemli yapı, dönüm noktası"
+    },
+    {
+        "id": "18dc77d3-5fe9-4ac5-87d1-c9d8a844810c",
+        "name": "lane",
+        "translation": "şerit, dar yol"
+    },
+    {
+        "id": "f221720a-df3b-419b-93b4-8209ac3bb16e",
+        "name": "lap",
+        "translation": "tur, kucak"
+    },
+    {
+        "id": "14a69cad-c813-4f96-b103-d377cd79e60d",
+        "name": "large-scale",
+        "translation": "büyük ölçekli"
+    },
+    {
+        "id": "fd878876-c643-457e-ad3b-4d2b9d0d0d34",
+        "name": "laser",
+        "translation": "lazer"
+    },
+    {
+        "id": "31e87212-0f5b-4f01-8299-a71680890c67",
+        "name": "lately",
+        "translation": "son zamanlarda"
+    },
+    {
+        "id": "9332b127-6289-49a2-b57a-c07f3ed9814d",
+        "name": "latter",
+        "translation": "ikincisi, sonuncusu"
+    },
+    {
+        "id": "1fbbc81d-1e14-4fc6-8de7-5c4f195acecb",
+        "name": "lawn",
+        "translation": "çim, çimenlik"
+    },
+    {
+        "id": "197d9d40-2dfa-4193-89c0-1a251e941b62",
+        "name": "lawsuit",
+        "translation": "dava"
+    },
+    {
+        "id": "f25bdaf7-1344-4a21-87d3-488a7ae50e6c",
+        "name": "layout",
+        "translation": "yerleşim düzeni, tasarım"
+    },
+    {
+        "id": "64bd32bc-17dd-4cfd-b26e-c86151c3ef10",
+        "name": "leak",
+        "translation": "sızıntı, sızdırmak"
+    },
+    {
+        "id": "217c365a-ee7d-4a89-bdfe-ae094d5dfdcd",
+        "name": "leap",
+        "translation": "sıçramak, atılım"
+    },
+    {
+        "id": "81af77e3-4e8d-4332-b4ac-56d9ecdffae3",
+        "name": "legacy",
+        "translation": "miras"
+    },
+    {
+        "id": "a9c85504-dc65-438a-bf2e-58332e1dd683",
+        "name": "legend",
+        "translation": "efsane"
+    },
+    {
+        "id": "4dd40b4e-149b-4b5c-832c-2b61f1b217d7",
+        "name": "legendary",
+        "translation": "efsanevi"
+    },
+    {
+        "id": "fa420497-caac-491d-9e58-682cecfae99b",
+        "name": "legislation",
+        "translation": "mevzuat, yasama"
+    },
+    {
+        "id": "f56e1a32-ae37-40e7-80d5-a596f491df2a",
+        "name": "legislative",
+        "translation": "yasama ile ilgili"
+    },
+    {
+        "id": "f509b443-2503-4b28-b88b-0118ed2a8b42",
+        "name": "legislature",
+        "translation": "yasama organı"
+    },
+    {
+        "id": "e75b68b8-7d16-4390-a82c-e3990c346359",
+        "name": "legitimate",
+        "translation": "yasal, meşru"
+    },
+    {
+        "id": "9f2fa966-12ef-48e7-a0e5-f20c806ee395",
+        "name": "lengthy",
+        "translation": "uzun, uzun süren"
+    },
+    {
+        "id": "e9b3feca-7361-4553-b04d-b088d2c953a4",
+        "name": "lens",
+        "translation": "mercek, lens"
+    },
+    {
+        "id": "e9e9feff-630a-4f3f-97e9-d78294e2a0eb",
+        "name": "lesbian",
+        "translation": "lezbiyen"
+    },
+    {
+        "id": "07cd554b-8b02-42d0-b052-5d4f2fdd2612",
+        "name": "lesser",
+        "translation": "daha az, daha küçük"
+    },
+    {
+        "id": "bbc4fe08-d61b-4266-84ae-265a59eb5e99",
+        "name": "lethal",
+        "translation": "ölümcül"
+    },
+    {
+        "id": "480c983f-ff10-4ef1-bec9-fe8d02420b08",
+        "name": "levy",
+        "translation": "vergi koymak, vergi"
+    },
+    {
+        "id": "c54809b4-be4a-4fc4-a744-eb47dd6606e2",
+        "name": "liable",
+        "translation": "sorumlu, yükümlü"
+    },
+    {
+        "id": "7e2e740e-dd0c-44bf-a54d-d2387071aef0",
+        "name": "liberal",
+        "translation": "liberal, özgürlükçü"
+    },
+    {
+        "id": "c9f320bc-6d16-44b0-b11d-33924f6341a5",
+        "name": "liberty",
+        "translation": "özgürlük"
+    },
+    {
+        "id": "7e1489e0-9d1f-4405-8acb-049bd97492f6",
+        "name": "license",
+        "translation": "lisans, ruhsat"
+    },
+    {
+        "id": "2858f246-1cd3-4332-acee-91bab4ccdb8f",
+        "name": "lifelong",
+        "translation": "ömür boyu süren"
+    },
+    {
+        "id": "d143a495-5c01-43f0-9985-05ac373aa235",
+        "name": "lifetime",
+        "translation": "ömür, yaşam süresi"
+    },
+    {
+        "id": "9a6ab82f-136a-45c1-a2f1-85413944cccf",
+        "name": "lighting",
+        "translation": "aydınlatma"
+    },
+    {
+        "id": "1ff20425-3ab2-423a-a5b9-e48a61e85e1e",
+        "name": "likelihood",
+        "translation": "olasılık"
+    },
+    {
+        "id": "60274bb4-82a4-4fa7-8f1a-9885a225e486",
+        "name": "likewise",
+        "translation": "aynı şekilde"
+    },
+    {
+        "id": "de909bed-3669-4b9d-94d0-4f18059b48d6",
+        "name": "limb",
+        "translation": "uzuv"
+    },
+    {
+        "id": "af3327da-df36-4ee5-8650-fd935a9d5a1b",
+        "name": "limitation",
+        "translation": "sınırlama"
+    },
+    {
+        "id": "fd8b0be9-1eda-4ed4-a0cc-ca4f7aa8db61",
+        "name": "line-up",
+        "translation": "kadro, sıra"
+    },
+    {
+        "id": "19c03f2c-bfbf-45e1-a73c-b1dff536b98f",
+        "name": "linear",
+        "translation": "doğrusal"
+    },
+    {
+        "id": "1b3eb1a3-948c-4b88-829d-cf607dac4d1f",
+        "name": "linger",
+        "translation": "oyalanmak, sürmek"
+    },
+    {
+        "id": "8c678a63-c1bf-469c-9030-4e4ea60faec0",
+        "name": "listing",
+        "translation": "listeleme, ilan"
+    },
+    {
+        "id": "550f4a15-fc0e-45f6-8844-216196f8b947",
+        "name": "literacy",
+        "translation": "okuryazarlık"
+    },
+    {
+        "id": "cc2e1bd1-39e9-4316-8906-b81aa392993b",
+        "name": "literally",
+        "translation": "kelimenin tam anlamıyla"
+    },
+    {
+        "id": "031bdd48-67da-4da1-8d50-a68a1ddc61e1",
+        "name": "literary",
+        "translation": "edebî"
+    },
+    {
+        "id": "4f8f4c73-7a5f-4e39-a7ae-469b7dc1e231",
+        "name": "litre",
+        "translation": "litre"
+    },
+    {
+        "id": "ef2abc01-1295-4192-95ba-42ff7cb6c555",
+        "name": "litter",
+        "translation": "çöp, yavrulamak"
+    },
+    {
+        "id": "81a1e6f0-9581-4eda-b657-c3a9e66df8ad",
+        "name": "live on sth",
+        "translation": "... ile geçinmek"
+    },
+    {
+        "id": "bc74d29f-5660-444c-be50-5ac63351a667",
+        "name": "loads of sb/sth",
+        "translation": "bir sürü ..."
+    },
+    {
+        "id": "d268d5ea-9b01-4d1e-884a-4f373172e858",
+        "name": "lyric",
+        "translation": "şarkı sözü"
+    },
+    {
+        "id": "75b1d095-0925-46ab-b903-44ee9f6d260a",
+        "name": "machinery",
+        "translation": "makine donanımı"
+    },
+    {
+        "id": "2b8680a5-66a6-4ac2-b4a1-3fd1b79b1955",
+        "name": "magistrate",
+        "translation": "sulh hâkimi, yargıç"
+    },
+    {
+        "id": "e9cb113b-38e5-43e9-ad6a-694c2502e0dd",
+        "name": "massacre",
+        "translation": "katliam"
+    },
+    {
+        "id": "a5bb96d9-cf14-4b4c-8e9a-d76a12cc2a7a",
+        "name": "may well",
+        "translation": "muhtemelen"
+    },
+    {
+        "id": "251e0f39-10c6-4376-88ab-a17a72584eb1",
+        "name": "memo",
+        "translation": "not, kısa yazı"
+    },
+    {
+        "id": "e049cb21-5f39-462d-b661-469d90a7f017",
+        "name": "memoir",
+        "translation": "anı kitabı"
+    },
+    {
+        "id": "8355c780-0200-4689-afa2-f17ed0ae6604",
+        "name": "mere",
+        "translation": "sadece, sırf"
+    },
+    {
+        "id": "c7fb4790-5c82-47ef-b9d9-65eca6605113",
+        "name": "merit",
+        "translation": "liyakat, değer"
+    },
+    {
+        "id": "1a09a923-e032-451b-9f90-de852e51f0a6",
+        "name": "midst",
+        "translation": "ortası"
+    },
+    {
+        "id": "a0f007be-7a36-4bfb-bb4d-41a8047fdcb3",
+        "name": "milestone",
+        "translation": "dönüm noktası"
+    },
+    {
+        "id": "f0f387ad-3a3d-45ba-852d-4271b14f1c91",
+        "name": "militant",
+        "translation": "militan, mücadeleci"
+    },
+    {
+        "id": "933998bd-79cd-4d5c-b8f2-36790549cf71",
+        "name": "militia",
+        "translation": "milis"
+    },
+    {
+        "id": "ebe77c02-35a5-4e23-b3aa-6da5c1b153eb",
+        "name": "mill",
+        "translation": "değirmen"
+    },
+    {
+        "id": "fddd5feb-639c-45c1-a2ee-ae900c3a4d9c",
+        "name": "mitigate",
+        "translation": "hafifletmek"
+    },
+    {
+        "id": "470fffb6-c827-4e0d-a783-4f05e601fb4c",
+        "name": "mob",
+        "translation": "kalabalık, güruh"
+    },
+    {
+        "id": "00b92850-9ff4-4762-acb6-241d36f9096f",
+        "name": "moderate",
+        "translation": "ılımlı, orta düzeyde"
+    },
+    {
+        "id": "0b4f54ae-a82e-4534-946b-15b9c4ee4c36",
+        "name": "modest",
+        "translation": "mütevazı, sınırlı"
+    },
+    {
+        "id": "c287cef9-9edf-42c2-9dd6-590113682f81",
+        "name": "momentum",
+        "translation": "ivme"
+    },
+    {
+        "id": "d1a76087-3e99-453f-8555-65f9bbe41530",
+        "name": "monopoly",
+        "translation": "tekel"
+    },
+    {
+        "id": "0942f6e7-118b-44ac-8de3-8ff91fed0f95",
+        "name": "namely",
+        "translation": "yani, özellikle"
+    },
+    {
+        "id": "0994757a-53f0-49e0-b20b-fb82fb3d3377",
+        "name": "nearby",
+        "translation": "yakınlarda"
+    },
+    {
+        "id": "88686d48-89bf-486b-9573-def1bc4cbd85",
+        "name": "neglect",
+        "translation": "ihmal etmek"
+    },
+    {
+        "id": "37ed5f36-3512-4a72-93f5-ee27f4139664",
+        "name": "nest",
+        "translation": "yuva"
+    },
+    {
+        "id": "b429814e-66db-4291-a6d1-f2837d6d0e2e",
+        "name": "newly",
+        "translation": "yakın zamanda, yeni olarak"
+    },
+    {
+        "id": "6927d855-f9f4-4643-a93b-65f07f15f14c",
+        "name": "niche",
+        "translation": "niş, özel alan"
+    },
+    {
+        "id": "6a467918-f184-4305-a9ef-7643f9b1458c",
+        "name": "non-profit",
+        "translation": "kâr amacı gütmeyen"
+    },
+    {
+        "id": "70ea4ba9-8b9c-4a8f-9fcc-7fc7b80bba14",
+        "name": "nonetheless",
+        "translation": "yine de"
+    },
+    {
+        "id": "6b2d72f5-1eac-4de2-bcbe-37a88cf56e2e",
+        "name": "nonsense",
+        "translation": "saçmalık"
+    },
+    {
+        "id": "97c3f6e0-07b7-4530-8a03-efdc5768b849",
+        "name": "noon",
+        "translation": "öğle"
+    },
+    {
+        "id": "4ff6d1fc-3ba3-4ffe-830b-2641b2702ffa",
+        "name": "norm",
+        "translation": "norm, standart"
+    },
+    {
+        "id": "764da0d6-3184-406d-a592-be62d7d53af3",
+        "name": "notable",
+        "translation": "dikkate değer"
+    },
+    {
+        "id": "1d48c6ae-0d5e-4032-8e90-4da9b6eedfc1",
+        "name": "notably",
+        "translation": "özellikle, kayda değer biçimde"
+    },
+    {
+        "id": "29520141-a272-428f-9b07-b678214488ef",
+        "name": "notebook",
+        "translation": "defter, dizüstü bilgisayar"
+    },
+    {
+        "id": "870a43a8-80cf-4b66-9fec-583561ac4bc3",
+        "name": "notification",
+        "translation": "bildirim"
+    },
+    {
+        "id": "2e482941-1103-468c-a443-02fb79cca2a7",
+        "name": "notify",
+        "translation": "bildirmek"
+    },
+    {
+        "id": "690951bf-6c42-4a54-9a89-cd805130237d",
+        "name": "notorious",
+        "translation": "kötü şöhretli"
+    },
+    {
+        "id": "10855f20-d143-48ac-bb85-83d912375dea",
+        "name": "novel",
+        "translation": "roman, yeni"
+    },
+    {
+        "id": "7ab6f7e8-94b7-4b8a-820b-744c550c239e",
+        "name": "novelist",
+        "translation": "romancı"
+    },
+    {
+        "id": "1dca3c9f-a17a-4d81-af3f-0f7ca46c6d25",
+        "name": "nowadays",
+        "translation": "günümüzde"
+    },
+    {
+        "id": "0a2d00e5-b8d9-4e18-a2fb-9857892081e5",
+        "name": "nursery",
+        "translation": "kreş, fidanlık"
+    },
+    {
+        "id": "33006015-d1f2-4e40-b47c-17d27322cb2c",
+        "name": "nursing",
+        "translation": "hemşirelik"
+    },
+    {
+        "id": "1673d084-09ec-43bf-a02a-7ae7975443ee",
+        "name": "nutrition",
+        "translation": "beslenme"
+    },
+    {
+        "id": "d7a238be-7e61-4430-badd-c5761d1c9713",
+        "name": "obesity",
+        "translation": "obezite"
+    },
+    {
+        "id": "261b3f24-49eb-4e9a-967c-255e1a6f6a29",
+        "name": "objection",
+        "translation": "itiraz"
+    },
+    {
+        "id": "ca6f2e5b-44ae-4f91-9dc8-6ff977621556",
+        "name": "oblige",
+        "translation": "mecbur etmek, iyilik yapmak"
+    },
+    {
+        "id": "4a63b349-8e80-484b-8c61-5b790c04bf75",
+        "name": "observer",
+        "translation": "gözlemci"
+    },
+    {
+        "id": "20009ca5-e0b1-4766-9ae3-ec3dd8561bc6",
+        "name": "obsess",
+        "translation": "takıntı hâline getirmek"
+    },
+    {
+        "id": "f98936d3-f512-4fc2-a507-dd494c35c48c",
+        "name": "obsession",
+        "translation": "takıntı"
+    },
+    {
+        "id": "54009f7d-a813-47cf-8e72-094a52cf21b1",
+        "name": "obstacle",
+        "translation": "engel"
+    },
+    {
+        "id": "9d3dd674-5f22-4900-b70d-daf1dbd97875",
+        "name": "occasional",
+        "translation": "ara sıra olan"
+    },
+    {
+        "id": "4f5fd3f3-7587-43d3-88d9-812b6b93111f",
+        "name": "occupation",
+        "translation": "meslek, işgal"
+    },
+    {
+        "id": "954a575b-8fad-4f58-84e6-6e3d73699b02",
+        "name": "occupy",
+        "translation": "işgal etmek, meşgul etmek"
+    },
+    {
+        "id": "8d195cc6-55e9-411b-9cf2-ebcb72eff443",
+        "name": "occurrence",
+        "translation": "olay, meydana gelme"
+    },
+    {
+        "id": "974d4f8d-b1bf-404e-8a10-f2ea1f0ac41f",
+        "name": "odds",
+        "translation": "olasılık, ihtimal"
+    },
+    {
+        "id": "88501a1b-42be-405c-94a5-890299e492ce",
+        "name": "offender",
+        "translation": "suçlu, fail"
+    },
+    {
+        "id": "b3cf573f-bbc9-42e8-8497-27e8af552a79",
+        "name": "offering",
+        "translation": "sunum, teklif"
+    },
+    {
+        "id": "f278ac9f-6f68-44b2-8e71-845e834e5891",
+        "name": "offset",
+        "translation": "dengelemek, mahsup etmek"
+    },
+    {
+        "id": "118ad8ef-1b19-4379-897c-86ee5df83471",
+        "name": "offshore",
+        "translation": "açık denizde, kıyıdan uzakta"
+    },
+    {
+        "id": "82c4101e-1462-49c4-b130-bafc3756611c",
+        "name": "on the basis of sth",
+        "translation": "... temelinde"
+    },
+    {
+        "id": "13b39dd4-ac37-4141-a956-b1e583907c2c",
+        "name": "on the one hand",
+        "translation": "bir yandan"
+    },
+    {
+        "id": "00a45133-d2eb-4579-a97f-8a7f21f58f11",
+        "name": "on the part of sb",
+        "translation": "... tarafından"
+    },
+    {
+        "id": "7b1c47ba-fc67-46a8-8c81-a16768f6221d",
+        "name": "ongoing",
+        "translation": "süren, devam eden"
+    },
+    {
+        "id": "f48d71e3-926c-40aa-a0d7-1b12ea6e72eb",
+        "name": "openly",
+        "translation": "açıkça"
+    },
+    {
+        "id": "97310388-159d-4e58-9e36-15b9004e0205",
+        "name": "opera",
+        "translation": "opera"
+    },
+    {
+        "id": "eae1108d-b270-4f1c-80f7-faba492df885",
+        "name": "operational",
+        "translation": "işlevsel, operasyonel"
+    },
+    {
+        "id": "f397d9dc-ba5e-4c52-b031-b7e764e34b79",
+        "name": "operator",
+        "translation": "operatör"
+    },
+    {
+        "id": "4bd71832-2a17-412c-a102-6c24daa3b475",
+        "name": "opposed to sth",
+        "translation": "...ya karşı"
+    },
+    {
+        "id": "8d949072-b44f-432e-b9ac-f5c514fa8fdd",
+        "name": "opt",
+        "translation": "tercih etmek"
+    },
+    {
+        "id": "30d87960-4bc2-4e95-82a1-19064b3faa15",
+        "name": "optical",
+        "translation": "optik"
+    },
+    {
+        "id": "79927d4e-3210-4d42-9a06-dd7749837621",
+        "name": "optimism",
+        "translation": "iyimserlik"
+    },
+    {
+        "id": "8997997c-f0ae-4f75-ab1d-8af03921682f",
+        "name": "optimistic",
+        "translation": "iyimser"
+    },
+    {
+        "id": "3b88be0c-8e8f-4945-a16a-4ab5aa253646",
+        "name": "or so",
+        "translation": "ya da öylesine, kadar"
+    },
+    {
+        "id": "68886232-5df3-4c15-9b6d-2992c8310ee6",
+        "name": "oral",
+        "translation": "sözlü, ağızla ilgili"
+    },
+    {
+        "id": "32a3364c-0c66-40ae-96ac-a9cfac9cb9ad",
+        "name": "orchestra",
+        "translation": "orkestra"
+    },
+    {
+        "id": "18c68c88-617f-4228-ab2f-9a924c05087d",
+        "name": "organic",
+        "translation": "organik"
+    },
+    {
+        "id": "d2b0e9c6-9db0-423b-a419-683adbc06f10",
+        "name": "organizational",
+        "translation": "örgütsel, kurumsal"
+    },
+    {
+        "id": "5404e595-066a-4dcd-9194-9dd49f457a1e",
+        "name": "orientation",
+        "translation": "yönelim, oryantasyon"
+    },
+    {
+        "id": "6ec80e76-f3d4-4281-af12-3b1ae77a96ef",
+        "name": "originate",
+        "translation": "köken almak, ortaya çıkmak"
+    },
+    {
+        "id": "097928c0-6f94-4a72-aeca-c1fa94777412",
+        "name": "ought to",
+        "translation": "...meli, ...malı"
+    },
+    {
+        "id": "35e27dc1-e587-4c9d-81a2-50f4a0748bf7",
+        "name": "out there",
+        "translation": "dışarıda, ortalıkta"
+    },
+    {
+        "id": "1308ebb3-97c4-47ce-abd1-6117206f3da8",
+        "name": "outbreak",
+        "translation": "salgın, patlak verme"
+    },
+    {
+        "id": "ecf9d7e5-364b-4770-a414-5dcc19a935c5",
+        "name": "outfit",
+        "translation": "kıyafet, donatmak"
+    },
+    {
+        "id": "7cdbb294-12e3-4b20-8827-4b1bfcb489e6",
+        "name": "outing",
+        "translation": "gezi"
+    },
+    {
+        "id": "c32b4197-fe89-43ee-a050-3408a819df90",
+        "name": "outlet",
+        "translation": "çıkış, satış noktası"
+    },
+    {
+        "id": "49d01b1a-4719-4892-a5cd-add3df37815c",
+        "name": "outlook",
+        "translation": "bakış açısı, görünüm"
+    },
+    {
+        "id": "ac8afb00-24e5-41a4-8cc8-294d46196667",
+        "name": "output",
+        "translation": "çıktı, üretim"
+    },
+    {
+        "id": "761d0462-f6e4-4ec0-9efe-1b907e3c0bb4",
+        "name": "outrage",
+        "translation": "öfke, infial"
+    },
+    {
+        "id": "ba4190ad-0abd-43a5-b266-7708a74b2a35",
+        "name": "outsider",
+        "translation": "yabancı, dışarıdan biri"
+    },
+    {
+        "id": "9789197e-e8a5-4e37-ac3c-621776976f03",
+        "name": "outstanding",
+        "translation": "olağanüstü, ödenmemiş"
+    },
+    {
+        "id": "d4e095d4-e66b-493f-b5db-a45b68602758",
+        "name": "over the course of…",
+        "translation": "... boyunca"
+    },
+    {
+        "id": "af755db4-4689-4497-a67a-447adc85fc18",
+        "name": "overcome",
+        "translation": "üstesinden gelmek"
+    },
+    {
+        "id": "0b1ffae1-5cc3-4a49-aec3-65a703b32352",
+        "name": "overlook",
+        "translation": "gözden kaçırmak, tepeden bakmak"
+    },
+    {
+        "id": "6a19606e-4c00-40c9-8f60-6f1a17f1e29d",
+        "name": "overly",
+        "translation": "aşırı derecede"
+    },
+    {
+        "id": "bb5d815e-fd2f-4081-812b-17545e3675d7",
+        "name": "overnight",
+        "translation": "bir gecede, gece boyunca"
+    },
+    {
+        "id": "5af3eef8-0a4b-4ccf-9899-9e71a046a864",
+        "name": "overseas",
+        "translation": "denizaşırı"
+    },
+    {
+        "id": "60ffc379-9931-4a87-aeac-fc01182f8a51",
+        "name": "oversee",
+        "translation": "denetlemek"
+    },
+    {
+        "id": "6949b43f-59e8-4d00-9cbf-a7cd4dfc279a",
+        "name": "overturn",
+        "translation": "devirmek, bozmak"
+    },
+    {
+        "id": "8bc3fe8b-079f-4232-8f27-55b5aee04a2a",
+        "name": "overwhelm",
+        "translation": "ezmek, bunaltmak"
+    },
+    {
+        "id": "164c0315-5d37-4ae9-a295-e658e5e1d26b",
+        "name": "overwhelming",
+        "translation": "ezici, bunaltıcı"
+    },
+    {
+        "id": "eed37498-33b9-4596-a95d-0f1ebcb5a42d",
+        "name": "ownership",
+        "translation": "sahiplik"
+    },
+    {
+        "id": "a8942216-c026-483e-9147-70ffe6bd4056",
+        "name": "oxygen",
+        "translation": "oksijen"
+    },
+    {
+        "id": "11d89c6a-9452-42f2-adea-c75be8594e50",
+        "name": "packet",
+        "translation": "paket"
+    },
+    {
+        "id": "36d22dbd-1a6a-4c07-806d-07f4bde8dcb9",
+        "name": "pad",
+        "translation": "yastıkçık, not defteri"
+    },
+    {
+        "id": "0a654468-d51c-4655-8bc3-fd49daa25267",
+        "name": "palm",
+        "translation": "avuç içi, palmiye"
+    },
+    {
+        "id": "295eb41e-1753-4aba-9adc-cfc3fd5f3456",
+        "name": "pandemic",
+        "translation": "pandemi"
+    },
+    {
+        "id": "4588ab7e-54e0-4603-af22-99381b07705a",
+        "name": "panic",
+        "translation": "panik"
+    },
+    {
+        "id": "176ea68c-8023-441f-bb66-865349ae88a6",
+        "name": "parade",
+        "translation": "geçit töreni"
+    },
+    {
+        "id": "4e38de2b-4bf3-4eee-84fb-ac670720cd10",
+        "name": "parallel",
+        "translation": "paralel"
+    },
+    {
+        "id": "8d8de919-e23f-4d13-bfed-64cb91ce2621",
+        "name": "parameter",
+        "translation": "parametre"
+    },
+    {
+        "id": "89e6091d-a041-4339-b5ac-dd54855d3c37",
+        "name": "parental",
+        "translation": "ebeveynlere ait"
+    },
+    {
+        "id": "a93c5797-e484-4a9a-9581-15ad83878f43",
+        "name": "parish",
+        "translation": "kilise cemaati, mahalle"
+    },
+    {
+        "id": "f7d34a75-a156-4507-994d-869058f93bf0",
+        "name": "parliamentary",
+        "translation": "parlamenter"
+    },
+    {
+        "id": "e313f1cf-5c28-4ec0-97b5-b934bb8f727f",
+        "name": "part-time /ad",
+        "translation": "yarı zamanlı"
+    },
+    {
+        "id": "de9a70da-6603-4afb-a8b2-d07e162f28f3",
+        "name": "partial",
+        "translation": "kısmi, taraflı"
+    },
+    {
+        "id": "9590f282-3b3b-4961-8667-133c406a2644",
+        "name": "partially",
+        "translation": "kısmen"
+    },
+    {
+        "id": "d7793464-58e4-4f9b-9065-e715b2802892",
+        "name": "participation",
+        "translation": "katılım"
+    },
+    {
+        "id": "b896af13-8a21-495b-a7cf-b5655858c1b3",
+        "name": "partnership",
+        "translation": "ortaklık"
+    },
+    {
+        "id": "3881cfe9-9573-4df9-a2a1-0156a421014a",
+        "name": "passing",
+        "translation": "geçiş, geçici"
+    },
+    {
+        "id": "61308bb3-26f7-4fe2-8aba-10b2dc79a8fd",
+        "name": "passionate",
+        "translation": "tutkulu"
+    },
+    {
+        "id": "ede09a46-5adc-4e68-860a-fa405d8e9822",
+        "name": "passive",
+        "translation": "edilgen, pasif"
+    },
+    {
+        "id": "8b837144-4128-40bc-9963-5e6d0af78d63",
+        "name": "password",
+        "translation": "şifre"
+    },
+    {
+        "id": "360e4fc9-440e-4211-8772-63ff8c6df1b0",
+        "name": "pastor",
+        "translation": "papaz"
+    },
+    {
+        "id": "b7e0cd7a-11a7-4463-86dc-ffbf2f908c52",
+        "name": "patch",
+        "translation": "yama, yama yapmak"
+    },
+    {
+        "id": "b383d15a-ecdf-4d9b-98f4-7687c6c607e5",
+        "name": "patent",
+        "translation": "patent"
+    },
+    {
+        "id": "747f32b7-aaf9-4d21-a846-82f15127a870",
+        "name": "pathway",
+        "translation": "patika, yol"
+    },
+    {
+        "id": "e7fa21c0-09ab-4558-aeb3-650bfa4a869c",
+        "name": "patience",
+        "translation": "sabır"
+    },
+    {
+        "id": "907d0540-2801-410a-90a0-b3e585a6671c",
+        "name": "patrol",
+        "translation": "devriye"
+    },
+    {
+        "id": "3fa5cdd7-1f25-411e-a071-746607841fab",
+        "name": "patron",
+        "translation": "hamî, müşteri"
+    },
+    {
+        "id": "77e6c820-73f4-4f7c-a62f-64571d616785",
+        "name": "pause",
+        "translation": "duraklama, ara vermek"
+    },
+    {
+        "id": "0224b908-da45-4c30-a992-b71f0b676606",
+        "name": "peak",
+        "translation": "zirve"
+    },
+    {
+        "id": "69ba5bdc-55b3-42d2-a013-afa3c88ed88a",
+        "name": "peer",
+        "translation": "akran, eş düzeydeki kişi"
+    },
+    {
+        "id": "6af4451c-d1e4-46c1-ab4f-40199bac48f6",
+        "name": "penalty",
+        "translation": "ceza"
+    },
+    {
+        "id": "6def03d3-b23d-4701-8517-98f7e95a7948",
+        "name": "perceive",
+        "translation": "algılamak"
+    },
+    {
+        "id": "8085855e-eb45-4707-b5d7-cdc550ce1c05",
+        "name": "perception",
+        "translation": "algı"
+    },
+    {
+        "id": "e33d1820-145a-4759-9a13-fb7e2c051b49",
+        "name": "permanently",
+        "translation": "kalıcı olarak"
+    },
+    {
+        "id": "4866aca6-b5da-4601-81ff-8e57562bfc38",
+        "name": "persist",
+        "translation": "ısrar etmek, sürmek"
+    },
+    {
+        "id": "a5c4d4a6-3ac0-4006-a6ee-f231d45c050b",
+        "name": "persistent",
+        "translation": "ısrarcı, kalıcı"
+    },
+    {
+        "id": "ff62de62-63ff-40ac-940f-7f149627ff57",
+        "name": "personnel",
+        "translation": "personel"
+    },
+    {
+        "id": "0ae9d057-9bbf-43ca-9e61-f441a75f765a",
+        "name": "petition",
+        "translation": "dilekçe"
+    },
+    {
+        "id": "9a57aec3-20b2-4f12-8e36-05f1d5248c03",
+        "name": "pharmaceutical",
+        "translation": "ilaçla ilgili, farmasötik"
+    },
+    {
+        "id": "bc03e821-924e-47c0-8cec-924b070d1444",
+        "name": "pharmacy",
+        "translation": "eczane"
+    },
+    {
+        "id": "18f77a72-9901-4d0a-b053-37ce041e8486",
+        "name": "philosopher",
+        "translation": "filozof"
+    },
+    {
+        "id": "75d0e10f-8d3c-44ac-9d21-d89824e03e08",
+        "name": "physician",
+        "translation": "hekim"
+    },
+    {
+        "id": "7ad2862c-9406-4b4a-ae87-80c9f9578d52",
+        "name": "pill",
+        "translation": "hap"
+    },
+    {
+        "id": "b72d6204-5168-46e3-8846-bb1f4e6fcf0c",
+        "name": "pioneer",
+        "translation": "öncü"
+    },
+    {
+        "id": "9e6d32da-b5bb-4cf9-a143-7098881d1ae6",
+        "name": "pipeline",
+        "translation": "boru hattı, süreç hattı"
+    },
+    {
+        "id": "ba33509f-203f-4e70-9846-9014006477ef",
+        "name": "pirate",
+        "translation": "korsan"
+    },
+    {
+        "id": "cfbcf242-c6fd-4c1d-b3a2-41639fc44148",
+        "name": "pit",
+        "translation": "çukur, ocak"
+    },
+    {
+        "id": "4789bad5-ce6a-4e7b-b73b-1af2f105d7f9",
+        "name": "pity",
+        "translation": "acıma, yazık"
+    },
+    {
+        "id": "4c2818ab-dc0b-4a3f-ab22-fd30328b0911",
+        "name": "placement",
+        "translation": "yerleştirme"
+    },
+    {
+        "id": "fd85f36c-239c-4ef1-91f7-86a0c8f25584",
+        "name": "plea",
+        "translation": "rica, savunma"
+    },
+    {
+        "id": "ca303120-46f8-4c00-8e11-1197f9713e0e",
+        "name": "plead",
+        "translation": "yalvarmak, savunma yapmak"
+    },
+    {
+        "id": "ef31a809-8e4b-436b-8bb5-6b06e347e2b6",
+        "name": "pledge",
+        "translation": "taahhüt, söz"
+    },
+    {
+        "id": "c2d52c7f-8c4f-4747-be76-9844d96ea023",
+        "name": "plug",
+        "translation": "fiş, tıkaç"
+    },
+    {
+        "id": "7f4e7213-b53c-4fa3-836f-b27a1ff9e290",
+        "name": "plunge",
+        "translation": "dalmak, hızla düşmek"
+    },
+    {
+        "id": "e0136a72-5439-4a82-857c-d2e43f5d98d3",
+        "name": "poll",
+        "translation": "anket, kamuoyu yoklaması"
+    },
+    {
+        "id": "ffcb7097-e738-4d87-b3e6-4b156ba5d69e",
+        "name": "pond",
+        "translation": "gölet"
+    },
+    {
+        "id": "f30621d7-92ea-4a3a-bad4-1fbde5f3c09e",
+        "name": "practitioner",
+        "translation": "uygulayıcı, pratisyen"
+    },
+    {
+        "id": "f13d2597-524d-4ac3-8aaf-f0c68bac8efb",
+        "name": "precede",
+        "translation": "önce gelmek"
+    },
+    {
+        "id": "583c4829-cef5-4fcb-a23a-4ce554a0c65b",
+        "name": "precedent",
+        "translation": "emsal, örnek"
+    },
+    {
+        "id": "c10ff789-335e-4e5e-923b-dd0639ff714b",
+        "name": "precious",
+        "translation": "değerli"
+    },
+    {
+        "id": "9850f5f6-677c-4047-87b5-891a27481186",
+        "name": "precise",
+        "translation": "kesin, hassas"
+    },
+    {
+        "id": "de0bbe9d-a734-416a-802f-4e713abfbd53",
+        "name": "precisely",
+        "translation": "tam olarak"
+    },
+    {
+        "id": "33e4d139-9a70-414c-9177-aec320f444fc",
+        "name": "precision",
+        "translation": "kesinlik, hassasiyet"
+    },
+    {
+        "id": "51e9010e-9526-4de4-a799-03594a0062ef",
+        "name": "predecessor",
+        "translation": "öncül, selef"
+    },
+    {
+        "id": "d31a425e-a4ff-4609-a012-bc70754ed379",
+        "name": "predominantly",
+        "translation": "çoğunlukla"
+    },
+    {
+        "id": "51be607d-a86b-49e5-8718-b42b4242b24f",
+        "name": "preliminary",
+        "translation": "ön, başlangıç niteliğinde"
+    },
+    {
+        "id": "04ab2910-7e16-4115-ab5a-620bdc3b948c",
+        "name": "premise",
+        "translation": "öncül, varsayım"
+    },
+    {
+        "id": "13c65bc4-1e8d-4c8c-9393-7a3375321b45",
+        "name": "prescribe",
+        "translation": "reçete etmek, öngörmek"
+    },
+    {
+        "id": "81209fec-f1fb-4292-b29d-5a7907db9e35",
+        "name": "presently",
+        "translation": "şu anda, birazdan"
+    },
+    {
+        "id": "7c777417-8681-4764-976a-d0970f84298f",
+        "name": "preservation",
+        "translation": "koruma"
+    },
+    {
+        "id": "a8237cde-1a96-4f5f-89f8-e9f33a86f8b7",
+        "name": "preside",
+        "translation": "başkanlık etmek"
+    },
+    {
+        "id": "ab73b921-0559-422e-836d-98cdfe88f275",
+        "name": "presumably",
+        "translation": "muhtemelen"
+    },
+    {
+        "id": "c7f230c1-ba0c-4f51-a165-7041abb70c77",
+        "name": "presume",
+        "translation": "varsaymak"
+    },
+    {
+        "id": "2794e82c-9613-47ea-9910-703424ef96d1",
+        "name": "prevail",
+        "translation": "üstün gelmek, yaygın olmak"
+    },
+    {
+        "id": "5e623ce7-87b7-4ab1-8696-d34dc79badc9",
+        "name": "prevalence",
+        "translation": "yaygınlık"
+    },
+    {
+        "id": "e06380e1-b47e-4b2c-88ac-9992137a70a5",
+        "name": "prevention",
+        "translation": "önleme"
+    },
+    {
+        "id": "148132b9-d91a-41ce-b8b6-96da0f21d7a9",
+        "name": "prices ranging from €25 to €60",
+        "translation": "fiyatlar 25 avro ile 60 avro arasında değişiyor"
+    },
+    {
+        "id": "f222997f-eeb8-411a-ac0c-87c5a109aa08",
+        "name": "prior to",
+        "translation": "...den önce"
+    },
+    {
+        "id": "b359bf90-6816-4747-91b5-1f971d6c0006",
+        "name": "probability",
+        "translation": "olasılık"
+    },
+    {
+        "id": "a2134239-35f7-4a0b-ab46-085d705065c7",
+        "name": "probable",
+        "translation": "muhtemel"
+    },
+    {
+        "id": "7bda55a8-c6f4-44ad-8409-0c56499713fa",
+        "name": "probe",
+        "translation": "araştırmak, sonda"
+    },
+    {
+        "id": "6f1921ed-feb1-4969-9ab7-14e7b583ce58",
+        "name": "proceed",
+        "translation": "devam etmek, ilerlemek"
+    },
+    {
+        "id": "1cfdbf63-684b-4701-8477-43f3daaf9cb3",
+        "name": "proceedings",
+        "translation": "yargılama süreci, işlemler"
+    },
+    {
+        "id": "eecfae56-8f33-4516-9405-f0572d8546a7",
+        "name": "proceeds",
+        "translation": "gelir, hasılat"
+    },
+    {
+        "id": "1ec4192f-398f-42be-9af6-d74e98591bc8",
+        "name": "processor",
+        "translation": "işlemci"
+    },
+    {
+        "id": "8d8caa2a-584e-4e40-ab83-b19baab070ee",
+        "name": "proclaim",
+        "translation": "ilan etmek"
+    },
+    {
+        "id": "bf49fd38-e406-4925-8377-607d3946df53",
+        "name": "profitable",
+        "translation": "kârlı"
+    },
+    {
+        "id": "c086e1e0-5000-4c89-bfc8-67879ed86d4f",
+        "name": "profound",
+        "translation": "derin"
+    },
+    {
+        "id": "c6092385-edc2-4fad-b5d2-8712a32e93b8",
+        "name": "progressive",
+        "translation": "ilerici, aşamalı"
+    },
+    {
+        "id": "f6c34c89-7831-4c99-89f8-9a3fbd2c5118",
+        "name": "prominent",
+        "translation": "öne çıkan, tanınmış"
+    },
+    {
+        "id": "bec5d0a0-a78c-484a-a9c7-99cefbe915af",
+        "name": "proportion",
+        "translation": "oran"
+    },
+    {
+        "id": "804af7ea-babf-4c3f-b829-ebbeafaa2271",
+        "name": "proposition",
+        "translation": "önerme, teklif"
+    },
+    {
+        "id": "26bbec2c-c9c8-4cc4-b061-2d99821a79ed",
+        "name": "prosecute",
+        "translation": "kovuşturmak, dava açmak"
+    },
+    {
+        "id": "2784209c-6f7d-4526-9d76-3cfd9d1e40cd",
+        "name": "prosecution",
+        "translation": "kovuşturma, iddia makamı"
+    },
+    {
+        "id": "a9ed1390-fa99-4030-aa6d-a484501cc2b2",
+        "name": "prosecutor",
+        "translation": "savcı"
+    },
+    {
+        "id": "39ed08fa-2be9-40bb-b0fe-91881011b31f",
+        "name": "prospective",
+        "translation": "muhtemel, gelecekteki"
+    },
+    {
+        "id": "727a25be-ba76-4ddd-9512-72f88fedbe3b",
+        "name": "prosperity",
+        "translation": "refah"
+    },
+    {
+        "id": "f995393c-6000-442a-84f9-866054097fcd",
+        "name": "province",
+        "translation": "il, eyalet"
+    },
+    {
+        "id": "3be71bc6-6ee6-410e-b3f2-b8bbd4105edc",
+        "name": "provincial",
+        "translation": "taşraya ait, il düzeyinde"
+    },
+    {
+        "id": "6bc35547-0900-4a6a-9c1c-3ed7484e4efc",
+        "name": "provision",
+        "translation": "tedarik, hüküm"
+    },
+    {
+        "id": "648c95a1-afd4-4fd4-8a53-9e41878f68f2",
+        "name": "publicity",
+        "translation": "tanıtım, kamuoyu"
+    },
+    {
+        "id": "da08bec7-c2bf-48e1-b2ab-73a90a98a762",
+        "name": "punch",
+        "translation": "yumruk, delgeç"
+    },
+    {
+        "id": "91748b3a-06b1-4021-94d4-b69808398ee6",
+        "name": "punk",
+        "translation": "punk, serseri"
+    },
+    {
+        "id": "be3742fe-2e95-4b91-9e7e-23158711e865",
+        "name": "purely",
+        "translation": "sadece, tamamen"
+    },
+    {
+        "id": "733db02d-a778-4c83-9ef9-476efbca8489",
+        "name": "pursuit",
+        "translation": "takip, uğraş"
+    },
+    {
+        "id": "7cf5d5e0-ed80-4f9b-ac5a-0fbd42d797c2",
+        "name": "put sth forward",
+        "translation": "...yı öne sürmek"
+    },
+    {
+        "id": "61a253e2-4c05-490b-835d-594146fe1547",
+        "name": "put sth on",
+        "translation": "...yı giymek, koymak"
+    },
+    {
+        "id": "7d34252a-49cc-4c90-9f57-ab6e0e9d2645",
+        "name": "put sth together",
+        "translation": "...yı bir araya getirmek"
+    },
+    {
+        "id": "f48a85ac-9692-43fb-ba71-9a7e9f1d053f",
+        "name": "questionnaire",
+        "translation": "anket formu"
+    },
+    {
+        "id": "6f203b07-790c-4e82-90f9-0b15f5a43e02",
+        "name": "quota",
+        "translation": "kota"
+    },
+    {
+        "id": "85bfb9ec-69be-4b81-ac47-84cd5aee0ab6",
+        "name": "racial",
+        "translation": "ırksal"
+    },
+    {
+        "id": "6092979a-6d0b-4789-b4ad-9c24a5d0a2ec",
+        "name": "rage",
+        "translation": "öfke"
+    },
+    {
+        "id": "797f511a-4f61-49a7-bde0-9c144ac4836e",
+        "name": "raid",
+        "translation": "baskın"
+    },
+    {
+        "id": "1b166bd2-3366-42f8-8f8f-fac27c076058",
+        "name": "rail",
+        "translation": "ray, korkuluk"
+    },
+    {
+        "id": "b788f9fa-ad73-455a-8b29-5b214b7f30ab",
+        "name": "ranging from",
+        "translation": "...den ...e kadar değişen"
+    },
+    {
+        "id": "ddf834a4-a08e-47a9-b523-ab071f4ec23b",
+        "name": "readily",
+        "translation": "kolayca, hemen"
+    },
+    {
+        "id": "06509875-9c10-475f-96c0-176d65a38498",
+        "name": "realm",
+        "translation": "alan, diyar"
+    },
+    {
+        "id": "24a90e12-81b4-4140-8c98-63b65e44c6e9",
+        "name": "rear",
+        "translation": "arka, yetiştirmek"
+    },
+    {
+        "id": "b4342573-03af-498b-8995-3066ca2037c3",
+        "name": "reasonably",
+        "translation": "makul ölçüde"
+    },
+    {
+        "id": "cfe49477-af64-4c98-b281-af669a867cd9",
+        "name": "reasoning",
+        "translation": "akıl yürütme"
+    },
+    {
+        "id": "96c2bc08-45e9-4fdd-a4a5-d7f60259850a",
+        "name": "reassure",
+        "translation": "güvence vermek"
+    },
+    {
+        "id": "16e1de33-4c20-42e8-8625-a5ce48ce6b9e",
+        "name": "recession",
+        "translation": "ekonomik durgunluk"
+    },
+    {
+        "id": "99615edc-808f-4c51-b12b-082e48f882ee",
+        "name": "recipient",
+        "translation": "alıcı"
+    },
+    {
+        "id": "c0252e47-7fdb-42de-aa20-797e2adbab01",
+        "name": "reckon",
+        "translation": "hesaplamak, sanmak"
+    },
+    {
+        "id": "189e43fc-aa0e-4f01-a41a-132eafd1163a",
+        "name": "refer to sb/sth as sth",
+        "translation": "birinden/bir şeyden ... diye söz etmek"
+    },
+    {
+        "id": "46bb5802-3f23-40eb-aff4-cef7e77ba9ef",
+        "name": "regarded as sth",
+        "translation": "... olarak kabul edilen"
+    },
+    {
+        "id": "ede24ef3-429f-4bfe-b515-a7c732f145e6",
+        "name": "regardless",
+        "translation": "ne olursa olsun"
+    },
+    {
+        "id": "3fae53f8-f903-474c-808a-cb5aa29e8643",
+        "name": "regulatory",
+        "translation": "düzenleyici"
+    },
+    {
+        "id": "30457a38-41d9-42b8-8a2b-d93794ea59e5",
+        "name": "reign",
+        "translation": "hüküm sürmek, saltanat"
+    },
+    {
+        "id": "5724af37-41f7-4406-815c-fe0fe5f0cfcf",
+        "name": "reinforce",
+        "translation": "pekiştirmek, güçlendirmek"
+    },
+    {
+        "id": "80cda198-5cb1-487f-965a-8a3417a549ad",
+        "name": "relevance",
+        "translation": "ilgililik"
+    },
+    {
+        "id": "d500de5a-e58c-4c73-afa2-6c7cec6946c9",
+        "name": "relieved",
+        "translation": "rahatlamış"
+    },
+    {
+        "id": "1484b4a2-c1de-4c5d-a3dd-88dc1c7ff2f6",
+        "name": "reluctant",
+        "translation": "isteksiz"
+    },
+    {
+        "id": "087287f2-7bf3-4507-a591-855457e9ff92",
+        "name": "remedy",
+        "translation": "çare, çözüm"
+    },
+    {
+        "id": "fa3f0762-a880-417b-854c-553d37656798",
+        "name": "removal",
+        "translation": "kaldırma, çıkarma"
+    },
+    {
+        "id": "7b293e4b-cc3d-4cc5-bf6d-032a7a41723b",
+        "name": "resemble",
+        "translation": "benzemek"
+    },
+    {
+        "id": "49ab6b13-3ea4-4ce5-849d-792387566d1c",
+        "name": "reside",
+        "translation": "ikamet etmek"
+    },
+    {
+        "id": "fc0c003f-de05-46b2-885b-d6cf05a2a7f6",
+        "name": "resilience",
+        "translation": "dayanıklılık"
+    },
+    {
+        "id": "c5a1ca96-35de-4782-9b3b-183e1b95425a",
+        "name": "respective",
+        "translation": "ilgili, kendi"
+    },
+    {
+        "id": "4d427b21-4be2-4de9-af01-7d9748af9865",
+        "name": "respectively",
+        "translation": "sırasıyla"
+    },
+    {
+        "id": "e94ae906-5088-4f33-9054-957bbf9fa943",
+        "name": "restraint",
+        "translation": "kısıtlama, özdenetim"
+    },
+    {
+        "id": "15dc923d-7e27-408f-a4b0-112c0a0f7b98",
+        "name": "retreat",
+        "translation": "geri çekilmek, inziva"
+    },
+    {
+        "id": "5112e3cf-eba8-4695-a8b8-8fa2fe531bb4",
+        "name": "retrieve",
+        "translation": "geri almak, kurtarmak"
+    },
+    {
+        "id": "1a456234-9150-42ee-93d7-642a663e7621",
+        "name": "revelation",
+        "translation": "ifşa, vahiy"
+    },
+    {
+        "id": "bb27ed85-c82c-4ed8-a3ad-cc73796dc015",
+        "name": "revival",
+        "translation": "canlanma"
+    },
+    {
+        "id": "69c11ac7-5fa5-44b9-82e4-d8c7eb7acf45",
+        "name": "revive",
+        "translation": "canlandırmak"
+    },
+    {
+        "id": "ff3034ca-19a2-4375-9555-e5e8b44ee74e",
+        "name": "riot",
+        "translation": "ayaklanma"
+    },
+    {
+        "id": "b5925e4c-5cfe-4647-92ce-62e527551033",
+        "name": "rip",
+        "translation": "yırtmak"
+    },
+    {
+        "id": "4c1ac4ac-f865-4895-8d4f-b9746e6c85bc",
+        "name": "rise in sth",
+        "translation": "...da artış"
+    },
+    {
+        "id": "91e33a3c-c03a-42f6-9b59-64d9732c41a6",
+        "name": "roughly",
+        "translation": "yaklaşık olarak"
+    },
+    {
+        "id": "454fbc86-ed83-473d-b006-367034c8c7dd",
+        "name": "ruin",
+        "translation": "mahvetmek, harabe"
+    },
+    {
+        "id": "2257a324-ef41-40f5-bc23-cc5b7ec635a7",
+        "name": "ruling",
+        "translation": "karar, hüküm"
+    },
+    {
+        "id": "a868e7fe-f73b-44f8-bffd-993c1a786961",
+        "name": "run out",
+        "translation": "tükenmek"
+    },
+    {
+        "id": "c947f54e-230a-400f-86f4-da9c0fa45d06",
+        "name": "sack",
+        "translation": "çuval, işten çıkarmak"
+    },
+    {
+        "id": "427f56bd-f39a-4238-8cda-942c9367d592",
+        "name": "sacred",
+        "translation": "kutsal"
+    },
+    {
+        "id": "58df3391-ad85-472b-b502-13a7aa98cc46",
+        "name": "sanction",
+        "translation": "yaptırım, onay"
+    },
+    {
+        "id": "e027869e-bfcf-4e1b-b242-96192a70320c",
+        "name": "scattered",
+        "translation": "dağınık"
+    },
+    {
+        "id": "c6bd53d6-9eb8-4e83-9b6c-331f79b70457",
+        "name": "sceptical",
+        "translation": "şüpheci"
+    },
+    {
+        "id": "fd8107b4-8e43-4b39-8669-f636281579d0",
+        "name": "scholar",
+        "translation": "akademisyen, bilgin"
+    },
+    {
+        "id": "55100141-1a49-4b8b-b548-4a5ea347c79c",
+        "name": "scrap",
+        "translation": "hurda, kırıntı"
+    },
+    {
+        "id": "f9d1b9c9-1e48-4483-b9c8-c4d0a5d7cdbe",
+        "name": "screening",
+        "translation": "tarama, gösterim"
+    },
+    {
+        "id": "397a083c-c271-4d4a-b5e0-e398dc9f1bca",
+        "name": "screw",
+        "translation": "vida, vidalamak"
+    },
+    {
+        "id": "46219a40-56b6-492f-bb4a-5a3a88c6e31a",
+        "name": "scrutiny",
+        "translation": "yakından inceleme"
+    },
+    {
+        "id": "0bea7881-565d-4b9c-b8db-61aa0ff3328d",
+        "name": "seeker",
+        "translation": "arayışta olan kişi"
+    },
+    {
+        "id": "9b91f101-68aa-4dd3-a6ad-a14fa32478eb",
+        "name": "seemingly",
+        "translation": "görünüşe göre"
+    },
+    {
+        "id": "6737f97a-81ca-45d7-9e08-2e343bbb130c",
+        "name": "seize",
+        "translation": "ele geçirmek, kapmak"
+    },
+    {
+        "id": "071f146a-b2c2-4bd5-b2e5-429a3f771f91",
+        "name": "sensor",
+        "translation": "algılayıcı, sensör"
+    },
+    {
+        "id": "656a29b1-238c-43ea-bc03-72e5d90be5a5",
+        "name": "sentiment",
+        "translation": "duygu, düşünce"
+    },
+    {
+        "id": "b3486ca9-36cf-4a44-9123-5c7a4d55fbcc",
+        "name": "set out",
+        "translation": "yola çıkmak, açıklamak"
+    },
+    {
+        "id": "4dd348b6-cedc-4c35-bf25-766edb43f42d",
+        "name": "set sth up",
+        "translation": "...yı kurmak"
+    },
+    {
+        "id": "8cc29ceb-c9c8-4f25-ade9-1b5eab0aac9a",
+        "name": "severely",
+        "translation": "şiddetle, ciddi biçimde"
+    },
+    {
+        "id": "2e160769-fadb-4bbb-87cf-d42f7700f15d",
+        "name": "shatter",
+        "translation": "paramparça etmek"
+    },
+    {
+        "id": "2412dd7c-dec9-4c91-a44c-41b67f87b910",
+        "name": "shed",
+        "translation": "dökmek, kulübe"
+    },
+    {
+        "id": "29171bc5-ca8c-4efc-9e54-e2f0b93d5c18",
+        "name": "sheer",
+        "translation": "saf, dik, tam"
+    },
+    {
+        "id": "4ab758d7-fb77-4741-bc75-1a989bf9c9ff",
+        "name": "shore",
+        "translation": "kıyı"
+    },
+    {
+        "id": "a72f78c3-d0f7-40be-b588-8efe29be086d",
+        "name": "sigh",
+        "translation": "iç çekmek"
+    },
+    {
+        "id": "6150c8c1-7066-427e-a5ca-0ea5e77e361c",
+        "name": "slam",
+        "translation": "çarpmak, sertçe kapatmak"
+    },
+    {
+        "id": "22b6762f-34b7-4e5c-b33e-c37f8b3a9a0e",
+        "name": "slap",
+        "translation": "tokat, tokat atmak"
+    },
+    {
+        "id": "8e9ad440-1063-4df4-9bc1-399fbf0b89e8",
+        "name": "slash",
+        "translation": "kesmek, eğik çizgi"
+    },
+    {
+        "id": "b7fa8cf3-ead6-4cd0-9be2-624394896b38",
+        "name": "snap",
+        "translation": "şaklatmak, kopmak"
+    },
+    {
+        "id": "ed743188-fe7c-4a15-890c-0aa71d65d236",
+        "name": "so-called",
+        "translation": "sözde"
+    },
+    {
+        "id": "bb7ac034-4314-47c4-b101-b1ecd2240545",
+        "name": "so as to do sth",
+        "translation": "...mek için"
+    },
+    {
+        "id": "afa62dbf-41a3-45fe-9306-7272aa5b7a58",
+        "name": "soak",
+        "translation": "ıslatmak, sırılsıklam etmek"
+    },
+    {
+        "id": "a0864ce1-4200-4557-a76a-eca4643c2176",
+        "name": "soar",
+        "translation": "hızla yükselmek"
+    },
+    {
+        "id": "de3870c7-f643-45f6-a637-6a5a27a48463",
+        "name": "sole",
+        "translation": "tek, taban"
+    },
+    {
+        "id": "99a37c36-9d7e-4957-8e2d-56a1d38f68dd",
+        "name": "solely",
+        "translation": "yalnızca"
+    },
+    {
+        "id": "ab59f91c-d41d-45c6-82a0-24a50d6168a4",
+        "name": "solicitor",
+        "translation": "avukat (özellikle İngiltere)"
+    },
+    {
+        "id": "c0bbdad5-4181-4366-9d85-30d3de6b6d5e",
+        "name": "sovereignty",
+        "translation": "egemenlik"
+    },
+    {
+        "id": "e0a12b21-a352-4b8a-bb41-afb00d58c469",
+        "name": "span",
+        "translation": "uzanmak, süre"
+    },
+    {
+        "id": "89636e4f-cd04-47d3-932f-b7ade66c6006",
+        "name": "spare",
+        "translation": "yedek, ayırmak"
+    },
+    {
+        "id": "66955d07-041f-45a8-a824-483a055e10e8",
+        "name": "spark",
+        "translation": "kıvılcım, tetiklemek"
+    },
+    {
+        "id": "7d8e3d23-b273-4795-a1a4-cdb2c3f42dab",
+        "name": "specimen",
+        "translation": "örnek, numune"
+    },
+    {
+        "id": "114e440b-95e3-49fa-afc1-74a64ed67230",
+        "name": "spite",
+        "translation": "kin, rağmen"
+    },
+    {
+        "id": "a4a8c4e3-97c5-4cec-9eb6-d7a89df2a97e",
+        "name": "spoil",
+        "translation": "bozmak, şımartmak"
+    },
+    {
+        "id": "f11c88d9-8b2f-4c1a-8165-77355786a39d",
+        "name": "spouse",
+        "translation": "eş"
+    },
+    {
+        "id": "c326d13e-3ba3-471a-88c1-1ac4bd920f7b",
+        "name": "stab",
+        "translation": "bıçaklamak"
+    },
+    {
+        "id": "e7dbd0d0-fbbe-4055-9205-0e59549b7680",
+        "name": "stake",
+        "translation": "pay, hisse, kazık"
+    },
+    {
+        "id": "0821e210-9eb4-4b56-908a-d7cc1a613986",
+        "name": "stall",
+        "translation": "tezgâh, durmak"
+    },
+    {
+        "id": "febf7d5c-3d41-4517-b705-82b31f053abc",
+        "name": "stance",
+        "translation": "tavır, duruş"
+    },
+    {
+        "id": "9141bac2-0009-4dd6-bda6-e4fd73d4c1f7",
+        "name": "stark",
+        "translation": "keskin, apaçık"
+    },
+    {
+        "id": "dc12e7e9-f6b0-4a30-a466-f9f5d15b07ed",
+        "name": "steadily",
+        "translation": "istikrarlı biçimde"
+    },
+    {
+        "id": "b5e128dc-6e4c-495f-a2ef-ba9a108fb54e",
+        "name": "steam",
+        "translation": "buhar"
+    },
+    {
+        "id": "5f67e423-a550-4ae7-a8ba-50bd80c30cc6",
+        "name": "steer",
+        "translation": "yönlendirmek, dümen kullanmak"
+    },
+    {
+        "id": "93886497-224e-4e9f-8271-d8649a1a29de",
+        "name": "stem",
+        "translation": "gövde, kaynaklanmak"
+    },
+    {
+        "id": "62e2c024-9a40-4004-8586-8b65df08d578",
+        "name": "stimulate",
+        "translation": "uyarmak, teşvik etmek"
+    },
+    {
+        "id": "1a61a80d-f212-4646-b084-59cb51dd4c28",
+        "name": "stimulus",
+        "translation": "uyarıcı"
+    },
+    {
+        "id": "f318e8de-8aa7-49bd-a8e7-a32c9a0c5c43",
+        "name": "stir",
+        "translation": "karıştırmak, kımıldatmak"
+    },
+    {
+        "id": "270980cb-e7fe-4110-8519-92a164588349",
+        "name": "straightforward",
+        "translation": "basit, açık"
+    },
+    {
+        "id": "19a00fbe-5e42-4f02-9eb3-ef7a77e5afc0",
+        "name": "strain",
+        "translation": "gerginlik, zorlamak"
+    },
+    {
+        "id": "e239251a-9516-4efb-872c-89887a474f3d",
+        "name": "streaming",
+        "translation": "çevrimiçi yayın"
+    },
+    {
+        "id": "b38da521-dbdd-4f7f-86f1-7bfc41a777bf",
+        "name": "strengthen",
+        "translation": "güçlendirmek"
+    },
+    {
+        "id": "6a9752da-6a5b-4d36-914b-892d39841c6a",
+        "name": "strictly",
+        "translation": "kesinlikle, sıkı biçimde"
+    },
+    {
+        "id": "b315d014-39b9-41c9-825c-82fb54e1e467",
+        "name": "striking",
+        "translation": "çarpıcı"
+    },
+    {
+        "id": "e70b8144-e3ad-4429-8c29-03c324157d85",
+        "name": "strip (long narrow piece)",
+        "translation": "şerit"
+    },
+    {
+        "id": "abdcd07c-053a-493c-ba0a-db08652d6df2",
+        "name": "strip (remove clothes/a layer)",
+        "translation": "soymak, çıkarmak"
+    },
+    {
+        "id": "37f12c05-e2f6-48da-a966-9d3f3fb42bb5",
+        "name": "strive",
+        "translation": "çabalamak"
+    },
+    {
+        "id": "57f710ae-99d9-492c-8dfe-17b1eb0e52bc",
+        "name": "stroke",
+        "translation": "inme, vuruş, okşama"
+    },
+    {
+        "id": "feadc2c0-3de4-4928-8fa6-e479f823d2b7",
+        "name": "stumble",
+        "translation": "tökezlemek"
+    },
+    {
+        "id": "89bd543b-3043-42a6-ab94-ee80a84485e0",
+        "name": "stunning",
+        "translation": "etkileyici, büyüleyici"
+    },
+    {
+        "id": "043d1d9d-8be6-4d01-9243-43fbf16651d4",
+        "name": "subject to sth",
+        "translation": "...ya tabi"
+    },
+    {
+        "id": "70e1183a-abc3-4696-a122-f0d4766f8c05",
+        "name": "submission",
+        "translation": "teslim, sunum"
+    },
+    {
+        "id": "af95c7cb-0b25-4f90-ba36-a45a0441000d",
+        "name": "subsequent",
+        "translation": "sonraki"
+    },
+    {
+        "id": "064615f5-7aad-4c8f-9a72-c5add7dbed52",
+        "name": "subsequently",
+        "translation": "sonrasında"
+    },
+    {
+        "id": "3ac9afbe-3409-4acc-872d-211696fb32ea",
+        "name": "subsidy",
+        "translation": "sübvansiyon, devlet desteği"
+    },
+    {
+        "id": "6f41e941-af30-4601-bc0b-740f8faa8f0c",
+        "name": "substantial",
+        "translation": "önemli, kayda değer"
+    },
+    {
+        "id": "a0d7cf0a-6889-4817-872c-7e482adc8ab2",
+        "name": "subtle",
+        "translation": "ince, belli belirsiz"
+    },
+    {
+        "id": "7b7333d1-b838-4fa5-9111-efd8e1610198",
+        "name": "successive",
+        "translation": "ardışık"
+    },
+    {
+        "id": "e19a1d5d-7824-4162-bf83-0d817a9ce8ad",
+        "name": "successor",
+        "translation": "halef"
+    },
+    {
+        "id": "eb3e7ba6-dc40-4a35-90cb-f7c3f0864ca6",
+        "name": "sue",
+        "translation": "dava açmak"
+    },
+    {
+        "id": "baccf264-2ea6-47a8-8ab7-7d34b886bb94",
+        "name": "sufficient",
+        "translation": "yeterli"
+    },
+    {
+        "id": "acac3fcb-e830-4bae-a146-b35cd2045d0c",
+        "name": "sum sth up",
+        "translation": "...yı özetlemek"
+    },
+    {
+        "id": "4379e8cb-01ca-42da-ba3d-b9960a14956e",
+        "name": "superb",
+        "translation": "harika, mükemmel"
+    },
+    {
+        "id": "9db24fda-5f01-4b46-89c2-acc9435054b0",
+        "name": "supplement",
+        "translation": "takviye, ek"
+    },
+    {
+        "id": "40275e46-3f64-4156-be9d-34d4af9ca979",
+        "name": "supposedly",
+        "translation": "sözde, güya"
+    },
+    {
+        "id": "370c0912-f7a4-4d9d-b95b-35ad60f7e667",
+        "name": "suppress",
+        "translation": "bastırmak"
+    },
+    {
+        "id": "0f6f430d-8e15-41d2-b57f-9e4778872102",
+        "name": "surge",
+        "translation": "ani artış, kabarmak"
+    },
+    {
+        "id": "57f5e0ba-4277-44bf-abcf-fa02ea2f7698",
+        "name": "surpass",
+        "translation": "geride bırakmak, aşmak"
+    },
+    {
+        "id": "d5ae2505-b62d-42a6-9345-209110cbfa38",
+        "name": "surplus",
+        "translation": "fazlalık, artık"
+    },
+    {
+        "id": "c1d92224-a128-4978-a448-c64f5fa1ebb9",
+        "name": "surveillance",
+        "translation": "gözetim, izleme"
+    },
+    {
+        "id": "4b8a0c75-2c07-40a0-961b-2b4b8c6cebf2",
+        "name": "suspension",
+        "translation": "askıya alma, süspansiyon"
+    },
+    {
+        "id": "4c99bf8e-21f5-4419-bd55-48816ed2774f",
+        "name": "suspicion",
+        "translation": "şüphe"
+    },
+    {
+        "id": "3866fc99-216a-4fb6-9370-ded1121923d2",
+        "name": "sustain",
+        "translation": "sürdürmek, desteklemek"
+    },
+    {
+        "id": "ee77b1df-f46f-4a55-b5b5-96bd0928668f",
+        "name": "sustainable",
+        "translation": "sürdürülebilir"
+    },
+    {
+        "id": "f07793be-6d98-4983-b66e-091d60c522bc",
+        "name": "swallow",
+        "translation": "yutmak"
+    },
+    {
+        "id": "4e4a9cfc-86aa-4653-a5df-8292c1a92bf8",
+        "name": "take over",
+        "translation": "devralmak"
+    },
+    {
+        "id": "656cb8bd-51ae-4b2d-b6ae-0177da3d0667",
+        "name": "take over from sb",
+        "translation": "birinden devralmak"
+    },
+    {
+        "id": "7d21c0aa-1b08-4600-99ee-2953822f5b02",
+        "name": "take part in sth",
+        "translation": "...ya katılmak"
+    },
+    {
+        "id": "ad02df6d-3f48-44a3-9835-b4cd01511f89",
+        "name": "take sb/sth on",
+        "translation": "...yı üstlenmek, işe almak"
+    },
+    {
+        "id": "dd2e798f-f562-49c5-93e3-d6918cbf01c1",
+        "name": "take sth into account",
+        "translation": "...yı hesaba katmak"
+    },
+    {
+        "id": "71cb0ce8-9ad2-419c-b82f-f137718f40cd",
+        "name": "take sth off",
+        "translation": "...yı çıkarmak"
+    },
+    {
+        "id": "8834bc4c-3609-4d67-a033-d69259d3efaf",
+        "name": "take up sth",
+        "translation": "...ya başlamak, ...yı ele almak"
+    },
+    {
+        "id": "1bdb248e-1a12-41ed-b472-c9b0203b0206",
+        "name": "tease",
+        "translation": "takılmak, kızdırmak"
+    },
+    {
+        "id": "584986bb-8966-48b3-911a-942de1a166b8",
+        "name": "tendency",
+        "translation": "eğilim"
+    },
+    {
+        "id": "bd3b62d1-6c0d-40b8-bbed-28347e26b228",
+        "name": "tenure",
+        "translation": "görev süresi, kadro"
+    },
+    {
+        "id": "6981e7cf-3e2a-4ff7-aca1-fd22dca7a195",
+        "name": "terrain",
+        "translation": "arazi"
+    },
+    {
+        "id": "7cd5541f-a81a-460f-9b0c-eea9ec9252a4",
+        "name": "terrific",
+        "translation": "harika"
+    },
+    {
+        "id": "21e07e3c-6a88-4725-8306-d3693abf4f68",
+        "name": "testify",
+        "translation": "tanıklık etmek"
+    },
+    {
+        "id": "3efff838-2541-4995-8040-f29747107a06",
+        "name": "testimony",
+        "translation": "tanıklık, ifade"
+    },
+    {
+        "id": "fca4540f-0155-489f-8eb8-298a7c9ce7f0",
+        "name": "the extent to which…",
+        "translation": "... derecesi"
+    },
+    {
+        "id": "a98976e8-3c79-4e07-8d35-31336cd08a3b",
+        "name": "The lights went off.",
+        "translation": "Işıklar söndü."
+    },
+    {
+        "id": "8c5f3625-1254-4eb2-81ce-53efd7a28842",
+        "name": "The train got in late.",
+        "translation": "Tren geç geldi."
+    },
+    {
+        "id": "d1b6e1c5-37a0-449d-b940-9da5d821e589",
+        "name": "the vast majority of sth",
+        "translation": "...nın ezici çoğunluğu"
+    },
+    {
+        "id": "78404eb2-adb2-4211-a043-6e972b271073",
+        "name": "theft",
+        "translation": "hırsızlık"
+    },
+    {
+        "id": "2427e9f1-694f-4112-9414-4d6a30a072a9",
+        "name": "thereafter",
+        "translation": "ondan sonra"
+    },
+    {
+        "id": "af9b4c64-a486-4a2e-be40-e1759fa03889",
+        "name": "thereby",
+        "translation": "böylece, bu yolla"
+    },
+    {
+        "id": "98648a0c-d0a7-4a4d-be89-6e56a17d0b3b",
+        "name": "thorough",
+        "translation": "ayrıntılı, kapsamlı"
+    },
+    {
+        "id": "7232daac-f436-4598-b79b-be51dde91558",
+        "name": "thoroughly",
+        "translation": "iyice, tamamen"
+    },
+    {
+        "id": "45cb76f2-c32a-4c8f-b70b-3d938981995c",
+        "name": "thrilled",
+        "translation": "çok heyecanlanmış"
+    },
+    {
+        "id": "acb909e9-269a-4fbd-b310-f9df7f389e81",
+        "name": "thrive",
+        "translation": "gelişmek, serpilmek"
+    },
+    {
+        "id": "213baf93-8b26-4905-84de-a9670a0ef2ef",
+        "name": "timing",
+        "translation": "zamanlama"
+    },
+    {
+        "id": "b0c0861a-dd8c-4c6e-8f83-fe4bc8df8a62",
+        "name": "tissue",
+        "translation": "doku, mendil"
+    },
+    {
+        "id": "7d2ab20d-cdd2-4c74-91b1-53554fc01c2d",
+        "name": "tonne",
+        "translation": "ton"
+    },
+    {
+        "id": "b696ef13-9a8b-4b22-9986-76c0fa0a59e8",
+        "name": "toss",
+        "translation": "fırlatmak, atmak"
+    },
+    {
+        "id": "88b5c455-24f3-431f-8d8b-cbcbb9029d58",
+        "name": "transmission",
+        "translation": "iletim, aktarım"
+    },
+    {
+        "id": "04b9808f-adb2-44a9-ab1b-6882aa639322",
+        "name": "transmit",
+        "translation": "iletmek, aktarmak"
+    },
+    {
+        "id": "34f2423f-2e09-446b-b456-09966754a659",
+        "name": "treaty",
+        "translation": "antlaşma"
+    },
+    {
+        "id": "a2666556-f260-428a-87ae-4228c87931b4",
+        "name": "tribal",
+        "translation": "kabileye ait"
+    },
+    {
+        "id": "60e3252b-7db1-4976-8f95-31a25316cca2",
+        "name": "tribe",
+        "translation": "kabile"
+    },
+    {
+        "id": "8085e7e4-1068-4e04-acc9-0a271c9ee938",
+        "name": "tribunal",
+        "translation": "mahkeme, kurul"
+    },
+    {
+        "id": "335e55c9-bdef-4e84-b321-c5e80d2d61d8",
+        "name": "tribute",
+        "translation": "haraç, saygı duruşu"
+    },
+    {
+        "id": "7af6b184-3d95-43ef-9b39-b643d2633560",
+        "name": "triumph",
+        "translation": "zafer"
+    },
+    {
+        "id": "46ee5d65-9d3a-4f2f-92c1-2b3d90f2a2a7",
+        "name": "trustee",
+        "translation": "vekil, mütevelli"
+    },
+    {
+        "id": "a7e60cef-2547-46dd-9c0c-aa85ea438a6f",
+        "name": "tuition",
+        "translation": "öğrenim ücreti"
+    },
+    {
+        "id": "e50ddc2d-c821-4459-9893-a836c90244e2",
+        "name": "turnout",
+        "translation": "katılım, katılan kişi sayısı"
+    },
+    {
+        "id": "52a43496-35fa-4bfd-b562-d5eacde3eefb",
+        "name": "undergo",
+        "translation": "geçirmek, maruz kalmak"
+    },
+    {
+        "id": "8ee1ba56-04ca-4d81-9b47-7f38623d77d5",
+        "name": "undermine",
+        "translation": "temelini sarsmak, baltalamak"
+    },
+    {
+        "id": "1e797d6d-1d1c-4d75-a4c2-fd5a90a48ede",
+        "name": "undertake",
+        "translation": "üstlenmek"
+    },
+    {
+        "id": "a23275f7-6f22-471d-be62-df0abe56d49e",
+        "name": "unfold",
+        "translation": "gelişmek, açılmak"
+    },
+    {
+        "id": "ec2ae657-abfd-4571-b66c-edc7f6bb18b8",
+        "name": "unveil",
+        "translation": "tanıtmak, ortaya çıkarmak"
+    },
+    {
+        "id": "769687f8-8a0e-4316-9ead-2c95d5d67521",
+        "name": "up against sth",
+        "translation": "... ile karşı karşıya"
+    },
+    {
+        "id": "ab8906f2-c14e-4718-bf72-1de8b27c672f",
+        "name": "up and down",
+        "translation": "aşağı yukarı"
+    },
+    {
+        "id": "df6fae65-4c3d-4eab-888d-c9e552e84fd5",
+        "name": "uphold",
+        "translation": "desteklemek, sürdürmek"
+    },
+    {
+        "id": "9d994811-07e4-4be7-8130-d9dfb5b4e6a7",
+        "name": "utilize",
+        "translation": "kullanmak, yararlanmak"
+    },
+    {
+        "id": "ccdfc924-4793-4b3d-9548-c5b83c0509cb",
+        "name": "utterly",
+        "translation": "tamamen"
+    },
+    {
+        "id": "64ed3a3c-eb29-4098-b274-108940ae9d1d",
+        "name": "vague",
+        "translation": "belirsiz"
+    },
+    {
+        "id": "e08d4690-e73f-4436-ab43-9426bfcb2689",
+        "name": "vanish",
+        "translation": "ortadan kaybolmak"
+    },
+    {
+        "id": "71e4289b-3aa7-4585-b31d-27354d5e081e",
+        "name": "varied",
+        "translation": "çeşitli"
+    },
+    {
+        "id": "7de174d7-3083-4569-a808-7a18301ae1d7",
+        "name": "vein",
+        "translation": "damar"
+    },
+    {
+        "id": "8e5c0d0c-1781-456a-8963-b84b169a663b",
+        "name": "vendor",
+        "translation": "satıcı, tedarikçi"
+    },
+    {
+        "id": "787b2de1-8126-4210-b814-8b2eb5604a99",
+        "name": "venture",
+        "translation": "girişim, cesaret etmek"
+    },
+    {
+        "id": "a3a1ad6c-13a2-490a-9c2d-8671a1a57ebf",
+        "name": "verbal",
+        "translation": "sözlü"
+    },
+    {
+        "id": "6d90712a-0df6-4193-b4d6-dbe9d3a3d734",
+        "name": "verdict",
+        "translation": "karar, hüküm"
+    },
+    {
+        "id": "c737445a-303f-4c18-a49f-477b5d8dea47",
+        "name": "vessel",
+        "translation": "gemi, damar, kap"
+    },
+    {
+        "id": "76e2c9cb-a609-429d-aa7f-6b64fff799e6",
+        "name": "viable",
+        "translation": "uygulanabilir, yaşayabilir"
+    },
+    {
+        "id": "35912cdf-75f8-41f0-963f-b19f3522a956",
+        "name": "vice",
+        "translation": "ahlaksızlık, kötülük"
+    },
+    {
+        "id": "254a4a87-5774-4ce8-af31-2a83e9fa1b0a",
+        "name": "vicious",
+        "translation": "kısır, acımasız"
+    },
+    {
+        "id": "79e3eaf3-9d69-4fcf-b2e6-1dd66f7b2428",
+        "name": "virtue",
+        "translation": "erdem"
+    },
+    {
+        "id": "6728c1d0-aefd-4928-a4b4-ab39b8c3bdf7",
+        "name": "vow",
+        "translation": "yemin, söz"
+    },
+    {
+        "id": "92424d5a-c710-4e67-a41e-4b0684f67dcf",
+        "name": "ward",
+        "translation": "koğuş, bölge"
+    },
+    {
+        "id": "f41b50fb-a917-48d5-b0c8-21f2650d617a",
+        "name": "warfare",
+        "translation": "savaş, savaş yöntemi"
+    },
+    {
+        "id": "33a758eb-05f2-4a6d-bc63-772dbd30bae1",
+        "name": "What sorts of things do you do?",
+        "translation": "Ne tür şeyler yaparsın?"
+    },
+    {
+        "id": "6e16dca8-72b9-459c-8306-5075432b74c8",
+        "name": "whilst",
+        "translation": "iken"
+    },
+    {
+        "id": "e4d09443-3360-4dab-a72a-52a57b5a09e4",
+        "name": "whip",
+        "translation": "kırbaç, çırpmak"
+    },
+    {
+        "id": "8f802e5c-961b-420f-bb8d-66377439951c",
+        "name": "wholly",
+        "translation": "tamamen"
+    },
+    {
+        "id": "d40b25d0-443e-433a-91ed-4903d14891d8",
+        "name": "widen",
+        "translation": "genişletmek"
+    },
+    {
+        "id": "2d07a179-d61d-48df-a8e0-23341e197e8a",
+        "name": "widespread",
+        "translation": "yaygın"
+    },
+    {
+        "id": "aea2acb9-ce2e-4f1f-8c19-99558b08aa62",
+        "name": "willingness",
+        "translation": "isteklilik"
+    },
+    {
+        "id": "fba32d82-9484-42a6-81d0-31a755cb1c6b",
+        "name": "wipe",
+        "translation": "silmek"
+    },
+    {
+        "id": "34f5e034-e344-4bd0-87f5-d7739226b9f9",
+        "name": "wit",
+        "translation": "zekâ, nükte"
+    },
+    {
+        "id": "89df3514-2b86-4fdf-93ea-ce1423b10b97",
+        "name": "withdraw",
+        "translation": "geri çekmek, çekilmek"
+    },
+    {
+        "id": "263778f6-ac13-4579-96fc-82c2d6a96d7d",
+        "name": "withdrawal",
+        "translation": "geri çekilme, para çekme"
+    },
+    {
+        "id": "a9e21d33-345e-4d4b-a608-06a899a90a93",
+        "name": "worsen",
+        "translation": "kötüleşmek"
+    },
+    {
+        "id": "b0891053-267b-4767-bb21-60f5ffdf4908",
+        "name": "worthwhile",
+        "translation": "değerli, yapmaya değer"
+    },
+    {
+        "id": "9d9eb67a-bbe8-4dfd-8d68-a2465c3fd6b5",
+        "name": "worthy",
+        "translation": "layık, değerli"
+    },
+    {
+        "id": "5ef56974-455a-4d11-83f0-c8d8affa5b0e",
+        "name": "write sth down",
+        "translation": "...yı yazmak, not etmek"
+    },
+    {
+        "id": "7f465ccb-683a-48b8-9a2e-e6e23f34bc10",
+        "name": "yield",
+        "translation": "verim, teslim olmak, sağlamak"
+    },
+    {
+        "id": "47b7bd69-723d-4f4b-936b-011e2b724d7a",
+        "name": "youngster",
+        "translation": "genç, delikanlı"
+    }
+]

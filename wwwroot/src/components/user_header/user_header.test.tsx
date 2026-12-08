@@ -10,7 +10,7 @@ test('I1 the header shows the picture and the name', () => {
   expect(screen.getByText('Learner One')).toBeInTheDocument();
 });
 
-test('I2 the picture comes before the name in one vertical column', () => {
+test('I2 the picture comes before the name, side by side', () => {
   const { container } = render(<UserHeader name="Learner One" picture="https://lh3.example/a.png" />);
 
   const [first, second] = Array.from(container.querySelector('.user-header')?.children ?? []);

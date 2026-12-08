@@ -1,14 +1,16 @@
 @import (reference) '../../css/tokens.less';
 
-@user-picture-size: 56px;
+@user-picture-size: 28px;
 
+// The same left padding as .navigation-menu__item, so the picture lines up with the item texts.
 .user-header {
   min-width: 0;
-  padding: @space-small @space-medium;
+  padding: @space-xsmall @space-medium @space-small;
+  margin-bottom: @space-xsmall;
+  border-bottom: 1px solid var(--color-border);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: @space-xsmall;
+  gap: @space-small;
 }
 
 .user-header__picture {
@@ -24,7 +26,7 @@
     align-items: center;
     justify-content: center;
     font-family: @font-family-display;
-    font-size: var(--font-size-large);
+    font-size: var(--font-size-small);
     font-weight: @font-weight-strong;
     background: var(--color-hover);
   }
@@ -36,5 +38,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: @font-family-display;
+  font-size: var(--font-size-small);
   font-weight: @font-weight-strong;
 }

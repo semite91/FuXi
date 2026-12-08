@@ -101,6 +101,21 @@ public sealed class DatabaseTests : IDisposable
     }
 
     [Fact]
+    public void StartupSeedsTheWordsOnceAndGivesThemToEveryUser()
+    {
+        database.RecreateEmpty();
+        using var services = database.CreateServices();
+
+        DatabaseMigration.Apply(services);
+        DatabaseMigration.Apply(services);
+
+        using var context = database.CreateContext();
+        var wordCount = context.Words.Count();
+        wordCount.Should().BeGreaterThan(1000);
+        context.UserWords.Count().Should().Be(wordCount);
+    }
+
+    [Fact]
     public void MigrationHistoryListsInitialThenAddSettings()
     {
         // B5

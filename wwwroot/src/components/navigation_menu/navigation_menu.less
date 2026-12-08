@@ -1,7 +1,8 @@
 @import (reference) '../../css/tokens.less';
 
 .navigation-menu {
-  .unroll-sheet(280px);
+  // Tall enough for the user header, every item and Logout; a lower limit cut the last items off.
+  .unroll-sheet(~'min(85vh, 440px)');
   position: absolute;
   top: calc(100% + @space-small);
   right: 0;
