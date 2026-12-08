@@ -1,0 +1,7 @@
+onnx>=1.17
+onnxruntime>=1.20
+tokenizers>=0.20
+numpy
+pillow
+pyarrow
+pytest
